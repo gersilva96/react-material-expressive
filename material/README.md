@@ -70,7 +70,7 @@ both consumers to the verified new release before merging their branches.
 | Check | Result |
 | --- | --- |
 | Official reference | 37 families × 4 tabs = 148. The comparison passed on a second fetch. Two families redirect to replacements. |
-| Library | 215 tests passed across 30 suites. TypeScript, ESLint and a clean build passed. All 56 component API pages appear in the package index. |
+| Library | 217 tests passed across 30 suites. TypeScript, ESLint and a clean build passed. All 56 component API pages appear in the package index. |
 | Storybook | TypeScript and the static build passed. The generated index contained 264 stories, including `Components/Search/Sticky Navigation`. |
 | Next.js | Production build passed in a clean copy. The rendered home page contained the carousel, timer, time picker and search controls. |
 | Integration | Both installed previews matched the local ESM, CommonJS, declarations, CSS and theme files byte for byte. The registry release alone does not include the new API. |
@@ -83,7 +83,8 @@ has not run in a browser. The following checks remain open before release.
 
 1. Open **Components / Search / Sticky Navigation** in the standalone canvas.
    At the intersection the navigation item must receive the pointer. Scroll
-   until the field clears the bar, then focus the field and dismiss results.
+   until the field clears the bar, then focus it. Scroll in both directions.
+   The scrim should stay fixed and the panel should track the field. Press Escape.
 2. At compact and medium widths, verify the default layout change and focus
    restoration. Repeat in a dialog and sheet after their entrance animations.
    A transformed ancestor can constrain a fixed full-screen view.

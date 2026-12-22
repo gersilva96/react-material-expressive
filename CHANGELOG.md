@@ -46,6 +46,7 @@ what to adjust when upgrading.
 - Resting search fields no longer cover sticky navigation. Docked suggestions
   escape clipped cards and use the available space above or below the field.
   Focus reveals an obscured bar. Docked sizing includes the bar and gap.
+  The dimmed backdrop stays behind the field during nested scrolling.
 - Scroll fields and time pickers keep native momentum across loop boundaries
   and scale neighboring rows continuously.
 - Linear wavy progress keeps round stroke ends as segments move and resize.

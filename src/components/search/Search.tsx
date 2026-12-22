@@ -98,7 +98,17 @@ function Search({
   }, [active, fullScreen]);
 
   const {mounted, exiting} = useDismissable(open && !fullScreen, 150);
-  const pos = usePopoverPosition(wrapper, results, mounted && !fullScreen, {
+  const docked = mounted && !fullScreen;
+  // Native anchor positioning follows compositor scrolling, including
+  // scrolling inside cards. Keep measured coordinates as the fallback.
+  const anchorName =
+    docked &&
+    typeof CSS !== "undefined" &&
+    CSS.supports?.("position-anchor", "--field") &&
+    CSS.supports("top", "anchor(bottom)")
+      ? `--search-${id.replace(/[^a-zA-Z0-9_-]/g, "_")}`
+      : undefined;
+  const pos = usePopoverPosition(wrapper, results, docked, {
     gap: RESULT_GAP,
     matchWidth: true,
     fitHeight: true,
@@ -187,7 +197,16 @@ function Search({
           ? undefined
           : {
               left: pos.left,
-              top: pos.top,
+              positionAnchor: anchorName,
+              top: !anchorName
+                ? pos.top
+                : pos.flippedVertically
+                  ? undefined
+                  : `calc(anchor(bottom) + ${RESULT_GAP}px)`,
+              bottom:
+                anchorName && pos.flippedVertically
+                  ? `calc(anchor(top) + ${RESULT_GAP}px)`
+                  : undefined,
               width: pos.width,
               minHeight: `min(${Math.min(MIN_RESULTS_HEIGHT, pos.maxHeight ?? MIN_RESULTS_HEIGHT)}px, ${MAX_RESULTS_HEIGHT})`,
               maxHeight:
@@ -210,6 +229,7 @@ function Search({
     <div
       ref={wrapper}
       role="search"
+      style={anchorName ? {anchorName} : undefined}
       className={cn(
         "relative h-14 w-full min-w-0 max-w-[720px] text-on-surface",
         className,
@@ -225,6 +245,15 @@ function Search({
         )
           setActive(false);
       }}>
+      {/* The field paints above an unbroken scrim. A moving cutout in
+          the scrim would lag behind the field during native scrolling. */}
+      {docked && open && (
+        <div
+          aria-hidden
+          data-search-scrim=""
+          className="pointer-events-none fixed inset-0 z-[var(--md-sys-z-dropdown)] bg-scrim/32"
+        />
+      )}
       <div
         ref={view}
         role={fullScreen ? "dialog" : undefined}
@@ -281,24 +310,7 @@ function Search({
           ? open && panel
           : mounted &&
             createPortal(
-              <>
-                {/* Dim the page around the pill without lifting the field
-                    above navigation or intercepting outside pointer events. */}
-                {open && pos.anchorRect && (
-                  <div
-                    aria-hidden
-                    className="pointer-events-none fixed z-[var(--md-sys-z-dropdown)] rounded-full opacity-[0.32]"
-                    style={{
-                      boxShadow: "0 0 0 150vmax var(--md-sys-color-scrim)",
-                      top: pos.anchorRect.top,
-                      left: pos.anchorRect.left,
-                      width: pos.anchorRect.width,
-                      height: pos.anchorRect.height,
-                    }}
-                  />
-                )}
-                {panel}
-              </>,
+              panel,
               wrapper.current?.closest('[aria-modal="true"]') ?? document.body,
             )}
       </div>

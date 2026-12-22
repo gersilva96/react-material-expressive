@@ -102,7 +102,10 @@ interface SearchItemProps {
   are open the field shares their elevation, including when the scroll
   container has no room to move. Dismissal releases the field immediately. The docked
   panel uses `--md-sys-z-dropdown` in a portal, matches the field width and
-  flips above the anchor when there is more room there. A non-interactive scrim dims the page while results are open.
+  flips above the anchor when there is more room there. A fixed, non-interactive
+  scrim dims the page behind the field without tracking its coordinates.
+  The panel follows the field vertically via [CSS anchor positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Anchor_positioning/Using)
+  where supported. Other browsers use measured coordinates on scroll and resize.
   Avoid putting a z-index on the bar. A fixed NavigationBar should use
   `z-[var(--md-sys-z-sticky)]`.
 - The [docked view height](https://m3.material.io/components/search/specs)

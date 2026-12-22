@@ -32,8 +32,6 @@ export interface PopoverPosition {
    *  consumer derives the Menu `up` flag from this so the entrance always
    *  grows away from the trigger. Always false for the "right-*" placement. */
   flippedVertically: boolean;
-  /** Viewport geometry for an optional scrim cutout. */
-  anchorRect?: DOMRect;
   maxHeight?: number;
   left: number;
   top: number;
@@ -128,7 +126,6 @@ export function usePopoverPosition(
       }
 
       setPos({
-        anchorRect: a,
         flippedVertically,
         left,
         maxHeight,

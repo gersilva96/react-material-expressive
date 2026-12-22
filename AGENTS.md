@@ -71,9 +71,11 @@ still come from `styles.css`).
   FOUNDATIONS.md → Stacking & z-index. Intra-component stacking (sliders,
   avatars, the icon-over-fill) stays a local literal — only overlays tokenize.
 - **Search layering**: leave the resting input in normal flow. Reveal obscured fields
-  on focus and elevate the docked field only with its open results. Monitor layout shifts and
-  available height with `_usePopoverPosition`. Host fixed navigation belongs
-  on the sticky layer.
+  on focus and elevate the docked field only with its open results. Paint the
+  fixed scrim before the field in the same stacking context. Use CSS anchor
+  positioning for vertical scroll tracking where available. Keep
+  `_usePopoverPosition` for flipping, sizing and fallback coordinates.
+  Host fixed navigation belongs on the sticky layer.
 - **Shared fields**: filled and outlined text controls, Select and Combobox
   use `_fieldShared.fieldSurface` for the Expressive container and in-field
   label. Keep variant wrappers thin. Internal controls stay off the barrel.
