@@ -261,7 +261,7 @@ The [component matrix](https://github.com/gersilva96/react-material-expressive/b
 maps the Material families to the public API. Current variants include
 contained search in docked and full-screen layouts, standard and segmented
 lists, and filter and input chips. For previous APIs see the
-[migration notes](CHANGELOG.md#unreleased).
+[v2.0.0 migration notes](https://github.com/gersilva96/react-material-expressive/blob/v2.0.0/CHANGELOG.md#200---2026-12-22).
 
 ## Versioning
 

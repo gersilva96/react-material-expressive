@@ -8,7 +8,7 @@ The source snapshot is the site's published build `2026-12-17_12-20-16`. Compare
 
 The reported case has a search inside clipped scrolling content intersecting a fixed NavigationBar. Keep the bar in normal stacking order. An open docked view elevates the input and its results together. Test the closed, open and dismissed states with a sticky navigation sibling. Raising all navigation above popovers would also change unrelated menus and pickers. Full-screen search is intentionally modal and needs focus containment and restoration.
 
-Add missing layouts through existing components and slots. Add independent Carousel and ScrollField primitives, reuse ScrollField in time selection, and distinguish inline sheets from modals. Keep keyboard access, localizable labels and existing theme tokens. Replace superseded visuals and document migration for consumers. Retiring public props requires a major release. This change removes the superseded APIs for the next major. See [migration](../CHANGELOG.md#unreleased). Publishing and dashboard upgrades are separate release steps.
+Add missing layouts through existing components and slots. Add independent Carousel and ScrollField primitives, reuse ScrollField in time selection, and distinguish inline sheets from modals. Keep keyboard access, localizable labels and existing theme tokens. Replace superseded visuals and document migration for consumers. Retiring public props requires a major release. See the [v2.0.0 migration notes](../CHANGELOG.md#200---2026-12-22). Publishing and dashboard upgrades are separate release steps.
 
 ## Verification and refresh
 
