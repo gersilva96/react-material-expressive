@@ -1697,11 +1697,7 @@
 
   /* --- Linear progress indeterminate. Flat is @material/web's two-bar: a
      * primary + a secondary bar translate and scale across the track (2s, MDC
-     * cubic-beziers). Wavy reuses that same choreography — two primary wave
-     * segments (.waveSeg) sweep across via clip-path head/tail keyframes
-     * derived from the flat translate/scale timing (see gen script in repo
-     * history), each showing the determinate traveling sine (see .wavePhase).
-     * --- */
+     * cubic-beziers). The wavy segments use the same head/tail timing. --- */
   .linearBar {
     position: absolute;
     inset-block: 0;
@@ -1728,29 +1724,31 @@
   .linearSecondaryBar > .linearBarInner {
     animation: linear-secondary-scale 2s linear infinite;
   }
-  /* --- M3 Expressive wavy linear progress: phase shifter for the sine
-     * stroke — one wavelength (40px) per second, shared by the determinate
-     * active indicator and both indeterminate wave segments. --- */
-  .wavePhase {
-    display: flex;
-    align-items: center;
-    height: 100%;
+  /* The two endpoints are track fractions. Clamp them independently as
+   * each segment enters/exits. Inset the stroke by a radius at each end,
+   * shrinking it to a dot when there is less than one diameter available.
+   * The long gap prevents a second dash anywhere on this path. */
+  .waveSeg {
+    --md-wave-from: calc(clamp(0, var(--md-wave-start, 0), 1) * var(--md-wave-width));
+    --md-wave-to: calc(clamp(0, var(--md-wave-end), 1) * var(--md-wave-width));
+    --md-wave-span: max(0, calc(var(--md-wave-to) - var(--md-wave-from)));
+    --md-wave-diameter: min(var(--md-wave-span), var(--md-wave-thickness));
+    stroke-width: calc(1px * var(--md-wave-diameter));
+    stroke-dasharray: calc(1px * (var(--md-wave-span) - var(--md-wave-diameter))) calc(1px * var(--md-wave-width) + 80px);
+    /* Move the dash forward as the path moves left so the end caps
+     * stay anchored to the progress value at every phase. */
+    stroke-dashoffset: calc(-1px * (var(--md-wave-from) + var(--md-wave-diameter) / 2 + var(--md-wave-phase, 0)));
+    transform: translateX(calc(-1px * var(--md-wave-phase, 0)));
     animation: wave-shift 1s linear infinite;
   }
-  /* Wavy indeterminate: each segment is a full-track window whose clip-path
-     * head/tail sweeps sideways (the two-bar choreography); the sine inside is
-     * pinned to the track's left edge so the wave stays continuous as the
-     * window moves and resizes. */
-  .waveSeg {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
+  .waveDeterminate {
+    transition: --md-wave-end 250ms cubic-bezier(0.4, 0, 0.6, 1);
   }
   .waveSegPrimary {
-    animation: wave-seg-primary 2s linear infinite;
+    animation: wave-shift 1s linear infinite, wave-seg-primary 2s linear infinite;
   }
   .waveSegSecondary {
-    animation: wave-seg-secondary 2s linear infinite;
+    animation: wave-shift 1s linear infinite, wave-seg-secondary 2s linear infinite;
   }
 
   /* Determinate progress transitions (@material/web): linear 250ms MDC
@@ -1838,155 +1836,214 @@
     stroke-dashoffset: -98;
   }
 }
-/* M3 Expressive wavy linear progress: the active wave shifts one wavelength
- * (40px) per second. */
+/* Interpolate phase and endpoints numerically. Each path has its own
+ * local values so no other component is affected by the animation. */
+@property --md-wave-phase {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --md-wave-start {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --md-wave-end {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
 @keyframes wave-shift {
+  from {
+    --md-wave-phase: 0;
+  }
   to {
-    transform: translateX(-40px);
+    --md-wave-phase: 40;
   }
 }
-/* Wavy indeterminate segment windows. The clip-path head/tail (% of track) is
- * derived from the flat two-bar translate/scale keyframes below (center-origin
- * scale), so the wavy variant sweeps with the exact same timing as the flat
- * one. inset(top right bottom left); negative/over-100% values just mean the
- * window edge sits outside the track and the box clips it. */
+/* Positions derived from the flat two-bar translate and scale timing. */
 @keyframes wave-seg-primary {
   0% {
-    clip-path: inset(0 191.167% 0 -99.167%);
+    --md-wave-start: -0.99167;
+    --md-wave-end: -0.91167;
   }
   20% {
-    clip-path: inset(0 191.167% 0 -99.167%);
+    --md-wave-start: -0.99167;
+    --md-wave-end: -0.91167;
   }
   25% {
-    clip-path: inset(0 190.194% 0 -98.194%);
+    --md-wave-start: -0.98194;
+    --md-wave-end: -0.90194;
   }
   30% {
-    clip-path: inset(0 186.953% 0 -94.953%);
+    --md-wave-start: -0.94953;
+    --md-wave-end: -0.86953;
   }
   35% {
-    clip-path: inset(0 180.887% 0 -88.887%);
+    --md-wave-start: -0.88887;
+    --md-wave-end: -0.80887;
   }
   36.65% {
-    clip-path: inset(0 178.162% 0 -86.162%);
+    --md-wave-start: -0.86162;
+    --md-wave-end: -0.78162;
   }
   40% {
-    clip-path: inset(0 169.719% 0 -81.091%);
+    --md-wave-start: -0.81091;
+    --md-wave-end: -0.69719;
   }
   45% {
-    clip-path: inset(0 152.394% 0 -71.896%);
+    --md-wave-start: -0.71896;
+    --md-wave-end: -0.52394;
   }
   50% {
-    clip-path: inset(0 130.552% 0 -60.408%);
+    --md-wave-start: -0.60408;
+    --md-wave-end: -0.30552;
   }
   55% {
-    clip-path: inset(0 106.267% 0 -47.521%);
+    --md-wave-start: -0.47521;
+    --md-wave-end: -0.06267;
   }
   59.15% {
-    clip-path: inset(0 86.137% 0 -36.854%);
+    --md-wave-start: -0.36854;
+    --md-wave-end: 0.13863;
   }
   60% {
-    clip-path: inset(0 82.09% 0 -34.671%);
+    --md-wave-start: -0.34671;
+    --md-wave-end: 0.17910;
   }
   65% {
-    clip-path: inset(0 57.385% 0 -19.602%);
+    --md-wave-start: -0.19602;
+    --md-wave-end: 0.42615;
   }
   69.15% {
-    clip-path: inset(0 37.842% 0 -3.99%);
+    --md-wave-start: -0.03990;
+    --md-wave-end: 0.62158;
   }
   70% {
-    clip-path: inset(0 35.626% 0 0.999%);
+    --md-wave-start: 0.00999;
+    --md-wave-end: 0.64374;
   }
   75% {
-    clip-path: inset(0 22.476% 0 28.677%);
+    --md-wave-start: 0.28677;
+    --md-wave-end: 0.77524;
   }
   80% {
-    clip-path: inset(0 10.903% 0 52.923%);
+    --md-wave-start: 0.52923;
+    --md-wave-end: 0.89097;
   }
   85% {
-    clip-path: inset(0 1.975% 0 72.716%);
+    --md-wave-start: 0.72716;
+    --md-wave-end: 0.98025;
   }
   90% {
-    clip-path: inset(0 -4.079% 0 87.541%);
+    --md-wave-start: 0.87541;
+    --md-wave-end: 1.04079;
   }
   95% {
-    clip-path: inset(0 -7.613% 0 97.193%);
+    --md-wave-start: 0.97193;
+    --md-wave-end: 1.07613;
   }
   100% {
-    clip-path: inset(0 -9.444% 0 101.444%);
+    --md-wave-start: 1.01444;
+    --md-wave-end: 1.09444;
   }
 }
 @keyframes wave-seg-secondary {
   0% {
-    clip-path: inset(0 100.889% 0 -8.889%);
+    --md-wave-start: -0.08889;
+    --md-wave-end: -0.00889;
   }
   5% {
-    clip-path: inset(0 93.499% 0 -7.813%);
+    --md-wave-start: -0.07813;
+    --md-wave-end: 0.06501;
   }
   10% {
-    clip-path: inset(0 81.354% 0 -5.434%);
+    --md-wave-start: -0.05434;
+    --md-wave-end: 0.18646;
   }
   15% {
-    clip-path: inset(0 67.375% 0 -2.839%);
+    --md-wave-start: -0.02839;
+    --md-wave-end: 0.32625;
   }
   19.15% {
-    clip-path: inset(0 54.976% 0 -0.686%);
+    --md-wave-start: -0.00686;
+    --md-wave-end: 0.45024;
   }
   20% {
-    clip-path: inset(0 52.836% 0 0.214%);
+    --md-wave-start: 0.00214;
+    --md-wave-end: 0.47164;
   }
   25% {
-    clip-path: inset(0 39.95% 0 5.476%);
+    --md-wave-start: 0.05476;
+    --md-wave-end: 0.60050;
   }
   30% {
-    clip-path: inset(0 27.245% 0 11.178%);
+    --md-wave-start: 0.11178;
+    --md-wave-end: 0.72755;
   }
   35% {
-    clip-path: inset(0 14.938% 0 17.649%);
+    --md-wave-start: 0.17649;
+    --md-wave-end: 0.85062;
   }
   40% {
-    clip-path: inset(0 3.158% 0 25.344%);
+    --md-wave-start: 0.25344;
+    --md-wave-end: 0.96842;
   }
   44.15% {
-    clip-path: inset(0 -6.066% 0 33.27%);
+    --md-wave-start: 0.33270;
+    --md-wave-end: 1.06066;
   }
   45% {
-    clip-path: inset(0 -7.87% 0 35.17%);
+    --md-wave-start: 0.35170;
+    --md-wave-end: 1.07870;
   }
   48.35% {
-    clip-path: inset(0 -14.447% 0 44.547%);
+    --md-wave-start: 0.44547;
+    --md-wave-end: 1.14447;
   }
   50% {
-    clip-path: inset(0 -16.722% 0 49.86%);
+    --md-wave-start: 0.49860;
+    --md-wave-end: 1.16722;
   }
   55% {
-    clip-path: inset(0 -20.394% 0 68.911%);
+    --md-wave-start: 0.68911;
+    --md-wave-end: 1.20394;
   }
   60% {
-    clip-path: inset(0 -22.703% 0 88.61%);
+    --md-wave-start: 0.88610;
+    --md-wave-end: 1.22703;
   }
   65% {
-    clip-path: inset(0 -26.618% 0 105.473%);
+    --md-wave-start: 1.05473;
+    --md-wave-end: 1.26618;
   }
   70% {
-    clip-path: inset(0 -31.852% 0 119.174%);
+    --md-wave-start: 1.19174;
+    --md-wave-end: 1.31852;
   }
   75% {
-    clip-path: inset(0 -37.519% 0 130.018%);
+    --md-wave-start: 1.30018;
+    --md-wave-end: 1.37519;
   }
   80% {
-    clip-path: inset(0 -42.98% 0 138.269%);
+    --md-wave-start: 1.38269;
+    --md-wave-end: 1.42980;
   }
   85% {
-    clip-path: inset(0 -47.91% 0 144.2%);
+    --md-wave-start: 1.44200;
+    --md-wave-end: 1.47910;
   }
   90% {
-    clip-path: inset(0 -52.234% 0 148.138%);
+    --md-wave-start: 1.48138;
+    --md-wave-end: 1.52234;
   }
   95% {
-    clip-path: inset(0 -56.019% 0 150.427%);
+    --md-wave-start: 1.50427;
+    --md-wave-end: 1.56019;
   }
   100% {
-    clip-path: inset(0 -59.389% 0 151.389%);
+    --md-wave-start: 1.51389;
+    --md-wave-end: 1.59389;
   }
 }
 /* Segmented button checkmark draw-in (@material/web labs). */

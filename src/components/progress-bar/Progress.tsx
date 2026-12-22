@@ -1,3 +1,5 @@
+import {CSSProperties, useRef, useState} from "react";
+import {useIsomorphicLayoutEffect} from "../../utils/_useIsomorphicLayoutEffect";
 import {cn} from "../../utils/helpers";
 
 export interface ProgressLabels {
@@ -22,29 +24,82 @@ export interface ProgressProps {
   wavy?: boolean;
 }
 
-/* Sine-like stroke (quadratic approximation), amplitude 3, centered in a
- * (thickness + 6)px-tall box. The determinate active wave is wavelength 40,
- * the indeterminate one 20 (md.comp tokens). 2460px spans any realistic bar;
- * a half wavelength is `q<wavelength/4> ∓6 <wavelength/2> 0`. */
-function wavePath(center: number, wavelength = 40): string {
-  const control = wavelength / 4;
-  const half = wavelength / 2;
-  const reps = Math.ceil(2460 / wavelength);
-  const cycle = `q${control} -6 ${half} 0q${control} 6 ${half} 0`;
-  return `M0 ${center}${cycle.repeat(reps)}`;
+const WAVELENGTH = 40;
+
+/** One SVG dash per moving segment. Clipping a longer stroke cuts through
+ * the wave and discards its round caps. Resize only the underlying geometry
+ * here. CSS advances the wave and both ends without rendering per frame. */
+function LinearWave({
+  thickness,
+  value,
+  indeterminate,
+}: {
+  thickness: number;
+  value: number;
+  indeterminate?: boolean;
+}) {
+  const svg = useRef<SVGSVGElement>(null);
+  // The viewBox scales this initial width until the first client measurement.
+  const [width, setWidth] = useState(320);
+  useIsomorphicLayoutEffect(() => {
+    const surface = svg.current;
+    if (!surface) return;
+    const measure = () => {
+      if (surface.clientWidth) setWidth(surface.clientWidth);
+    };
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(surface);
+    return () => observer.disconnect();
+  }, []);
+
+  const height = thickness + 6;
+  // An extra cycle lets the wave translate left by a whole wavelength.
+  // pathLength normalizes arc distance to horizontal units per cycle.
+  const cycles = Math.ceil(width / WAVELENGTH) + 1;
+  const path = {
+    d: `M0 ${height / 2}` + "q10 -6 20 0q10 6 20 0".repeat(cycles),
+    pathLength: cycles * WAVELENGTH,
+    stroke: "currentColor",
+    strokeLinecap: "round" as const,
+    strokeWidth: thickness,
+  };
+
+  return (
+    <svg
+      ref={svg}
+      aria-hidden
+      className="pointer-events-none absolute inset-0 text-primary"
+      fill="none"
+      height={height}
+      width="100%"
+      viewBox={`0 0 ${width} ${height}`}
+      preserveAspectRatio="none"
+      style={
+        {
+          "--md-wave-width": width,
+          "--md-wave-thickness": thickness,
+        } as CSSProperties
+      }>
+      {indeterminate ? (
+        <>
+          <path {...path} className="waveSeg waveSegPrimary" />
+          <path {...path} className="waveSeg waveSegSecondary" />
+        </>
+      ) : (
+        <path
+          {...path}
+          className="waveSeg waveDeterminate"
+          style={{"--md-wave-end": value / 100} as CSSProperties}
+        />
+      )}
+    </svg>
+  );
 }
 
-/**
- * M3 Expressive linear progress indicator: primary active indicator over
- * a secondary-container track with a 4px gap and a stop indicator.
- * Determinate transitions follow @material/web (250ms); the flat
- * indeterminate runs the @material/web 2s two-bar choreography. The `wavy`
- * indeterminate runs that same two-bar choreography — two primary segments
- * sweep across the track (their head/tail clip-path is derived from the flat
- * variant's translate/scale timing) — but each segment shows the same
- * traveling sine as the determinate active indicator (wavelength 40,
- * amplitude 3, one wavelength per second).
- */
+/** M3 Expressive progress. The flat and wavy indicators use the same
+ * 250ms determinate transition and 2s indeterminate two-bar timing. */
 function Progress({
   className,
   indeterminate,
@@ -57,28 +112,6 @@ function Progress({
   const clamped = Math.min(100, Math.max(0, value));
   const height = wavy ? thickness + 6 : thickness;
 
-  // Traveling sine stroke shared by every wavy surface (determinate active
-  // indicator and both indeterminate segments). The 2460px width spans any
-  // realistic bar; `.wavePhase` shifts it one wavelength (40px) per second.
-  const renderWave = () => (
-    <div className="wavePhase">
-      <svg
-        aria-hidden
-        className="shrink-0"
-        fill="none"
-        height={height}
-        viewBox={`0 0 2460 ${height}`}
-        width={2460}>
-        <path
-          d={wavePath(height / 2)}
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeWidth={thickness}
-        />
-      </svg>
-    </div>
-  );
-
   return (
     <div
       aria-label={l.label}
@@ -90,23 +123,13 @@ function Progress({
       style={{height}}>
       {indeterminate ? (
         wavy ? (
-          // Two primary wave segments sweep across a secondary-container
-          // track — the @material/web 2s two-bar choreography (each segment's
-          // head/tail clip-path is derived from the flat variant's
-          // translate/scale timing), but the active indicator is the same
-          // traveling sine as the determinate variant.
-          <div className="absolute inset-0 overflow-hidden">
+          <>
             <div
               className="absolute inset-x-0 top-1/2 -translate-y-1/2 rounded-full bg-secondary-container"
               style={{height: thickness}}
             />
-            <div className="waveSeg waveSegPrimary text-primary">
-              {renderWave()}
-            </div>
-            <div className="waveSeg waveSegSecondary text-primary">
-              {renderWave()}
-            </div>
-          </div>
+            <LinearWave thickness={thickness} value={clamped} indeterminate />
+          </>
         ) : (
           // @material/web two-bar: a primary + a secondary bar translate and
           // scale across the secondary-container track.
@@ -126,11 +149,7 @@ function Progress({
         <>
           {/* active indicator */}
           {wavy ? (
-            <div
-              className="linearDeterminate absolute inset-y-0 left-0 overflow-hidden text-primary"
-              style={{width: `${clamped}%`}}>
-              {renderWave()}
-            </div>
+            <LinearWave thickness={thickness} value={clamped} />
           ) : (
             <div
               className="linearDeterminate absolute inset-y-0 left-0 rounded-full bg-primary"
