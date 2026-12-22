@@ -1,4 +1,9 @@
-import {KeyboardEvent as ReactKeyboardEvent, ReactNode, useRef} from "react";
+import {
+  KeyboardEvent as ReactKeyboardEvent,
+  ReactNode,
+  useId,
+  useRef,
+} from "react";
 import {cn} from "../../utils/helpers";
 import {useControlled} from "../../utils/_useControlled";
 import {useIsomorphicLayoutEffect} from "../../utils/_useIsomorphicLayoutEffect";
@@ -39,7 +44,8 @@ export function useTabIndicator(selected: string) {
     const dx = previous.left - next.left;
     const scale = previous.width / next.width;
     if (dx === 0 && scale === 1) return;
-    indicator.animate(
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    indicator.animate?.(
       [
         {transform: `translateX(${dx}px) scaleX(${scale})`},
         {transform: "none"},
@@ -54,8 +60,7 @@ export function useTabIndicator(selected: string) {
 /**
  * Shared roving-focus keyboard handler for a tablist: Left/Right move between
  * enabled tabs (with wrap), Home/End jump to the first/last, and the tab is
- * activated as focus lands on it (automatic activation, WAI-ARIA tabs). Tab
- * buttons must carry id `tab-<id>`.
+ * activated as focus lands on it (automatic activation, WAI-ARIA tabs).
  */
 export function onTabListKeyDown(
   event: ReactKeyboardEvent<HTMLDivElement>,
@@ -87,9 +92,10 @@ export function onTabListKeyDown(
   const target = enabled[next];
   if (!target) return;
   select(target.id);
-  event.currentTarget
-    .querySelector<HTMLElement>(`[id="tab-${target.id}"]`)
-    ?.focus();
+  const buttons = event.currentTarget.querySelectorAll<HTMLElement>(
+    '[role="tab"]:not(:disabled)',
+  );
+  buttons[next]?.focus();
 }
 
 export interface TabItem {
@@ -107,6 +113,7 @@ export interface TabsPrimaryProps {
   onChange?: (id: string) => void;
   /** Class for the selected tab's panel. */
   panelClassName?: string;
+  scrollable?: boolean;
   selected?: string;
   tabs: TabItem[];
 }
@@ -121,15 +128,20 @@ function TabsPrimary({
   defaultSelected,
   onChange,
   panelClassName,
+  scrollable,
   selected: selectedProp,
   tabs,
 }: TabsPrimaryProps) {
   useRipple();
-  const [selected, setSelected] = useControlled(
+  const prefix = useId();
+  const [selection, setSelected] = useControlled(
     selectedProp,
-    defaultSelected ?? tabs[0]?.id ?? "",
+    defaultSelected ?? tabs.find((tab) => !tab.disabled)?.id ?? "",
   );
-  const selectedTab = tabs.find((tab) => tab.id === selected);
+  const selectedTab =
+    tabs.find((tab) => !tab.disabled && tab.id === selection) ??
+    tabs.find((tab) => !tab.disabled);
+  const selected = selectedTab?.id ?? "";
   const hasIcons = tabs.some((tab) => tab.icon);
   const indicatorRef = useTabIndicator(selected);
 
@@ -144,21 +156,26 @@ function TabsPrimary({
         className="flex flex-row items-stretch overflow-x-auto border-b border-outline-variant"
         onKeyDown={(event) => onTabListKeyDown(event, tabs, selected, select)}
         role="tablist">
-        {tabs.map((tab) => {
+        {tabs.map((tab, index) => {
           const isSelected = tab.id === selected;
           return (
             <button
-              aria-controls={tab.content ? `panel-${tab.id}` : undefined}
+              aria-controls={
+                isSelected && tab.content !== undefined
+                  ? `${prefix}-panel`
+                  : undefined
+              }
               aria-selected={isSelected}
               className={cn(
                 "state-layer flex w-full min-w-20 flex-auto items-center justify-center px-4 text-center text-title-small transition-colors duration-200 disabled:cursor-not-allowed disabled:text-on-surface/38 sm:min-w-max",
                 hasIcons ? "h-16" : "h-12",
+                scrollable && "w-auto flex-none",
                 isSelected
                   ? "text-primary"
                   : "text-on-surface-variant hover:text-on-surface focus-visible:text-on-surface",
               )}
               disabled={tab.disabled}
-              id={`tab-${tab.id}`}
+              id={`${prefix}-tab-${index}`}
               key={tab.id}
               onClick={() => select(tab.id)}
               role="tab"
@@ -188,12 +205,12 @@ function TabsPrimary({
 
       {selectedTab?.content !== undefined ? (
         <div
-          aria-labelledby={`tab-${selectedTab.id}`}
+          aria-labelledby={`${prefix}-tab-${tabs.indexOf(selectedTab)}`}
           className={cn(
             "flex w-full flex-col gap-4 p-4 text-body-medium text-on-surface",
             panelClassName,
           )}
-          id={`panel-${selectedTab.id}`}
+          id={`${prefix}-panel`}
           role="tabpanel">
           {selectedTab.content}
         </div>

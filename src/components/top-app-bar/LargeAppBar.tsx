@@ -5,6 +5,7 @@ import {type CollapsingAppBarProps} from "./MediumAppBar";
  * height 120 (152 with a subtitle). The M3 baseline large app bar is no
  * longer recommended; this is the flexible default. */
 function LargeAppBar({
+  centered,
   children,
   className,
   leftElement,
@@ -28,7 +29,11 @@ function LargeAppBar({
           {rightElement}
         </div>
       </div>
-      <div className="mt-auto flex w-full flex-col px-4">
+      <div
+        className={cn(
+          "mt-auto flex w-full flex-col px-4",
+          centered && "items-center text-center",
+        )}>
         <h1 className="text-display-small">{title ?? children}</h1>
         {hasSubtitle ? (
           <p className="text-title-medium text-on-surface-variant">

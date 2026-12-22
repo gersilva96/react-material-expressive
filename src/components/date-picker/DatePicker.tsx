@@ -4,21 +4,11 @@ import {Button} from "../button/Button";
 import {Dialog} from "../dialogs/Dialog";
 import {DialogContext} from "../dialogs/_context";
 import {IconButton} from "../button/IconButton";
-import {InputOutlined} from "../text-field/InputOutlined";
+import {DateInput, calendarIcon, editIcon} from "./_DateInput";
+import {useControlled} from "../../utils/_useControlled";
 import {useOutsideClose} from "../_useOutsideClose";
 import {Calendar, type CalendarLabels} from "./_Calendar";
-import {formatHeadline, formatShort, startOfDay} from "./_dateUtils";
-
-const calendarIcon = (
-  <svg aria-hidden className="h-6 w-6 fill-current" viewBox="0 0 24 24">
-    <path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z" />
-  </svg>
-);
-const editIcon = (
-  <svg aria-hidden className="h-6 w-6 fill-current" viewBox="0 0 24 24">
-    <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
-  </svg>
-);
+import {formatHeadline} from "./_dateUtils";
 
 export interface DatePickerLabels extends CalendarLabels {
   /** Cancel action. Default "Cancel". */
@@ -27,8 +17,9 @@ export interface DatePickerLabels extends CalendarLabels {
   confirm?: ReactNode;
   /** Field label in keyboard-input mode. Default "Date". */
   inputLabel?: string;
-  /** Field placeholder in keyboard-input mode. Default "mm/dd/yyyy". */
+  /** Input hint. The default follows locale order. */
   inputPlaceholder?: string;
+  invalidDate?: string;
   /** Supporting line above the headline. Default "Select date". */
   supporting?: ReactNode;
   /** Toggle aria-label while in input mode. Default "Switch to calendar". */
@@ -41,10 +32,12 @@ const DATE_LABELS: Required<DatePickerLabels> = {
   cancel: "Cancel",
   confirm: "OK",
   inputLabel: "Date",
-  inputPlaceholder: "mm/dd/yyyy",
+  inputPlaceholder: "",
+  invalidDate: "Enter a valid date",
   nextMonth: "Next month",
   previousMonth: "Previous month",
   selectYear: "Select year",
+  selectMonth: "Select month",
   supporting: "Select date",
   switchToCalendar: "Switch to calendar",
   switchToInput: "Switch to keyboard input",
@@ -99,7 +92,7 @@ function DatePickerBody({
   const l = {...DATE_LABELS, ...labels};
   const [draft, setDraft] = useState<Date | null>(value);
   const [inputMode, setInputMode] = useState(!!input);
-  const [text, setText] = useState(formatShort(value, locale));
+  const [invalid, setInvalid] = useState(false);
   // Name the dialog by its supporting line ("Select date").
   const {headlineId, setLabelled} = useContext(DialogContext);
   useEffect(() => {
@@ -128,7 +121,10 @@ function DatePickerBody({
           <IconButton
             aria-label={inputMode ? l.switchToCalendar : l.switchToInput}
             icon={inputMode ? calendarIcon : editIcon}
-            onClick={() => setInputMode((m) => !m)}
+            onClick={() => {
+              setInvalid(false);
+              setInputMode((m) => !m);
+            }}
             variant="standard"
           />
         </div>
@@ -139,15 +135,16 @@ function DatePickerBody({
       <div className="min-h-[300px] py-2">
         {inputMode ? (
           <div className="px-6 py-2">
-            <InputOutlined
+            <DateInput
               label={l.inputLabel}
-              onChange={(e) => {
-                setText(e.target.value);
-                const parsed = new Date(e.target.value);
-                setDraft(isNaN(parsed.getTime()) ? null : startOfDay(parsed));
-              }}
               placeholder={l.inputPlaceholder}
-              value={text}
+              invalidDate={l.invalidDate}
+              locale={locale}
+              min={min}
+              max={max}
+              value={draft}
+              onChange={setDraft}
+              onInvalidChange={setInvalid}
             />
           </div>
         ) : (
@@ -156,10 +153,7 @@ function DatePickerBody({
             locale={locale}
             max={max}
             min={min}
-            onSelect={(d) => {
-              setDraft(d);
-              setText(formatShort(d, locale));
-            }}
+            onSelect={setDraft}
             value={draft}
             weekStartsOn={weekStartsOn}
           />
@@ -171,7 +165,7 @@ function DatePickerBody({
         <Button onClick={onClose} variant="text">
           {l.cancel}
         </Button>
-        <Button onClick={commit} variant="text">
+        <Button disabled={invalid} onClick={commit} variant="text">
           {l.confirm}
         </Button>
       </div>
@@ -184,14 +178,17 @@ export interface DatePickerDockedLabels extends CalendarLabels {
   field?: string;
   /** Calendar-open button aria-label. Default "Open calendar". */
   openCalendar?: string;
+  invalidDate?: string;
 }
 
 const DOCKED_LABELS: Required<DatePickerDockedLabels> = {
   field: "Date",
   nextMonth: "Next month",
   openCalendar: "Open calendar",
+  invalidDate: "Enter a valid date",
   previousMonth: "Previous month",
   selectYear: "Select year",
+  selectMonth: "Select month",
 };
 
 export interface DatePickerDockedProps {
@@ -222,33 +219,66 @@ function DatePickerDocked({
   min,
   onChange,
   supportingText,
-  value = null,
+  value,
   weekStartsOn,
 }: DatePickerDockedProps) {
   const l = {...DOCKED_LABELS, ...labels};
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const popupId = useId();
+  const trigger = useRef<HTMLButtonElement>(null);
+  const [selected, setSelected] = useControlled(value, null);
+  const [invalid, setInvalid] = useState(false);
+  const change = (next: Date | null) => {
+    setSelected(next);
+    onChange?.(next);
+  };
+  const close = () => {
+    setOpen(false);
+    trigger.current?.focus();
+  };
   useOutsideClose(ref, () => setOpen(false), open);
 
   return (
-    <div className={cn("relative w-full", className)} ref={ref}>
-      <InputOutlined
+    <div
+      className={cn("relative w-full", className)}
+      ref={ref}
+      onBlur={(event) => {
+        if (
+          event.relatedTarget instanceof Node &&
+          !event.currentTarget.contains(event.relatedTarget)
+        )
+          setOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          event.preventDefault();
+          event.stopPropagation();
+          close();
+        }
+      }}>
+      <DateInput
+        commitOnBlur
+        calendarOpen={open}
+        invalidDate={l.invalidDate}
+        locale={locale}
+        max={max}
+        min={min}
+        onChange={change}
+        onInvalidChange={setInvalid}
         error={error}
         errorText={errorText}
-        inputClassName="cursor-pointer"
         label={l.field}
-        onFocus={() => setOpen(true)}
-        readOnly
         rightElement={
           <button
+            ref={trigger}
             aria-controls={open ? popupId : undefined}
             aria-expanded={open}
             aria-haspopup="dialog"
             aria-label={l.openCalendar}
             className={cn(
               "state-layer flex h-10 w-10 cursor-pointer items-center justify-center rounded-full",
-              error ? "text-error" : "text-on-surface-variant",
+              error || invalid ? "text-error" : "text-on-surface-variant",
             )}
             onClick={() => setOpen((o) => !o)}
             type="button">
@@ -256,7 +286,7 @@ function DatePickerDocked({
           </button>
         }
         supportingText={supportingText}
-        value={formatShort(value, locale)}
+        value={selected}
       />
       {open ? (
         <div
@@ -270,10 +300,12 @@ function DatePickerDocked({
             max={max}
             min={min}
             onSelect={(d) => {
-              onChange?.(d);
-              setOpen(false);
+              change(d);
+              setInvalid(false);
+              close();
             }}
-            value={value}
+            focusOnMount
+            value={selected}
             weekStartsOn={weekStartsOn}
           />
         </div>

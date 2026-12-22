@@ -22,6 +22,8 @@ function grow(event: PointerEvent) {
   const host = target?.closest?.(HOSTS);
   if (
     !host ||
+    !host.animate ||
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ||
     host.matches(":disabled") ||
     host.getAttribute("aria-disabled") === "true"
   ) {

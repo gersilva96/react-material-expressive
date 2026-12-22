@@ -1,9 +1,11 @@
-import {MouseEventHandler, ReactNode, useEffect} from "react";
+import {MouseEventHandler, ReactNode, useRef} from "react";
 import {Icon} from "../../elements/common/Icon";
 import {cn} from "../../utils/helpers";
 import {useRipple} from "../../utils/_ripple";
 import {IconButton} from "../button/IconButton";
 import {useDismissable} from "../_useDismissable";
+import {useFocusTrap} from "../_useFocusTrap";
+import {useScrollLock} from "../_useScrollLock";
 import {MenuGlyph} from "./_MenuGlyph";
 import {NavRailItem} from "./NavRailItem";
 
@@ -36,6 +38,8 @@ export interface NavigationRailProps {
    * extends. Drive it from the menu button (rendered when `onMenuClick`
    * is set). */
   expanded?: boolean;
+  /** Use an external button to reveal an entirely hidden rail. */
+  hideWhenCollapsed?: boolean;
   /** FAB icon (24px box). Renders the rail FAB, which morphs into an
    * extended FAB while the rail expands. */
   fabIcon?: ReactNode;
@@ -79,6 +83,7 @@ function NavigationRail({
   children,
   className,
   expanded,
+  hideWhenCollapsed,
   fabIcon,
   fabLabel,
   labels,
@@ -105,17 +110,20 @@ function NavigationRail({
   // preferred over Compose's constant-surface + layer unmount).
   const modalOpen = !!modal && (!!expanded || scrim.exiting);
 
-  useEffect(() => {
-    if (!isModalOpen || !onClose) return;
-    const handler = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", handler);
-    return () => document.removeEventListener("keydown", handler);
-  }, [isModalOpen, onClose]);
-
+  const panel = useRef<HTMLElement>(null);
+  useScrollLock(isModalOpen);
+  const trap = useFocusTrap(
+    panel,
+    isModalOpen,
+    "button:not(:disabled),a[href]",
+    onClose,
+  );
+  if (hideWhenCollapsed && !expanded) return null;
   const rail = (
     <nav
+      ref={panel}
+      tabIndex={isModalOpen ? -1 : undefined}
+      onKeyDown={isModalOpen ? trap : undefined}
       className={cn(
         "rail",
         narrow && "railNarrow",
@@ -167,7 +175,11 @@ function NavigationRail({
   if (!modal) return rail;
 
   return (
-    <div className={cn("relative h-full", narrow ? "w-20" : "w-24")}>
+    <div
+      className={cn(
+        "relative h-full",
+        hideWhenCollapsed ? "w-0" : narrow ? "w-20" : "w-24",
+      )}>
       {scrim.mounted ? (
         <div
           className={cn(

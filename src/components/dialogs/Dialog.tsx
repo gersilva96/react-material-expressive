@@ -1,6 +1,7 @@
-import {MouseEvent, ReactNode, useEffect, useId, useRef, useState} from "react";
+import {MouseEvent, ReactNode, useId, useRef, useState} from "react";
 import {cn} from "../../utils/helpers";
 import {useDismissable} from "../_useDismissable";
+import {useScrollLock} from "../_useScrollLock";
 import {useFocusTrap} from "../_useFocusTrap";
 import {DialogContext} from "./_context";
 import {DialogBody} from "./DialogBody";
@@ -12,6 +13,7 @@ export interface DialogProps {
   className?: string;
   /** Close on scrim click / Escape. Default true. */
   dismissable?: boolean;
+  fullScreen?: boolean;
   isVisible: boolean;
   /** Accessible name used when no Dialog.Header headline is rendered. */
   label?: string;
@@ -28,6 +30,7 @@ function Dialog({
   children,
   className,
   dismissable = true,
+  fullScreen = false,
   isVisible,
   label,
   onClose,
@@ -41,27 +44,16 @@ function Dialog({
   const headlineId = useId();
   const [labelled, setLabelled] = useState(false);
 
-  useEffect(() => {
-    if (!mounted) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previous;
-    };
-  }, [mounted]);
+  useScrollLock(mounted);
 
   // mw's <dialog>.showModal() moves focus into the dialog, traps Tab and
   // restores focus on close; this div-based panel replicates that.
-  const trapTab = useFocusTrap(panel, mounted);
-
-  useEffect(() => {
-    if (!isVisible || !dismissable) return;
-    const handler = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", handler);
-    return () => document.removeEventListener("keydown", handler);
-  }, [dismissable, isVisible, onClose]);
+  const trapTab = useFocusTrap(
+    panel,
+    mounted,
+    undefined,
+    isVisible && dismissable ? onClose : undefined,
+  );
 
   if (!mounted) return null;
 
@@ -72,7 +64,8 @@ function Dialog({
   return (
     <div
       className={cn(
-        "fixed inset-0 z-[var(--md-sys-z-modal)] flex items-center justify-center bg-scrim/32 p-4",
+        "fixed inset-0 z-[var(--md-sys-z-modal)] flex items-center justify-center",
+        !fullScreen && "bg-scrim/32 p-4",
         exiting ? "animate-scrim-out" : "animate-scrim-in",
       )}
       onClick={handleScrim}>
@@ -81,7 +74,9 @@ function Dialog({
         aria-labelledby={labelled ? headlineId : undefined}
         aria-modal="true"
         className={cn(
-          "flex max-h-[calc(100vh-48px)] w-full max-w-[560px] min-w-[280px] flex-col gap-4 overflow-y-auto rounded-extra-large bg-surface-container-high p-6 text-on-surface shadow-mm-3 outline-none",
+          fullScreen
+            ? "flex h-full w-full flex-col gap-4 overflow-y-auto bg-surface-container-high text-on-surface outline-none"
+            : "flex max-h-[calc(100vh-48px)] w-full max-w-[560px] min-w-[280px] flex-col gap-4 overflow-y-auto rounded-extra-large bg-surface-container-high p-6 text-on-surface shadow-mm-3 outline-none",
           exiting ? "animate-dialog-out" : "animate-dialog-in",
           className,
         )}

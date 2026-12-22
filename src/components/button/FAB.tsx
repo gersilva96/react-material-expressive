@@ -8,6 +8,22 @@ export type FABSize = "fab" | "fabMedium" | "fabLarge";
  * (primary-container is the spec default). */
 export type FABVariant = "primary" | "secondary" | "tertiary";
 
+const SOLID: Record<FABVariant, string> = {
+  primary: "bg-primary text-on-primary",
+  secondary: "bg-secondary text-on-secondary",
+  tertiary: "bg-tertiary text-on-tertiary",
+};
+
+/** Shared by FAB and ExtendedFAB. Container classes live in styles.css. */
+export function fabColor(variant: FABVariant, solid: boolean) {
+  return solid
+    ? cn(
+        SOLID[variant],
+        "disabled:bg-on-surface/12 disabled:text-on-surface/38",
+      )
+    : variant;
+}
+
 const FAB_ICON_SIZE: Record<FABSize, number> = {
   fab: 24,
   fabMedium: 28,
@@ -20,6 +36,8 @@ export interface FABProps extends ComponentProps<"button"> {
   /** Container: 56 (fab) / 80 (fabMedium, default — "most recommended"
    * per the spec) / 96 (fabLarge). */
   size?: FABSize;
+  /** Use the solid color and matching on-color instead of the container pair. */
+  solid?: boolean;
   variant?: FABVariant;
 }
 
@@ -35,6 +53,7 @@ function FAB({
   className,
   icon,
   size = "fabMedium",
+  solid = false,
   type = "button",
   variant = "primary",
   ...props
@@ -42,7 +61,12 @@ function FAB({
   useRipple();
   return (
     <button
-      className={cn("fab", size !== "fab" && size, variant, className)}
+      className={cn(
+        "fab",
+        size !== "fab" && size,
+        fabColor(variant, solid),
+        className,
+      )}
       type={type}
       {...props}>
       <Icon icon={icon ?? children} size={FAB_ICON_SIZE[size]} />

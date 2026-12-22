@@ -10,6 +10,7 @@ precompiled CSS and runtime token theming. `CLAUDE.md` is just a pointer
 - [README.md](README.md) — consumer docs: install, quickstart, theming,
   icons, media/link injection, i18n, exports.
 - [llms.txt](llms.txt) — LLM index of every `docs/components/*.md`.
+- [material/](material/README.md) — official family matrix and source change checks.
 - [FOUNDATIONS.md](FOUNDATIONS.md) — the authoritative M3 sources and the
   cross-cutting foundations (tokens, state layers, motion, elevation, type).
 - [docs/components/](docs/components) — per-component API, variants, spec
@@ -26,6 +27,8 @@ src/
 │   ├── _useDismissable.ts    # internal: overlays with exit animation
 │   ├── _useOutsideClose.ts   # internal: close on outside click
 │   ├── _usePopoverPosition.ts # internal: portaled popover placement (flip/shift)
+│   ├── _roving.ts            # internal: shared list and chip group keyboard focus
+│   ├── _useScrollLock.ts     # internal: counted body scroll locks for overlapping surfaces
 │   └── _useFocusTrap.ts      # internal: modal focus-in/restore + Tab trap
 ├── elements/common/          # primitives (Amount, Checkbox, Switch, Img…)
 │   └── _media.tsx            # internal: media-injection contract + native <img>
@@ -67,6 +70,17 @@ still come from `styles.css`).
   tooltip→modal→snackbar) is defined in `styles.css` `:root` and documented in
   FOUNDATIONS.md → Stacking & z-index. Intra-component stacking (sliders,
   avatars, the icon-over-fill) stays a local literal — only overlays tokenize.
+- **Search layering**: leave the resting input in normal flow. Reveal obscured fields
+  on focus and elevate the docked field only with its open results. Paint the
+  fixed scrim before the field in the same stacking context. Use CSS anchor
+  positioning for vertical scroll tracking where available. Keep
+  `_usePopoverPosition` for flipping, sizing and fallback coordinates.
+  Host fixed navigation belongs on the sticky layer.
+- **Shared fields**: filled and outlined text controls, Select and Combobox
+  use `_fieldShared.fieldSurface` for the Expressive container and in-field
+  label. Keep variant wrappers thin. Internal controls stay off the barrel.
+- **Selection**: lists and chip groups share roving focus. ScrollField and
+  TimePicker share the wheel and direct-entry primitives in `scroll-field/_Field`.
 - **Icons** are always `ReactNode` props; zero icon libraries. Item icons sit
   in a fixed 24×24 box.
 - **Images/links**: no Image/Link components. Media is injectable with
@@ -87,8 +101,9 @@ still come from `styles.css`).
 
 Interactive components own their semantics — don't push this onto consumers:
 
-- **Focus**: modals (Dialog, sheets) move focus in on open, trap Tab/Shift+Tab
-  and restore focus on close via the shared `_useFocusTrap`. Menus use roving
+- **Focus**: modals (Dialog, modal sheets, expanded modal rail, full-screen search) move focus in on open, trap Tab/Shift+Tab
+  and restore focus on close via the shared `_useFocusTrap`. Only the top layer
+  handles Escape. Standard sheets leave page focus and scrolling alone. Menus use roving
   focus.
 - **ARIA**: correct roles and `aria-expanded`/`controls`/`selected`/`checked`/
   `modal`/`current` plus live regions where state changes must be announced.
@@ -114,6 +129,7 @@ Never land a behavior change leaving docs that say otherwise.
 
 | Command                                 | What it does                                                      |
 | --------------------------------------- | ----------------------------------------------------------------- |
+| `npm run audit:material` | Compare the official component sitemap, tabs and token data with the reviewed snapshot. See `material/README.md`. |
 | `npm run build`                         | clean → build:css (Tailwind CLI) → build:lib (tsup) → copy:themes |
 | `npm run build:css`                     | compile `src/styles.css` → `dist/styles.css` (minified)           |
 | `npm run build:lib`                     | tsup: ESM (.js) + CJS (.cjs) + dts for the root entry             |

@@ -42,15 +42,15 @@ export function FloatingLabel({
   useIsomorphicLayoutEffect(() => {
     if (prevFloating.current === floating) return;
     prevFloating.current = floating;
-    // The tween targets the inner TEXT spans, not the labels: the
-    // outlined floating label carries px-1 (notch padding) which
-    // polluted a label-level width ratio (scale came out ~0.97
-    // instead of ~1.27 and the swap popped the font size), and
-    // element scrollWidth is integer-rounded anyway. Span rects are
-    // sub-pixel and text-only.
+    // Compare only the glyph runs, excluding label padding.
     const floatingEl = floatingRef.current;
     const restingEl = restingRef.current;
-    if (!floatingEl || !restingEl) return;
+    if (
+      !floatingEl?.animate ||
+      !restingEl ||
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
 
     const f = floatingEl.getBoundingClientRect();
     const r = restingEl.getBoundingClientRect();
@@ -165,11 +165,9 @@ export function useFieldState(
 export function labelColor(opts: {
   disabled?: boolean;
   error?: boolean;
-  focused: boolean;
 }): string {
   if (opts.disabled) return "text-on-surface/38";
   if (opts.error) return "text-error";
-  if (opts.focused) return "text-primary";
   return "text-on-surface-variant";
 }
 
@@ -197,7 +195,7 @@ export function SupportingText({
       role={isError ? "alert" : undefined}
       id={id}
       className={cn(
-        "px-4 pt-1 text-body-small",
+        "px-4 pt-0.5 text-label-small",
         error ? "text-error" : "text-on-surface-variant",
       )}>
       {text}
@@ -220,5 +218,32 @@ export function FieldIcon({
       )}>
       {children}
     </span>
+  );
+}
+
+// Both M3E surfaces use a label inside the container. Keep the shape,
+// stroke and interaction states identical across text fields and pickers.
+export function fieldSurface(
+  outlined: boolean,
+  focused: boolean,
+  error?: boolean,
+  disabled?: boolean,
+) {
+  return cn(
+    "group relative flex w-full min-w-0 overflow-hidden rounded-medium transition-colors",
+    outlined
+      ? "bg-transparent ring-1 ring-inset ring-outline-variant"
+      : "bg-surface-container",
+    disabled
+      ? outlined
+        ? "ring-on-surface/10"
+        : "bg-on-surface/10"
+      : error
+        ? "bg-error-container caret-error ring-inset ring-error"
+        : "caret-primary",
+    !disabled &&
+      (focused
+        ? cn("ring-3 ring-inset", !error && "ring-primary")
+        : error && "ring-1"),
   );
 }

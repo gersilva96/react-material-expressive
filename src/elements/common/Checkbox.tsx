@@ -9,6 +9,7 @@ export interface CheckboxProps extends Omit<
   className?: string;
   /** Class for the visual box. */
   inputClassName?: string;
+  indeterminate?: boolean;
   label?: ReactNode;
 }
 
@@ -22,12 +23,15 @@ function Checkbox({
   className,
   disabled,
   inputClassName,
+  indeterminate,
+  ref,
   label,
   onChange,
   ...inputProps
 }: CheckboxProps) {
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     onChange?.(event);
+    if (indeterminate) event.currentTarget.indeterminate = true;
   };
 
   return (
@@ -39,6 +43,11 @@ function Checkbox({
       )}>
       <span className="relative inline-flex size-10 shrink-0 items-center justify-center">
         <input
+          ref={(node) => {
+            if (node) node.indeterminate = !!indeterminate;
+            if (typeof ref === "function") return ref(node);
+            if (ref) ref.current = node;
+          }}
           type="checkbox"
           className="peer absolute inset-0 z-1 size-full cursor-[inherit] appearance-none rounded-full outline-none"
           disabled={disabled}
@@ -49,7 +58,7 @@ function Checkbox({
         <span
           aria-hidden
           className={cn(
-            "peerLayer pointer-events-none absolute inset-0 rounded-full bg-on-surface opacity-0 peer-checked:bg-primary",
+            "peerLayer pointer-events-none absolute inset-0 rounded-full bg-on-surface opacity-0 peer-checked:bg-primary peer-indeterminate:bg-primary",
             !disabled &&
               "peer-hover:opacity-8 peer-focus-visible:opacity-12 peer-active:opacity-12",
           )}
@@ -61,10 +70,12 @@ function Checkbox({
           className={cn(
             "ease-md-linear pointer-events-none flex size-[18px] items-center justify-center rounded-[2px] border-2 transition-colors duration-[50ms] peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-secondary",
             !disabled &&
-              "border-on-surface-variant text-on-primary peer-checked:border-primary peer-checked:bg-primary",
+              "border-on-surface-variant text-on-primary peer-checked:border-primary peer-checked:bg-primary peer-indeterminate:border-primary peer-indeterminate:bg-primary",
             disabled &&
-              "border-on-surface/38 text-surface peer-checked:border-transparent peer-checked:bg-on-surface/38",
+              "border-on-surface/38 text-surface peer-checked:border-transparent peer-checked:bg-on-surface/38 peer-indeterminate:border-transparent peer-indeterminate:bg-on-surface/38",
             inputClassName,
+            indeterminate,
+            ref,
           )}>
           {/* shrink-0: the 18px viewBox must render 1:1, not get
            * squeezed to the 14px content box by the 2px border (it
@@ -76,15 +87,19 @@ function Checkbox({
             height={18}
             viewBox="0 0 18 18"
             width={18}>
-            <path
-              className="checkDraw"
-              d="M3.8 9.3 7.2 12.7 14.2 5.7"
-              pathLength={1}
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-            />
+            {indeterminate ? (
+              <path d="M4 9h10" stroke="currentColor" strokeWidth={2} />
+            ) : (
+              <path
+                className="checkDraw"
+                d="M3.8 9.3 7.2 12.7 14.2 5.7"
+                pathLength={1}
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+              />
+            )}
           </svg>
         </span>
       </span>

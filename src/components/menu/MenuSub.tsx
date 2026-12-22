@@ -3,6 +3,8 @@ import {
   ReactNode,
   useContext,
   useRef,
+  useId,
+  useEffect,
   useState,
 } from "react";
 import {createPortal} from "react-dom";
@@ -18,6 +20,8 @@ export interface MenuSubProps {
   className?: string;
   disabled?: boolean;
   label?: ReactNode;
+  /** Optional secondary line announced as a description. */
+  supportingText?: ReactNode;
   leftElement?: ReactNode;
 }
 
@@ -52,11 +56,16 @@ function MenuSub({
   className,
   disabled,
   label,
+  supportingText,
   leftElement,
 }: MenuSubProps) {
   useRipple();
+  const labelId = useId();
+  const detailId = useId();
   const {vibrant} = useContext(MenuContext);
-  const [open, setOpen] = useState(false);
+  const [show, setOpen] = useState(false);
+  const open = show && !disabled;
+  const menuId = useId();
   const [keyboard, setKeyboard] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const floating = useRef<HTMLDivElement>(null);
@@ -66,6 +75,13 @@ function MenuSub({
   });
 
   const clear = () => timer.current && clearTimeout(timer.current);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => {
+    if (disabled) {
+      clear();
+      setOpen(false);
+    }
+  }, [disabled]);
   const hoverOpen = () => {
     clear();
     timer.current = setTimeout(() => {
@@ -75,7 +91,9 @@ function MenuSub({
   };
   const hoverClose = () => {
     clear();
-    timer.current = setTimeout(() => setOpen(false), HOVER_CLOSE_MS);
+    timer.current = setTimeout(() => {
+      if (!floating.current?.contains(document.activeElement)) setOpen(false);
+    }, HOVER_CLOSE_MS);
   };
   const openByKey = () => {
     clear();
@@ -89,6 +107,7 @@ function MenuSub({
     : "text-on-surface-variant";
 
   const onKeyDown = (event: ReactKeyboardEvent<HTMLButtonElement>) => {
+    if (disabled) return;
     if (
       event.key === "ArrowRight" ||
       event.key === "Enter" ||
@@ -104,17 +123,21 @@ function MenuSub({
     <>
       <button
         aria-disabled={disabled || undefined}
+        aria-labelledby={labelId}
+        aria-describedby={supportingText != null ? detailId : undefined}
+        aria-controls={open ? menuId : undefined}
         aria-expanded={open}
         aria-haspopup="menu"
         className={cn(
-          "state-layer mx-1 my-0.5 flex h-11 items-center gap-2 rounded-extra-small px-3 text-left text-label-large first:rounded-t-medium last:rounded-b-medium disabled:cursor-not-allowed disabled:text-on-surface/38",
+          "state-layer mx-1 my-0.5 flex min-h-11 shrink-0 items-center gap-2 rounded-extra-small px-3 text-left text-label-large first:rounded-t-medium last:rounded-b-medium aria-disabled:cursor-not-allowed aria-disabled:text-on-surface/38",
           open && (vibrant ? "bg-on-tertiary-container/8" : "bg-on-surface/8"),
           labelColor,
           !disabled && "cursor-pointer",
           className,
         )}
-        disabled={disabled}
-        onClick={() => (open ? setOpen(false) : openByKey())}
+        onClick={
+          disabled ? undefined : () => (open ? setOpen(false) : openByKey())
+        }
         onKeyDown={onKeyDown}
         onMouseEnter={disabled ? undefined : hoverOpen}
         onMouseLeave={disabled ? undefined : hoverClose}
@@ -124,6 +147,7 @@ function MenuSub({
         type="button">
         {leftElement ? (
           <span
+            aria-hidden
             className={cn(
               "flex h-5 w-5 shrink-0 items-center justify-center leading-none",
               iconColor,
@@ -132,10 +156,24 @@ function MenuSub({
             {leftElement}
           </span>
         ) : null}
-        <span className="min-w-px flex-1" data-menu-label>
-          {label}
+        <span className="flex min-w-0 flex-1 flex-col [overflow-wrap:anywhere]">
+          <span id={labelId} data-menu-label>
+            {label}
+          </span>
+          {supportingText != null && (
+            <span
+              id={detailId}
+              className={cn(
+                "text-body-small",
+                iconColor,
+                disabled && "text-on-surface/38",
+              )}>
+              {supportingText}
+            </span>
+          )}
         </span>
         <span
+          aria-hidden
           className={cn(
             "flex h-5 w-5 shrink-0 items-center justify-center",
             iconColor,
@@ -154,6 +192,8 @@ function MenuSub({
               style={{left: pos.left, top: pos.top}}>
               <Menu
                 autoFocus={keyboard}
+                id={menuId}
+                aria-labelledby={labelId}
                 onClose={() => {
                   setOpen(false);
                   trigger.current?.focus();

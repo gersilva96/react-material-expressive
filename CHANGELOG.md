@@ -10,6 +10,50 @@ what to adjust when upgrading.
 
 ## [Unreleased]
 
+### Breaking changes for the next major
+
+- **Search.** Remove `divided`. Both layouts now use the contained style.
+  **Migration** — remove the prop. Set `layout="docked"` to keep docked
+  results below 600px. Move descendant CSS for suggestions to
+  `resultClassName`. The docked panel renders in a portal. Activating an item
+  closes it unless the handler calls `preventDefault()`.
+- **Chips.** Only filter (default) and input remain. **Migration** — replace
+  assist, suggestion and implicit action chips with square XS buttons using
+  the outlined or elevated variant. Set `variant="input"` for people chips.
+- **Lists.** **Migration** — change `plain` to `standard` and `expressive` to
+  `segmented` (default). Use the actions slot for secondary controls.
+- **Fields and pickers.** **Migration** — remove styles targeting the outlined
+  legend or filled underline. Labels sit inside both surfaces. Open docked
+  date calendars from the calendar button. The field now accepts typed dates.
+  Time pickers use the supporting label as an accessible name.
+- **Keyboard and accessibility.** **Migration** — use public item IDs instead
+  of targeting generated tab IDs. Selected menu choices expose radio or
+  checkbox roles. Name the trigger and use a single focusable tooltip child.
+
+### Added
+
+- Six carousel layouts, scroll fields, scroll and inline time pickers,
+  24-hour and horizontal dials, keyboard calendar navigation, typed date
+  ranges and a full-screen range calendar.
+- Full-screen search and dialogs, search app bars, centered flexible titles,
+  standard sheets, hidden collapsed rails, vertical dividers, scrollable tabs,
+  stacked snackbar actions and persistent rich tooltips.
+- Centered and vertical sliders, stops, solid FABs, mixed checkboxes, field
+  affixes, chip and list selection, expandable rows and menu supporting text.
+
+### Fixed
+
+- Resting search fields no longer cover sticky navigation. Docked suggestions
+  escape clipped cards and use the available space above or below the field.
+  Focus reveals an obscured bar. Docked sizing includes the bar and gap.
+  The dimmed backdrop stays behind the field during nested scrolling.
+- Scroll fields and time pickers keep native momentum across loop boundaries
+  and scale neighboring rows continuously.
+- Linear wavy progress keeps round stroke ends as segments move and resize.
+- Modal focus restoration and body scroll locking account for overlapping
+  surfaces. Tab IDs are scoped to their list and disabled tabs are skipped.
+
+
 ## [1.1.2] - 2026-06-21
 
 ### Fixed

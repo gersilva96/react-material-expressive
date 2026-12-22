@@ -1,4 +1,10 @@
-import {MouseEvent, MouseEventHandler, ReactNode, useContext} from "react";
+import {
+  MouseEvent,
+  MouseEventHandler,
+  ReactNode,
+  useContext,
+  useId,
+} from "react";
 import {cn} from "../../utils/helpers";
 import {useRipple} from "../../utils/_ripple";
 import {Badge} from "../badge/Badge";
@@ -13,6 +19,8 @@ export interface MenuItemProps {
   /** Keep the menu open after activation (e.g. a multi-select toggle). */
   keepOpen?: boolean;
   label?: ReactNode;
+  /** Optional secondary line announced as a description. */
+  supportingText?: ReactNode;
   leftElement?: ReactNode;
   onClick?: MouseEventHandler<HTMLButtonElement>;
   /** Trailing meta — shortcut text (label-large) or a 20px icon. */
@@ -34,12 +42,15 @@ function MenuItem({
   disabled,
   keepOpen,
   label,
+  supportingText,
   leftElement,
   onClick,
   rightElement,
   selected,
 }: MenuItemProps) {
   useRipple();
+  const labelId = useId();
+  const detailId = useId();
   const {vibrant, closeAll} = useContext(MenuContext);
 
   const labelColor = selected
@@ -58,6 +69,10 @@ function MenuItem({
       : "text-on-surface-variant";
 
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+    if (disabled) {
+      event.preventDefault();
+      return;
+    }
     onClick?.(event);
     if (!keepOpen) closeAll();
   };
@@ -65,12 +80,14 @@ function MenuItem({
   return (
     <button
       aria-disabled={disabled || undefined}
+      aria-labelledby={labelId}
+      aria-describedby={supportingText != null ? detailId : undefined}
       className={cn(
         // The button IS the inset state layer. First/last items round
         // their outer corner to corner-medium (12) — concentric with
         // the menu's corner-large (16) at the 4dp inset; selected
         // morphs every corner to corner-medium with a tertiary fill.
-        "state-layer mx-1 my-0.5 flex h-11 items-center gap-2 px-3 text-left text-label-large first:rounded-t-medium last:rounded-b-medium disabled:cursor-not-allowed disabled:text-on-surface/38",
+        "state-layer mx-1 my-0.5 flex min-h-11 shrink-0 items-center gap-2 px-3 text-left text-label-large first:rounded-t-medium last:rounded-b-medium aria-disabled:cursor-not-allowed aria-disabled:text-on-surface/38",
         selected
           ? cn(
               "rounded-medium",
@@ -81,13 +98,20 @@ function MenuItem({
         !disabled && "cursor-pointer",
         className,
       )}
-      disabled={disabled}
       onClick={handleClick}
-      role="menuitem"
+      aria-checked={selected}
+      role={
+        selected === undefined
+          ? "menuitem"
+          : keepOpen
+            ? "menuitemcheckbox"
+            : "menuitemradio"
+      }
       tabIndex={-1}
       type="button">
       {leftElement ? (
         <span
+          aria-hidden
           className={cn(
             "flex h-5 w-5 shrink-0 items-center justify-center leading-none",
             iconColor,
@@ -96,8 +120,21 @@ function MenuItem({
           {leftElement}
         </span>
       ) : null}
-      <span className="min-w-px flex-1" data-menu-label>
-        {label ?? children}
+      <span className="flex min-w-0 flex-1 flex-col [overflow-wrap:anywhere]">
+        <span id={labelId} data-menu-label>
+          {label ?? children}
+        </span>
+        {supportingText != null && (
+          <span
+            id={detailId}
+            className={cn(
+              "text-body-small",
+              iconColor,
+              disabled && "text-on-surface/38",
+            )}>
+            {supportingText}
+          </span>
+        )}
       </span>
       {badge || rightElement ? (
         <span

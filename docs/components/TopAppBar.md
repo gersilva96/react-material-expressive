@@ -3,7 +3,7 @@
 M3 top app bar container with the variants as sub-parts:
 `TopAppBar.Small` / `.Center` (64dp, `title-large`), `.Medium` and
 `.Large`. The container is `surface` (swap to `surface-container` on
-scroll); bar padding is 4dp. Every variant takes an optional `subtitle`
+scroll); bar padding is 4dp. Every title variant takes an optional `subtitle`
 (rendered under the title).
 
 `.Medium` and `.Large` render the **M3 Expressive flexible** variants:
@@ -38,6 +38,7 @@ interface AppBarRowProps {
 
 // Medium / Large (flexible only)
 interface CollapsingAppBarProps {
+  centered?: boolean;
   children?: ReactNode; // title fallback
   className?: string;
   leftElement?: ReactNode; // nav icon
@@ -82,3 +83,19 @@ interface CollapsingAppBarProps {
 - Leading/trailing icon colors come from the `IconButton`s you pass; M3's
   leading-`on-surface` / trailing-`on-surface-variant` split is yours to
   set if you need it.
+
+## Search app bar
+
+`TopAppBar.Search` accepts `children`, `leftElement`, `rightElement` and
+`className`. Use its outer slots for navigation or page actions. Pass
+query-specific actions to `Search.Input` inside the field.
+
+```tsx
+<TopAppBar>
+  <TopAppBar.Search leftElement={menu} rightElement={account}>
+    <Search result={suggestions}>
+      <Search.Input clearable leftElement={searchIcon} />
+    </Search>
+  </TopAppBar.Search>
+</TopAppBar>
+```

@@ -19,6 +19,7 @@ interface CheckboxProps extends Omit<
   "type" | "size" | "children"
 > {
   className?: string; // wrapping <label>
+  indeterminate?: boolean; // native mixed state, e.g. select all
   inputClassName?: string; // visual box
   label?: ReactNode;
 }
@@ -43,3 +44,5 @@ unchecked, primary checked).
 
 - The label is part of the clickable area (wrapped in `<label>`).
 - For groups just repeat with a shared `name`.
+
+Drive `indeterminate` from partial group selection and reset it on a change to all or none.

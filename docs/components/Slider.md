@@ -11,7 +11,9 @@ default), `s` (24), `m` (40), `l` (56), `xl` (96), with handle heights
 host an optional inset `icon` at the leading edge of the track, two-toned
 to follow it (`on-primary` over the active track, `on-secondary-container`
 over the inactive).
-Built over native `input[type=range]` — keyboard and a11y come for free.
+The [Material slider variants](https://m3.material.io/components/sliders/specs)
+use native range inputs for Tab, arrows and Home/End. `Slider` supports
+standard and centered tracks. `SliderDual` provides a range with two handles.
 
 ## Import
 
@@ -23,6 +25,7 @@ import {Slider, SliderDual} from "react-material-expressive";
 
 ```ts
 interface SliderProps {
+  centered?: boolean; // fill from the midpoint, default false
   className?: string;
   defaultValue?: number;
   disabled?: boolean;
@@ -31,7 +34,9 @@ interface SliderProps {
   max?: number;
   min?: number;
   size?: "xs" | "s" | "m" | "l" | "xl"; // M3E track scale (xs default)
-  step?: number; // 100 / 0 / browser default
+  step?: number; // native step, default 1
+  stops?: boolean; // intermediate marks at each step, default false
+  vertical?: boolean; // bottom-to-top, default false
   onChange?: (value: number) => void;
   showLabel?: boolean; // value indicator (default true)
   tooltipChildren?: ReactNode; // suffix inside the indicator (e.g. "%")
@@ -47,7 +52,7 @@ interface SliderDualValue {
   min: number;
 }
 interface SliderDualProps {
-  // same options (incl. `size`, no `icon`), with:
+  // same options except `centered` and `icon`, with:
   defaultValue?: SliderDualValue;
   labels?: SliderDualLabels; // accessible names
   onChange?: (value: SliderDualValue) => void;
@@ -66,7 +71,9 @@ interface SliderDualLabels {
 
 ```tsx
 <Slider defaultValue={40} onChange={setVolume} />
-<Slider min={0} max={100} step={10} tooltipChildren="%" />
+<Slider min={0} max={100} step={10} stops tooltipChildren="%" />
+<Slider centered min={-50} max={50} defaultValue={-10} labels={{label: "Balance"}} />
+<Slider vertical size="m" icon={volumeIcon} labels={{label: "Volume"}} />
 <SliderDual value={range} onChange={setRange} />
 ```
 
@@ -77,13 +84,22 @@ interface SliderDualLabels {
 - Range click-to-jump works on `Slider`; on `SliderDual` only the handles
   are draggable.
 - Sizes `xs`–`xl` are supported on both `Slider` and `SliderDual`; the
-  inset `icon` is single-`Slider` only (the range's active segment sits
+  inset `icon` is standard-`Slider` only (the range's active segment sits
   between the handles, so there's no fixed leading edge for it).
 - The inset `icon` is two-toned like the stop indicators — `on-primary`
   over the active track, `on-secondary-container` over the inactive one —
   so it changes colour (rather than vanishing) as the handle crosses it.
-- The M3E "discrete/stops" rendering (a 4dp stop indicator at every step,
-  on-primary over the active track / on-secondary-container over the
-  inactive one) is not drawn — `step` still snaps the value.
+- `centered` fills between the midpoint and the current value. With no
+  supplied value it starts at the midpoint. Use a symmetric range and a step
+  that includes the midpoint. Centered and dual tracks omit inset icons.
+- Vertical sliders use the native vertical writing mode and increase from bottom
+  to top. Override the default 16rem height with `className`. Material
+  [recommends horizontal ranges](https://m3.material.io/components/sliders/guidelines)
+  because two vertical handles can be harder to interpret.
+- `step` controls snapping whether or not `stops` is enabled. Choose a step
+  that divides the interval evenly and leaves enough room for the dots.
+  The track omits intermediate dots when more than 200 would be needed.
+  The handle hides the dot at the selected value. End dots remain visible
+  on inactive tracks.
 - **BREAKING:** the `aria-label` prop was replaced by `labels={{label}}`
   (`SliderDual` handle suffixes are `labels.minimum`/`labels.maximum`).

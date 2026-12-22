@@ -1,4 +1,4 @@
-import {MouseEventHandler, ReactNode, useEffect, useRef, useState} from "react";
+import {MouseEventHandler, ReactNode, useEffect, useRef} from "react";
 import {createPortal} from "react-dom";
 import {Icon} from "../../elements/common/Icon";
 import {cn} from "../../utils/helpers";
@@ -7,6 +7,7 @@ import {useDismissable} from "../_useDismissable";
 import {useOutsideClose} from "../_useOutsideClose";
 import {usePopoverPosition} from "../_usePopoverPosition";
 import {Menu} from "../menu/Menu";
+import {useMenuTrigger} from "../menu/_useMenuTrigger";
 import {MenuItem} from "../menu/MenuItem";
 import type {ButtonSize} from "./Button";
 
@@ -158,7 +159,14 @@ function SplitButton({
 }: SplitButtonProps) {
   useRipple();
   const l = {...SPLIT_BUTTON_LABELS, ...labels};
-  const [isOpen, setIsOpen] = useState(false);
+  const {
+    open: isOpen,
+    menuId,
+    onKeyDown,
+    toggle,
+    close,
+    autoFocus,
+  } = useMenuTrigger();
   const wrapper = useRef<HTMLDivElement>(null);
   const trailing = useRef<HTMLButtonElement>(null);
   const floating = useRef<HTMLDivElement>(null);
@@ -179,10 +187,10 @@ function SplitButton({
       ? classes.replace(/ (?:hover|focus-visible|active):\S+/g, "")
       : classes;
 
-  useOutsideClose(wrapper, () => setIsOpen(false), isOpen);
+  useOutsideClose(wrapper, close, isOpen);
 
   // Return focus to the trailing (menu) button when the menu closes — the
-  // Menu primitive moves focus into its surface on open (WAI-ARIA / mw).
+  // Menu primitive moves focus to an item on open.
   useEffect(() => {
     if (wasOpen.current && !isOpen) trailing.current?.focus();
     wasOpen.current = isOpen;
@@ -195,7 +203,7 @@ function SplitButton({
         className,
       )}
       onKeyDown={(event) => {
-        if (event.key === "Escape") setIsOpen(false);
+        if (event.key === "Escape") close();
       }}
       ref={wrapper}>
       {/* min-w-12: Compose Leading/TrailingButtonMinWidth (48dp, all
@@ -215,6 +223,8 @@ function SplitButton({
         {children ?? text}
       </button>
       <button
+        aria-controls={isOpen ? menuId : undefined}
+        id={`${menuId}-trigger`}
         aria-expanded={isOpen}
         aria-haspopup="menu"
         aria-label={l.menu}
@@ -229,7 +239,8 @@ function SplitButton({
             : corners(config.trailingCorners),
         )}
         disabled={disabled}
-        onClick={() => setIsOpen((open) => !open)}
+        onClick={toggle}
+        onKeyDown={disabled ? undefined : onKeyDown}
         ref={trailing}
         type="button">
         <svg
@@ -252,9 +263,12 @@ function SplitButton({
               ref={floating}
               style={{left: pos.left, top: pos.top}}>
               <Menu
+                aria-labelledby={`${menuId}-trigger`}
+                autoFocus={autoFocus}
+                id={menuId}
                 className={menuClassName}
                 exiting={exiting}
-                onClose={() => setIsOpen(false)}
+                onClose={close}
                 up={pos.flippedVertically}>
                 {menu}
               </Menu>

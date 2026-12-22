@@ -28,9 +28,10 @@ interface TabItem {
 
 interface TabsPrimaryProps {
   className?: string;
-  defaultSelected?: string; // falls back to the first tab
+  defaultSelected?: string; // falls back to the first enabled tab
   onChange?: (id: string) => void;
   panelClassName?: string;
+  scrollable?: boolean; // natural-width scrolling tabs
   selected?: string; // controlled
   tabs: TabItem[];
 }
@@ -65,3 +66,5 @@ interface TabsPrimaryProps {
   yourself (wire `onChange`).
 - Primary's indicator hugs the icon+label width per M3 (it sits inside the
   content wrapper).
+
+Tab and panel DOM IDs are scoped to each instance. Use the public item ID in `onChange`.

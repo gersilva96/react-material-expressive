@@ -24,6 +24,7 @@ interface ProgressProps {
   className?: string;
   indeterminate?: boolean;
   labels?: ProgressLabels; // accessible names
+  thickness?: number; // linear stroke and track in px, default 4
   value?: number; // 0–100
   wavy?: boolean; // M3 Expressive sine active indicator (indeterminate: two sine segments sweep across)
 }
@@ -54,6 +55,7 @@ interface CircleLabels {
 <Progress value={60} />
 <Progress value={60} wavy />
 <Progress indeterminate />
+<Progress indeterminate wavy thickness={8} />
 <Circle value={60}>60%</Circle>
 <Circle value={60} wavy />
 <Circle indeterminate size={32} />
@@ -63,12 +65,15 @@ interface CircleLabels {
 
 - Determinate values transition like @material/web (linear 250ms,
   circular stroke 500ms).
-- The linear indeterminate runs @material/web's two-bar choreography (a
-  primary + secondary bar translate/scale, 2s). The flat variant draws solid
-  bars; `wavy` reuses that exact timing — two primary segments sweep sideways
-  (their head/tail `clip-path` is derived from the flat translate/scale) and
-  each shows the same traveling sine as the determinate active indicator
-  (wavelength 40), 10px tall (the flat bar is 4px). The circular indeterminate
+- The [linear wavy indicator](https://m3.material.io/components/progress-indicators/specs)
+  has a 3px amplitude and a 40px wavelength. Its height is `thickness + 6`.
+  One SVG dash draws each visible segment with round caps, including the two
+  sweeping segments of the 2s indeterminate animation. Each end is inset by
+  half the stroke width. Shorter segments shrink to a dot as they enter or
+  leave the track. CSS advances the wave one cycle per second and animates
+  the endpoints. A resize observer adjusts the path length to the available
+  width.
+- The circular indeterminate
   is an SVG arc with round caps that grows ~10°↔270° while it spins (flat
   reuses `_Spinner`); `wavy` keeps that spin + grow/shrink dash but draws a
   rippled ring (amplitude 1.6, wavelength 15) whose wave travels.

@@ -1,8 +1,8 @@
 # OverflowMenu
 
-M3 contextual menu anchored to a corner of its trigger (default
-bottom-right): shape extra-small (4), surface-container, elevation 2, 48dp items
-with optional badges.
+An Expressive [Menu](Menu.md) anchored to a corner of its trigger, defaulting
+to the bottom right. Shares the rounded surface, level 3 elevation and
+optional vibrant color scheme of Dropdown.
 
 ## Import
 
@@ -22,19 +22,10 @@ interface OverflowMenuProps {
   className?: string;
   menu?: ReactNode; // OverflowMenu.Item list
   menuClassName?: string;
+  vibrant?: boolean;
 }
 
-interface OverflowMenuItemProps {
-  badge?: boolean;
-  badgeText?: string;
-  children?;
-  className?;
-  disabled?: boolean;
-  label?: ReactNode;
-  leftElement?: ReactNode;
-  onClick?: MouseEventHandler<HTMLButtonElement>;
-  rightElement?: ReactNode;
-}
+type OverflowMenuItemProps = MenuItemProps; // see Menu.md
 ```
 
 ## Example
@@ -48,7 +39,7 @@ interface OverflowMenuItemProps {
         label="Share"
         leftElement={<MaterialSymbol name="share" />}
       />
-      <OverflowMenu.Item badge badgeText="2" label="Comments" />
+      <OverflowMenu.Item badge="2" label="Comments" />
     </>
   }>
   <IconButton
@@ -67,3 +58,7 @@ interface OverflowMenuItemProps {
   flips to the opposite side / shifts to stay in the viewport when the
   preferred placement doesn't fit; it tracks the trigger on scroll/resize.
 - Closes on outside click, item click and Escape.
+
+- ArrowDown opens on the first item. ArrowUp opens on the last. Escape
+  returns focus to the trigger. Items support `supportingText` and follow
+  the [shared menu keyboard and selection rules](Menu.md).

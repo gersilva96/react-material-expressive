@@ -1,6 +1,7 @@
 import {ReactNode} from "react";
 import {cn} from "../../utils/helpers";
 import {useControlled} from "../../utils/_useControlled";
+import {SliderTrack, axisClass, centerClass, position} from "./_SliderTrack";
 import {SLIDER_SIZES, SliderSize} from "./_sliderSizes";
 
 export interface SliderDualValue {
@@ -39,6 +40,10 @@ export interface SliderDualProps {
    * is single-slider only.) */
   size?: SliderSize;
   step?: number;
+  /** Show discrete stops at step intervals. */
+  stops?: boolean;
+  /** Bottom-to-top range. Override the default 16rem height with className. */
+  vertical?: boolean;
   /** Suffix rendered inside the value indicators. */
   tooltipChildren?: ReactNode;
   value?: SliderDualValue;
@@ -65,6 +70,8 @@ function SliderDual({
   showLabel = true,
   size = "xs",
   step,
+  stops,
+  vertical = false,
   tooltipChildren,
   value: valueProp,
 }: SliderDualProps) {
@@ -78,10 +85,6 @@ function SliderDual({
   const range = max > min ? max - min : 1;
   const minPct = ((val.min - min) / range) * 100;
   const maxPct = ((val.max - min) / range) * 100;
-  // Keeps the 4px handles inside the track at the extremes.
-  const inset = (pct: number) => (0.5 - pct / 100) * 4;
-  const center = (pct: number) => `${pct}% + ${inset(pct)}px`;
-
   const update = (next: SliderDualValue) => {
     setVal(next);
     onChange?.(next);
@@ -93,11 +96,13 @@ function SliderDual({
       className={cn(
         // Expressive value indicator: 44dp tall, 48dp min-width,
         // label-large, 12dp above the handle (SliderTokens).
-        "bg-inverse-surface pointer-events-none absolute bottom-full mb-3 flex h-11 min-w-12 -translate-x-1/2 items-center justify-center rounded-full px-2 text-label-large text-inverse-on-surface opacity-0 transition-opacity",
+        "bg-inverse-surface pointer-events-none absolute flex h-11 min-w-12 items-center justify-center rounded-full px-2 text-label-large text-inverse-on-surface opacity-0 transition-opacity",
+        centerClass(vertical),
+        vertical ? "left-full ml-3" : "bottom-full mb-3",
         peer,
       )}
-      style={{left: `calc(${center(pct)})`}}>
-      <span className="relative flex items-center gap-0.5">
+      style={{insetInlineStart: position(pct)}}>
+      <span className="relative flex items-center gap-0.5 [writing-mode:horizontal-tb] [direction:ltr]">
         {value}
         {tooltipChildren}
       </span>
@@ -108,77 +113,40 @@ function SliderDual({
     <span
       aria-hidden
       className={cn(
-        "pointer-events-none absolute w-1 -translate-x-1/2 rounded-full transition-[width] duration-100 ease-emphasized",
-        sz.handle,
+        "pointer-events-none absolute [inline-size:4px] rounded-full transition-[inline-size] duration-100 ease-emphasized",
+        centerClass(vertical),
         disabled ? "bg-on-surface/38" : "bg-primary",
         peer,
       )}
-      style={{left: `calc(${center(pct)})`}}
+      style={{insetInlineStart: position(pct), blockSize: sz.handle}}
     />
   );
 
   return (
     <div
       className={cn(
-        "relative flex w-full items-center",
-        sz.container,
+        "relative isolate flex items-center",
+        axisClass(vertical),
         className,
-      )}>
-      {/* left inactive track */}
-      <div
-        className={cn(
-          "bg-secondary-container pointer-events-none absolute left-0 rounded-r-[2px]",
-          sz.track,
-          sz.cornerL,
-          disabled && "bg-on-surface/12",
-        )}
-        style={{
-          width: `max(calc(${center(minPct)} - 8px), 0px)`,
-        }}
-      />
-      {/* active segment (6px gap to each handle) */}
-      <div
-        className={cn(
-          "bg-primary pointer-events-none absolute rounded-[2px]",
-          sz.track,
-          disabled && "bg-on-surface/38",
-        )}
-        style={{
-          left: `calc(${center(minPct)} + 8px)`,
-          width: `max(calc(${maxPct - minPct}% + ${inset(maxPct) - inset(minPct)}px - 16px), 0px)`,
-        }}
-      />
-      {/* right inactive track */}
-      <div
-        className={cn(
-          "bg-secondary-container pointer-events-none absolute right-0 rounded-l-[2px]",
-          sz.track,
-          sz.cornerR,
-          disabled && "bg-on-surface/12",
-        )}
-        style={{
-          width: `max(calc(${100 - maxPct}% - ${inset(maxPct)}px - 8px), 0px)`,
-        }}
-      />
-      {/* stop indicators: on the inactive track → on-secondary-container;
-       * 6dp from each end */}
-      <span
-        aria-hidden
-        className={cn(
-          "bg-on-secondary-container pointer-events-none absolute left-1.5 size-1 rounded-full",
-          disabled && "bg-on-surface/38",
-        )}
-      />
-      <span
-        aria-hidden
-        className={cn(
-          "bg-on-secondary-container pointer-events-none absolute right-1.5 size-1 rounded-full",
-          disabled && "bg-on-surface/38",
-        )}
+      )}
+      style={{blockSize: sz.handle}}>
+      <SliderTrack
+        size={size}
+        disabled={disabled}
+        vertical={vertical}
+        start={minPct}
+        end={maxPct}
+        handles={[minPct, maxPct]}
+        stopStep={stops ? (stepSize / range) * 100 : undefined}
       />
       <input
+        aria-orientation={vertical ? "vertical" : undefined}
         aria-label={`${l.label} ${l.minimum}`}
-        className={cn("peer/min z-10 opacity-0", thumbInteractive)}
+        className={cn(
+          vertical && "[writing-mode:vertical-lr] [direction:rtl]",
+          "peer/min z-10 opacity-0",
+          thumbInteractive,
+        )}
         disabled={disabled}
         max={max}
         min={min}
@@ -191,8 +159,13 @@ function SliderDual({
         value={val.min}
       />
       <input
+        aria-orientation={vertical ? "vertical" : undefined}
         aria-label={`${l.label} ${l.maximum}`}
-        className={cn("peer/max z-10 opacity-0", thumbInteractive)}
+        className={cn(
+          vertical && "[writing-mode:vertical-lr] [direction:rtl]",
+          "peer/max z-10 opacity-0",
+          thumbInteractive,
+        )}
         disabled={disabled}
         max={max}
         min={min}
@@ -207,11 +180,11 @@ function SliderDual({
       {/* handles (4x44 narrowing to 2 pressed) */}
       {handle(
         minPct,
-        "peer-active/min:w-0.5 peer-focus-visible/min:outline-3 peer-focus-visible/min:outline-offset-2 peer-focus-visible/min:outline-secondary",
+        "peer-active/min:[inline-size:2px] peer-focus-visible/min:outline-3 peer-focus-visible/min:outline-offset-2 peer-focus-visible/min:outline-secondary",
       )}
       {handle(
         maxPct,
-        "peer-active/max:w-0.5 peer-focus-visible/max:outline-3 peer-focus-visible/max:outline-offset-2 peer-focus-visible/max:outline-secondary",
+        "peer-active/max:[inline-size:2px] peer-focus-visible/max:outline-3 peer-focus-visible/max:outline-offset-2 peer-focus-visible/max:outline-secondary",
       )}
       {showLabel && !disabled ? (
         <>

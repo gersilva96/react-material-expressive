@@ -24,6 +24,7 @@ interface SnackbarProps {
   labels?: SnackbarLabels; // accessible names
   onAction?: () => void;
   onClose?: () => void;
+  stacked?: boolean; // put a long action on its own row
   showClose?: boolean; // optional close icon button
   text?: ReactNode;
 }

@@ -27,7 +27,11 @@ export type {ButtonGroupProps} from "./button/ButtonGroup";
 export {ButtonGroupConnected} from "./button/ButtonGroupConnected";
 export type {ButtonGroupConnectedProps} from "./button/ButtonGroupConnected";
 export {ExtendedFAB} from "./button/ExtendedFAB";
-export type {ExtendedFABProps, ExtendedFABVariant} from "./button/ExtendedFAB";
+export type {
+  ExtendedFABProps,
+  ExtendedFABSize,
+  ExtendedFABVariant,
+} from "./button/ExtendedFAB";
 export {FAB} from "./button/FAB";
 export type {FABProps, FABSize, FABVariant} from "./button/FAB";
 export {FABMenu} from "./button/FABMenu";
@@ -51,13 +55,25 @@ export type {
   SplitButtonProps,
   SplitButtonVariant,
 } from "./button/SplitButton";
+export {Carousel} from "./carousel/Carousel";
+export type {
+  CarouselProps,
+  CarouselLabels,
+  CarouselItemProps,
+  CarouselLayout,
+} from "./carousel/Carousel";
 export {Card} from "./cards/Card";
 export type {CardProps, CardVariant} from "./cards/Card";
 export type {CardBodyProps} from "./cards/CardBody";
 export type {CardFooterProps} from "./cards/CardFooter";
 export type {CardHeaderProps} from "./cards/CardHeader";
 export {Chips} from "./chips/Chips";
-export type {ChipsLabels, ChipsProps, ChipsVariant} from "./chips/Chips";
+export type {
+  ChipsGroupProps,
+  ChipsLabels,
+  ChipsProps,
+  ChipsVariant,
+} from "./chips/Chips";
 export {ComboboxFilled} from "./combobox/ComboboxFilled";
 export type {
   ComboboxFilledProps,
@@ -139,8 +155,13 @@ export type {
 } from "./progress-bar/LoadingIndicator";
 export {Progress} from "./progress-bar/Progress";
 export type {ProgressLabels, ProgressProps} from "./progress-bar/Progress";
+export {ScrollField} from "./scroll-field/ScrollField";
+export type {
+  ScrollFieldProps,
+  ScrollFieldLabels,
+} from "./scroll-field/ScrollField";
 export {Search} from "./search/Search";
-export type {SearchProps} from "./search/Search";
+export type {SearchLabels, SearchProps} from "./search/Search";
 export {SearchInput} from "./search/SearchInput";
 export type {SearchInputLabels, SearchInputProps} from "./search/SearchInput";
 export type {SearchItemProps} from "./search/SearchItem";
@@ -182,6 +203,7 @@ export {TextFieldOutlined} from "./text-field/TextFieldOutlined";
 export type {TextFieldOutlinedProps} from "./text-field/TextFieldOutlined";
 export {TimePicker} from "./time-picker/TimePicker";
 export type {
+  TimePickerInlineProps,
   TimePickerLabels,
   TimePickerProps,
   TimeValue,
@@ -207,7 +229,7 @@ export type {
 export {Tooltip} from "./tooltips/Tooltip";
 export type {TooltipProps} from "./tooltips/Tooltip";
 export {TopAppBar} from "./top-app-bar/TopAppBar";
-export type {TopAppBarProps} from "./top-app-bar/TopAppBar";
+export type {TopAppBarProps, SearchAppBarProps} from "./top-app-bar/TopAppBar";
 export type {AppBarRowProps} from "./top-app-bar/SmallAppBar";
 export type {CollapsingAppBarProps} from "./top-app-bar/MediumAppBar";
 export {Video} from "./video/Video";

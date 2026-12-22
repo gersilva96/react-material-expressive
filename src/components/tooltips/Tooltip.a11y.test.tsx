@@ -1,3 +1,4 @@
+import userEvent from "@testing-library/user-event";
 import {fireEvent, render, screen} from "@testing-library/react";
 import {axe} from "jest-axe";
 import {describe, expect, it} from "vitest";
@@ -67,4 +68,59 @@ describe("Tooltip a11y", () => {
     );
     expect(await axe(container)).toHaveNoViolations();
   });
+});
+
+it("keeps two rich actions in focus order and returns to the trigger on Escape", async () => {
+  const user = userEvent.setup();
+  render(
+    <>
+      <Tooltip
+        variant="rich"
+        action={
+          <>
+            <button>Details</button>
+            <button>Dismiss</button>
+          </>
+        }
+        text="Sync your files"
+        title="Updates">
+        <button>Help</button>
+      </Tooltip>
+      <button>Next</button>
+    </>,
+  );
+  const trigger = screen.getByRole("button", {name: "Help"});
+  await user.tab();
+  expect(trigger).toHaveFocus();
+  expect(trigger).toHaveAccessibleDescription("Updates Sync your files");
+  await user.tab();
+  expect(screen.getByRole("button", {name: "Details"})).toHaveFocus();
+  await user.tab();
+  expect(screen.getByRole("button", {name: "Dismiss"})).toHaveFocus();
+  await user.keyboard("{Escape}");
+  expect(trigger).toHaveFocus();
+  await user.tab();
+  expect(screen.getByRole("button", {name: "Next"})).toHaveFocus();
+});
+
+it("opens persistent help on click, ignores hover and closes outside", async () => {
+  const user = userEvent.setup();
+  const {container} = render(
+    <>
+      <Tooltip variant="rich" persistent text="Help text">
+        <button>Help</button>
+      </Tooltip>
+      <button>Elsewhere</button>
+    </>,
+  );
+  const trigger = screen.getByRole("button", {name: "Help"});
+  await user.hover(trigger);
+  expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await user.click(trigger);
+  expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await user.unhover(trigger);
+  expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await user.click(screen.getByRole("button", {name: "Elsewhere"}));
+  expect(trigger).toHaveAttribute("aria-expanded", "false");
+  expect(await axe(container)).toHaveNoViolations();
 });

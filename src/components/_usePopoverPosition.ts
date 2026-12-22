@@ -21,6 +21,8 @@ export interface PopoverPositionOptions {
   gap?: number;
   /** Match the floating element's width to the anchor's (e.g. a combobox). */
   matchWidth?: boolean;
+  /** Constrain a scrollable top/bottom overlay to the available space. */
+  fitHeight?: boolean;
   /** Preferred side + cross-axis alignment. Default "bottom-start". */
   placement?: PopoverPlacement;
 }
@@ -30,6 +32,7 @@ export interface PopoverPosition {
    *  consumer derives the Menu `up` flag from this so the entrance always
    *  grows away from the trigger. Always false for the "right-*" placement. */
   flippedVertically: boolean;
+  maxHeight?: number;
   left: number;
   top: number;
   /** Set only when `matchWidth` — apply as the floating element's width. */
@@ -47,7 +50,12 @@ export function usePopoverPosition(
   open: boolean,
   options: PopoverPositionOptions = {},
 ): PopoverPosition {
-  const {gap = 0, matchWidth = false, placement = "bottom-start"} = options;
+  const {
+    gap = 0,
+    fitHeight = false,
+    matchWidth = false,
+    placement = "bottom-start",
+  } = options;
   const [pos, setPos] = useState<PopoverPosition>({
     flippedVertically: false,
     left: 0,
@@ -72,6 +80,7 @@ export function usePopoverPosition(
       let left: number;
       let top: number;
       let flippedVertically = false;
+      let maxHeight: number | undefined;
 
       if (side === "right") {
         // Submenu rule: right of the anchor, flip to its left edge on overflow,
@@ -95,41 +104,52 @@ export function usePopoverPosition(
 
         // Main-axis: place below (bottom) / above (top), flipping to the other
         // side only when the preferred one lacks room and the opposite has more.
-        const below = a.bottom + gap;
-        const above = a.top - height - gap;
-        const roomBelow = vh - MARGIN - a.bottom;
-        const roomAbove = a.top - MARGIN;
-        if (side === "bottom") {
-          if (height > roomBelow && roomAbove > roomBelow) {
-            top = Math.max(MARGIN, above);
-            flippedVertically = true;
-          } else {
-            top = below;
-          }
-        } else if (height > roomAbove && roomBelow > roomAbove) {
-          top = below;
-          flippedVertically = true;
-        } else {
-          top = Math.max(MARGIN, above);
-        }
+        const roomBelow = Math.max(0, vh - MARGIN - a.bottom - gap);
+        const roomAbove = Math.max(0, a.top - MARGIN - gap);
+        // Use the content height so a list constrained on one side does
+        // not oscillate between sides as ResizeObserver reports its size.
+        const desired = fitHeight
+          ? Math.max(height, floating.current?.scrollHeight ?? 0)
+          : height;
+        const preferBelow = side === "bottom";
+        flippedVertically = preferBelow
+          ? desired > roomBelow && roomAbove > roomBelow
+          : desired > roomAbove && roomBelow > roomAbove;
+        const below = preferBelow !== flippedVertically;
+        if (fitHeight) maxHeight = below ? roomBelow : roomAbove;
+        top = below
+          ? a.bottom + gap
+          : Math.max(
+              MARGIN,
+              a.top - Math.min(height, maxHeight ?? height) - gap,
+            );
       }
 
       setPos({
         flippedVertically,
         left,
+        maxHeight,
         top,
         width: matchWidth ? a.width : undefined,
       });
     };
 
     compute();
+    // Async results or width changes can make the overlay flip after opening.
+    const observer =
+      typeof ResizeObserver === "undefined"
+        ? null
+        : new ResizeObserver(compute);
+    if (anchor.current) observer?.observe(anchor.current);
+    if (floating.current) observer?.observe(floating.current);
     window.addEventListener("scroll", compute, true);
     window.addEventListener("resize", compute);
     return () => {
+      observer?.disconnect();
       window.removeEventListener("scroll", compute, true);
       window.removeEventListener("resize", compute);
     };
-  }, [anchor, floating, open, gap, matchWidth, placement]);
+  }, [anchor, floating, open, gap, fitHeight, matchWidth, placement]);
 
   return pos;
 }

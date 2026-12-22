@@ -1,6 +1,7 @@
 import {useId} from "react";
 import {cn} from "../../utils/helpers";
 import {
+  fieldSurface,
   FieldIcon,
   FloatingLabel,
   labelColor,
@@ -17,14 +18,9 @@ import {
 export type {SelectOption};
 export type SelectFilledProps = SelectBaseProps;
 
-/**
- * M3 filled select: the filled text field anatomy (height 56, shape
- * extra-small on the top corners, surface-container-highest, floating label,
- * active indicator) opening an options menu with the @material/web animation.
- * Controllable via `value` + `onChange`; keyboard navigation and 200ms
- * typeahead included.
- */
-function SelectFilled({
+/** Shared Expressive field. Only the surface differs between variants. */
+export function SelectControl({
+  outlined,
   className,
   defaultValue,
   disabled,
@@ -38,7 +34,7 @@ function SelectFilled({
   options,
   supportingText,
   value: valueProp,
-}: SelectFilledProps) {
+}: SelectFilledProps & {outlined: boolean}) {
   const autoId = useId();
   const triggerId = id ?? `${autoId}-trigger`;
   const {
@@ -72,9 +68,13 @@ function SelectFilled({
   return (
     <div className={cn("w-full", className)}>
       <div className="relative" ref={wrapper}>
-        <div className="group relative flex h-14 w-full overflow-hidden rounded-t-extra-small">
+        <div
+          className={cn(
+            fieldSurface(outlined, active, error, disabled),
+            "h-14",
+          )}>
           {leftElement ? (
-            <FieldIcon className="top-1/2 left-3 z-10 -translate-y-1/2">
+            <FieldIcon className="top-1/2 left-4 -translate-y-1/2">
               {leftElement}
             </FieldIcon>
           ) : null}
@@ -84,15 +84,15 @@ function SelectFilled({
                 ? `${autoId}-opt-${highlighted}`
                 : undefined
             }
-            aria-controls={`${autoId}-listbox`}
+            aria-controls={mounted ? `${autoId}-listbox` : undefined}
             aria-describedby={describedById}
             aria-expanded={isOpen}
             aria-haspopup="listbox"
             aria-invalid={error || undefined}
             className={cn(
-              "h-14 w-full cursor-pointer bg-surface-container-highest pr-12 pl-4 text-left text-body-large text-on-surface outline-none disabled:cursor-not-allowed disabled:bg-on-surface/4 disabled:text-on-surface/38",
+              "h-14 w-full cursor-pointer bg-transparent pr-14 pl-4 text-left text-body-large text-on-surface outline-none disabled:cursor-not-allowed disabled:text-on-surface/38",
               label && "pt-5 pb-1",
-              leftElement && "pl-12",
+              leftElement && "pl-14",
             )}
             disabled={disabled}
             id={triggerId}
@@ -113,43 +113,28 @@ function SelectFilled({
               className="ease-md-linear pointer-events-none absolute inset-0 bg-on-surface opacity-0 transition-opacity duration-[15ms] group-hover:opacity-8"
             />
           ) : null}
-          {/* active indicator */}
-          <span
-            aria-hidden
-            className={cn(
-              "pointer-events-none absolute inset-x-0 bottom-0 transition-all",
-              error
-                ? "bg-error"
-                : active
-                  ? "bg-primary"
-                  : "bg-on-surface-variant",
-              active || error ? "h-0.5" : "h-px",
-              disabled && "bg-on-surface/38",
-            )}
-          />
           {label ? (
             <FloatingLabel
               className={labelColor({
                 disabled,
                 error,
-                focused: active,
               })}
               floating={floating}
               floatingClassName={cn(
-                "top-2 text-body-small",
-                leftElement ? "left-12" : "left-4",
+                "top-2 text-label-small",
+                leftElement ? "left-14" : "left-4",
               )}
               htmlFor={triggerId}
               restingClassName={cn(
                 "top-1/2 -translate-y-1/2 text-body-large",
-                leftElement ? "left-12" : "left-4",
+                leftElement ? "left-14" : "left-4",
               )}>
               {label}
             </FloatingLabel>
           ) : null}
           <FieldIcon
             className={cn(
-              "pointer-events-none top-1/2 right-3 -translate-y-1/2",
+              "pointer-events-none top-1/2 right-4 -translate-y-1/2",
               error && "text-error",
               disabled && "text-on-surface/38",
             )}>
@@ -179,4 +164,6 @@ function SelectFilled({
   );
 }
 
-export {SelectFilled};
+export function SelectFilled(props: SelectFilledProps) {
+  return <SelectControl {...props} outlined={false} />;
+}

@@ -1,39 +1,35 @@
-import {MouseEventHandler, ReactNode, useContext} from "react";
+import {MouseEventHandler, ReactNode, useContext, useId, useState} from "react";
 import {cn} from "../../utils/helpers";
 import {useRipple} from "../../utils/_ripple";
 import {ListContext} from "./_context";
 
 export interface ListItemProps {
-  /** Supporting text (body-medium). Switches the item to 72dp. */
+  /** Secondary controls, siblings of the primary action. Action lists only. */
+  actions?: ReactNode;
   body?: ReactNode;
-  /** Custom content replacing the text block. */
   children?: ReactNode;
   className?: string;
+  /** Expandable panel. May contain its own List. */
+  details?: ReactNode;
   disabled?: boolean;
-  /** Primary text (body-large). */
   headline?: ReactNode;
-  /** Renders the item as a native <a>. */
   href?: string;
-  /** Overline (label-small). */
+  /** Overline. */
   label?: ReactNode;
   leftElement?: ReactNode;
   onClick?: MouseEventHandler<HTMLElement>;
   rightElement?: ReactNode;
-  /** Selected: secondary-container fill + on-secondary-container content
-   * (visual; the consumer owns selection semantics). */
+  /** Controlled option state in a selection list or current navigation link. */
   selected?: boolean;
   target?: string;
 }
 
-/**
- * M3 list item: 56dp one-line, 72dp with supporting text. Interactive
- * (href/onClick) items get a state layer; navigation uses a native <a> —
- * client-side routing via onClick or a wrapper.
- */
 function ListItem({
+  actions,
   body,
   children,
   className,
+  details,
   disabled,
   headline,
   href,
@@ -41,108 +37,181 @@ function ListItem({
   leftElement,
   onClick,
   rightElement,
-  selected,
+  selected = false,
   target,
 }: ListItemProps) {
   useRipple();
-  const {expressive} = useContext(ListContext);
-  const interactive = Boolean(href || onClick) && !disabled;
+  const {variant, selection} = useContext(ListContext);
+  const [expanded, setExpanded] = useState(false);
+  const panelId = useId();
+  const expandable = !selection && !href && details != null;
+  const interactive = Boolean(selection || href || onClick || expandable);
+  const lines =
+    Number(Boolean(label)) +
+    Number(Boolean(headline || children)) +
+    Number(Boolean(body));
 
-  // M3 list heights by text-row count: 1 → 56dp, 2 → 72dp, 3 → 88dp. A
-  // three-line item top-aligns its leading + text (the trailing element
-  // stays vertically centered, per the spec measurements).
-  const lines = (label ? 1 : 0) + (headline ? 1 : 0) + (body ? 1 : 0);
-  const threeLine = lines >= 3;
-
-  // Secondary content (leading/trailing icons, overline, supporting text).
   const subColor = disabled
     ? "text-on-surface/38"
     : selected
       ? "text-on-secondary-container"
       : "text-on-surface-variant";
 
-  const rowClass = cn(
-    // 16dp leading/trailing space, 12dp between elements (M3 spacing).
-    "flex w-full flex-row gap-3 px-4 text-left",
-    threeLine
-      ? "min-h-[88px] items-start py-3"
-      : cn(body ? "min-h-[72px]" : "min-h-14", "items-center py-2.5"),
-    // Expressive: filled (surface-container) tile whose corner morphs on
-    // interaction — rest extra-small (4) → hover medium (12) → focus/
-    // pressed large (16). The plain variant stays transparent + rectangular.
-    expressive &&
-      cn(
-        "rounded-extra-small bg-surface-container transition-[border-radius] duration-200 ease-emphasized",
-        interactive &&
-          !selected &&
-          "hover:rounded-medium focus-visible:rounded-large active:rounded-large",
-      ),
-    // Selected: secondary-container, corner-large in both variants (M3
-    // token ItemSelectedContainerShape = CornerLarge).
-    selected && !disabled
-      ? "rounded-large bg-secondary-container text-on-secondary-container"
+  const container = cn(
+    "flex w-full flex-col transition-[border-radius] duration-200 ease-emphasized motion-reduce:transition-none",
+    variant === "segmented" && "bg-surface",
+    selected || expanded
+      ? "rounded-large"
+      : "rounded-extra-small first:rounded-t-large last:rounded-b-large",
+    interactive &&
+      !disabled &&
+      !selected &&
+      !expanded &&
+      "hover:rounded-medium focus-within:rounded-large active:rounded-large",
+    selected
+      ? disabled
+        ? "bg-on-surface/38"
+        : "bg-secondary-container text-on-secondary-container"
       : "text-on-surface",
-    interactive && "state-layer cursor-pointer",
     disabled && "cursor-not-allowed text-on-surface/38",
     className,
   );
-
+  const row = cn(
+    "flex w-full min-w-0 flex-1 gap-3 rounded-[inherit] px-4 text-start",
+    lines >= 3
+      ? "min-h-[88px] items-start py-3"
+      : cn(lines === 2 ? "min-h-[72px]" : "min-h-14", "items-center py-2.5"),
+    interactive && !selection && !disabled && "state-layer cursor-pointer",
+  );
   const content = (
     <>
-      {leftElement ? (
+      {leftElement != null && (
         <span
           className={cn(
-            "flex shrink-0 items-center justify-center leading-none",
-            // 24dp plain icon box, 20dp expressive.
-            expressive ? "min-h-5 min-w-5" : "min-h-6 min-w-6",
+            "flex min-h-5 min-w-5 shrink-0 items-center justify-center leading-none",
             subColor,
           )}>
           {leftElement}
         </span>
-      ) : null}
-      <span className="flex w-full min-w-0 flex-col">
-        {label ? (
+      )}
+      <span className="flex min-w-0 flex-1 flex-col">
+        {label != null && (
           <span className={cn("text-label-small", subColor)}>{label}</span>
-        ) : null}
-        {headline ? (
+        )}
+        {headline != null && (
           <span className="truncate text-body-large">{headline}</span>
-        ) : null}
-        {body ? (
+        )}
+        {body != null && (
           <span className={cn("text-body-medium", subColor)}>{body}</span>
-        ) : null}
+        )}
         {children}
       </span>
-      {rightElement ? (
+      {rightElement != null && (
         <span
           className={cn(
-            "flex shrink-0 items-center justify-center self-center",
+            "flex min-h-5 min-w-5 shrink-0 items-center justify-center text-label-small",
             subColor,
           )}>
           {rightElement}
         </span>
-      ) : null}
+      )}
+      {selection && selected && (
+        <svg
+          aria-hidden
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2">
+          <path d="m4 12 5 5 11-11" />
+        </svg>
+      )}
+      {expandable && (
+        <span
+          aria-hidden
+          className={cn(
+            "flex size-9 shrink-0 items-center justify-center rounded-full",
+            expanded ? "bg-surface-container" : "bg-surface",
+          )}>
+          <svg
+            className={cn(
+              "motion-safe:transition-transform",
+              expanded && "rotate-180",
+            )}
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </span>
+      )}
     </>
   );
 
-  if (href && !disabled) {
+  if (selection) {
     return (
-      <li className="flex w-full">
-        <a className={rowClass} href={href} onClick={onClick} target={target}>
-          {content}
-        </a>
+      <li
+        role="option"
+        aria-disabled={disabled}
+        aria-selected={selected}
+        onClick={disabled ? undefined : onClick}
+        className={cn(
+          container,
+          interactive && !disabled && "state-layer cursor-pointer",
+        )}
+        tabIndex={-1}>
+        <span className={row}>{content}</span>
       </li>
     );
   }
-  if (onClick && !disabled) {
-    return (
-      <li className="flex w-full">
-        <button className={rowClass} onClick={onClick} type="button">
-          {content}
-        </button>
-      </li>
-    );
-  }
-  return <li className={rowClass}>{content}</li>;
+
+  return (
+    <li className={container}>
+      <div className="flex w-full items-stretch rounded-[inherit]">
+        {href && !disabled ? (
+          <a
+            className={row}
+            href={href}
+            aria-current={selected ? "page" : undefined}
+            onClick={onClick}
+            target={target}>
+            {content}
+          </a>
+        ) : interactive ? (
+          <button
+            className={row}
+            disabled={disabled}
+            aria-controls={expandable ? panelId : undefined}
+            aria-expanded={expandable ? expanded : undefined}
+            onClick={(event) => {
+              onClick?.(event);
+              if (expandable && !event.defaultPrevented) setExpanded(!expanded);
+            }}
+            type="button">
+            {content}
+          </button>
+        ) : (
+          <div className={row}>{content}</div>
+        )}
+        {actions != null && (
+          <div
+            className="flex shrink-0 items-center gap-1 pe-2"
+            inert={disabled}>
+            {actions}
+          </div>
+        )}
+      </div>
+      {expandable && (
+        <div data-details="" id={panelId} hidden={!expanded}>
+          {details}
+        </div>
+      )}
+    </li>
+  );
 }
 
 export {ListItem};

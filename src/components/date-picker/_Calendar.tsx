@@ -1,9 +1,11 @@
-import {useMemo, useState} from "react";
+import {KeyboardEvent, useMemo, useRef, useState} from "react";
+import {useIsomorphicLayoutEffect} from "../../utils/_useIsomorphicLayoutEffect";
 import {cn} from "../../utils/helpers";
 import {
   addMonths,
   buildMonthMatrix,
-  formatDayLabel,
+  clampDate,
+  daysInMonth,
   formatMonthYear,
   isSameDay,
   isWithin,
@@ -18,9 +20,12 @@ export interface CalendarLabels {
   previousMonth?: string;
   /** aria-label for the year-grid toggle. Default "Select year". */
   selectYear?: string;
+  selectMonth?: string;
 }
 
 export interface CalendarProps {
+  /** Docked calendars move focus into the grid on open. */
+  focusOnMount?: boolean;
   /** Accessible names for the calendar controls. */
   labels?: CalendarLabels;
   locale?: string;
@@ -33,6 +38,7 @@ export interface CalendarProps {
   rangeStart?: Date | null;
   /** Highlight days between the range endpoints. */
   range?: boolean;
+  scrollMonths?: boolean;
   /** Selected day (single mode). */
   value?: Date | null;
   /** 0 = Sunday … 6 = Saturday. */
@@ -54,183 +60,427 @@ const chevron = (d: "left" | "right" | "down") => (
   </svg>
 );
 
-/**
- * The M3 calendar core: a month grid with navigation and a year picker.
- * Presentational and controllable — the parent owns the selected value(s)
- * and is notified via `onSelect`. Shared by the modal and docked pickers.
- */
+type View = "day" | "month" | "year";
+
+function shiftMonth(date: Date, count: number) {
+  const next = addMonths(date, count);
+  next.setDate(
+    Math.min(date.getDate(), daysInMonth(next.getFullYear(), next.getMonth())),
+  );
+  return next;
+}
+
+// The cursor drives the roving tab stop, independently of the committed selection.
 function Calendar({
+  focusOnMount = false,
   labels,
   locale,
   max,
   min,
   onSelect,
   range,
+  scrollMonths = false,
   rangeEnd = null,
   rangeStart = null,
   value = null,
   weekStartsOn = 0,
 }: CalendarProps) {
   const today = useMemo(() => startOfDay(new Date()), []);
-  const seed = value ?? rangeStart ?? today;
-  const [display, setDisplay] = useState(
-    () => new Date(seed.getFullYear(), seed.getMonth(), 1),
+  const [cursor, setCursor] = useState(() =>
+    startOfDay(value ?? rangeStart ?? today),
   );
-  const [yearView, setYearView] = useState(false);
-
-  const weekdays = useMemo(
-    () => weekdayLabels(weekStartsOn, locale),
-    [weekStartsOn, locale],
-  );
-  const cells = useMemo(
+  const [view, setView] = useState<View>("day");
+  const grid = useRef<HTMLDivElement>(null);
+  const pending = useRef(focusOnMount);
+  const active = clampDate(cursor, min, max);
+  const month = active.getMonth(),
+    year = active.getFullYear();
+  const firstYear = Math.floor(year / 24) * 24;
+  const days = view === "day";
+  const months = view === "month";
+  const columns = days ? 7 : 3;
+  const scrolling = days && scrollMonths;
+  const scrollFocus = useRef(false);
+  const previousFirst = useRef<number | null>(null);
+  const monthIndex = (date: Date) => date.getFullYear() * 12 + date.getMonth();
+  const currentMonth = monthIndex(active);
+  const first = Math.max(currentMonth - 3, min ? monthIndex(min) : -Infinity);
+  const last = Math.min(currentMonth + 3, max ? monthIndex(max) : Infinity);
+  const visibleMonths = useMemo(
     () =>
-      buildMonthMatrix(display.getFullYear(), display.getMonth(), weekStartsOn),
-    [display, weekStartsOn],
+      Array.from(
+        {length: scrolling ? Math.max(0, last - first + 1) : 0},
+        (_, i) => {
+          const date = new Date(
+            Math.floor((first + i) / 12),
+            (first + i) % 12,
+            1,
+          );
+          return {
+            date,
+            cells: buildMonthMatrix(
+              date.getFullYear(),
+              date.getMonth(),
+              weekStartsOn,
+            ),
+          };
+        },
+      ),
+    [scrolling, first, last, weekStartsOn],
   );
+  const dayFormat = useMemo(
+    () =>
+      new Intl.DateTimeFormat(locale, {
+        calendar: "gregory",
+        day: "numeric",
+        month: "long",
+        weekday: "long",
+        year: "numeric",
+      }),
+    [locale],
+  );
+  const monthLabel = labels?.selectMonth ?? "Select month";
+  const yearLabel = labels?.selectYear ?? "Select year";
+  const fields = useMemo(() => {
+    if (scrolling) return [];
+    if (view === "day") return buildMonthMatrix(year, month, weekStartsOn);
+    return Array.from({length: view === "month" ? 12 : 24}, (_, i) =>
+      view === "month"
+        ? new Date(year, i, 1)
+        : new Date(firstYear + i, month, 1),
+    );
+  }, [view, year, month, weekStartsOn, firstYear, scrolling]);
+  const weekdays = weekdayLabels(weekStartsOn, locale);
+  const monthFormat = new Intl.DateTimeFormat(locale, {
+    month: "long",
+    calendar: "gregory",
+  });
+  const minDay = min ? startOfDay(min) : null,
+    maxDay = max ? startOfDay(max) : null;
 
-  const minDay = min ? startOfDay(min) : null;
-  const maxDay = max ? startOfDay(max) : null;
-  const isDisabled = (d: Date) =>
-    (minDay != null && d < minDay) || (maxDay != null && d > maxDay);
+  // Every group has a heading and six week rows. Preserve its viewport
+  // position as months enter or leave the bounded window on either side.
+  const monthHeight = () =>
+    grid.current?.querySelector<HTMLElement>('[role="rowgroup"]')
+      ?.offsetHeight ?? 0;
+  useIsomorphicLayoutEffect(() => {
+    const root = grid.current;
+    if (scrolling && root) {
+      const height = monthHeight();
+      const before = previousFirst.current;
+      if (before === null || Math.abs(before - first) > 3) {
+        root.scrollTop = (currentMonth - first) * height;
+      } else if (before !== first) {
+        root.scrollTop += (before - first) * height;
+      }
+      previousFirst.current = first;
+    } else previousFirst.current = null;
+    if (!pending.current) return;
+    pending.current = false;
+    grid.current
+      ?.querySelector<HTMLButtonElement>('button[tabindex="0"]')
+      ?.focus({preventScroll: scrollFocus.current});
+    scrollFocus.current = false;
+  }, [cursor, view, scrolling, first, currentMonth]);
 
-  const years = useMemo(() => {
-    const base = display.getFullYear();
-    return Array.from({length: 24}, (_, i) => base - 10 + i);
-  }, [display]);
+  const onMonthScroll = () => {
+    const root = grid.current;
+    const height = monthHeight();
+    if (!root || !height) return;
+    const top = first + Math.floor(root.scrollTop / height);
+    const header =
+      root.querySelector<HTMLElement>('[role="columnheader"]')?.offsetHeight ??
+      0;
+    const bottom =
+      first +
+      Math.ceil(
+        (root.scrollTop + Math.max(1, root.clientHeight - header)) / height,
+      ) -
+      1;
+    if (currentMonth >= top && currentMonth <= bottom) return;
+    const next = Math.max(first, Math.min(last, top));
+    if (next === currentMonth) return;
+    scrollFocus.current = root.contains(document.activeElement);
+    pending.current = scrollFocus.current;
+    setCursor(clampDate(shiftMonth(active, next - currentMonth), min, max));
+  };
 
-  return (
-    <div className="flex flex-col px-3">
-      {/* Month/year navigation */}
-      <div className="flex h-14 items-center justify-between">
-        <button
-          aria-label={labels?.selectYear ?? "Select year"}
-          className="state-layer flex h-9 cursor-pointer items-center gap-1 rounded-full pr-2 pl-3 text-label-large text-on-surface-variant"
-          onClick={() => setYearView((v) => !v)}
-          type="button">
-          {formatMonthYear(display, locale)}
+  const navigate = (date: Date, nextView: View = view) => {
+    pending.current = true;
+    setCursor(clampDate(date, min, max));
+    setView(nextView);
+  };
+  const move = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (
+      event.shiftKey &&
+      (event.key.toLowerCase() === "m" || event.key.toLowerCase() === "y")
+    ) {
+      event.preventDefault();
+      navigate(active, event.key.toLowerCase() === "m" ? "month" : "year");
+      return;
+    }
+    if (!grid.current?.contains(event.target as Node)) return;
+    let delta: number;
+    const sign =
+      getComputedStyle(event.currentTarget).direction === "rtl" ? -1 : 1;
+    switch (event.key) {
+      case "ArrowRight":
+        delta = sign;
+        break;
+      case "ArrowLeft":
+        delta = -sign;
+        break;
+      case "ArrowUp":
+        delta = -columns;
+        break;
+      case "ArrowDown":
+        delta = columns;
+        break;
+      case "Home":
+        delta = days
+          ? 1 - active.getDate()
+          : months
+            ? -month
+            : firstYear - year;
+        break;
+      case "End":
+        delta = days
+          ? daysInMonth(year, month) - active.getDate()
+          : months
+            ? 11 - month
+            : firstYear + 23 - year;
+        break;
+      case "PageUp":
+      case "PageDown": {
+        const step = days ? (event.shiftKey ? 12 : 1) : months ? 12 : 24 * 12;
+        event.preventDefault();
+        navigate(shiftMonth(active, event.key === "PageDown" ? step : -step));
+        return;
+      }
+      default:
+        return;
+    }
+    event.preventDefault();
+    navigate(
+      days
+        ? new Date(year, month, active.getDate() + delta)
+        : shiftMonth(active, months ? delta : delta * 12),
+    );
+  };
+  const toggle = (target: View) =>
+    navigate(active, view === target ? "day" : target);
+  const renderCell = (d: Date | null, i: number) => {
+    if (!d) return <div key={i} role="gridcell" className="h-12" />;
+    const y = d.getFullYear(),
+      m = d.getMonth();
+    const first = days ? d : new Date(y, months ? m : 0, 1);
+    const last = days ? d : new Date(y, months ? m + 1 : 12, 0);
+    const disabled = !!(
+      (minDay && last < minDay) ||
+      (maxDay && first > maxDay)
+    );
+    const current = days
+      ? isSameDay(d, active)
+      : months
+        ? m === month
+        : y === year;
+    const isStart = isSameDay(d, rangeStart);
+    const isEnd = isSameDay(d, rangeEnd);
+    const selected = days
+      ? range
+        ? isStart || isEnd
+        : isSameDay(d, value)
+      : current;
+    const between = days && range && isWithin(d, rangeStart, rangeEnd);
+    const isToday = days && isSameDay(d, today);
+    const showBand =
+      days &&
+      range &&
+      rangeStart &&
+      rangeEnd &&
+      !isSameDay(rangeStart, rangeEnd) &&
+      (isStart || isEnd || between);
+    return (
+      <div
+        role="gridcell"
+        aria-selected={!!(selected || between)}
+        className="relative flex h-12 min-w-0 items-center justify-center"
+        key={i}>
+        {showBand && (
           <span
             className={cn(
-              "transition-transform duration-200",
-              yearView && "rotate-180",
-            )}>
-            {chevron("down")}
-          </span>
+              "absolute h-10 bg-secondary-container",
+              between && "inset-x-0",
+              isStart && "start-1/2 end-0",
+              isEnd && "start-0 end-1/2",
+            )}
+          />
+        )}
+        <button
+          aria-current={isToday ? "date" : undefined}
+          aria-label={
+            days
+              ? dayFormat.format(d)
+              : months
+                ? monthFormat.format(d)
+                : String(y)
+          }
+          aria-pressed={selected}
+          className={cn(
+            "state-layer relative z-10 flex h-10 cursor-pointer items-center justify-center rounded-full text-body-large focus-visible:outline-2 focus-visible:outline-secondary",
+            days ? "w-10" : "w-18",
+            selected
+              ? "bg-primary text-on-primary"
+              : between
+                ? "text-on-secondary-container"
+                : isToday
+                  ? "text-primary ring-1 ring-inset ring-primary"
+                  : "text-on-surface",
+            disabled && "pointer-events-none text-on-surface/38",
+          )}
+          disabled={disabled}
+          onClick={() => {
+            if (days) {
+              setCursor(d);
+              onSelect(d);
+            } else
+              navigate(shiftMonth(active, (y - year) * 12 + m - month), "day");
+          }}
+          tabIndex={current && !disabled ? 0 : -1}
+          type="button">
+          {days
+            ? d.getDate()
+            : months
+              ? new Intl.DateTimeFormat(locale, {
+                  month: "short",
+                  calendar: "gregory",
+                }).format(d)
+              : y}
         </button>
-        <div className={cn("flex gap-1", yearView && "invisible")}>
+      </div>
+    );
+  };
+  const renderRows = (cells: (Date | null)[]) =>
+    Array.from({length: cells.length / columns}, (_, row) => (
+      <div
+        key={row}
+        role="row"
+        className={days ? "grid grid-cols-7" : "grid grid-cols-3"}>
+        {cells.slice(row * columns, (row + 1) * columns).map(renderCell)}
+      </div>
+    ));
+  return (
+    <div
+      className={cn("flex flex-col px-3", scrollMonths && "h-full")}
+      onKeyDown={move}>
+      <div className="flex h-14 shrink-0 items-center justify-between">
+        <div className="flex min-w-0 items-center" aria-live="polite">
           <button
-            aria-label={labels?.previousMonth ?? "Previous month"}
-            className="state-layer flex h-12 w-12 cursor-pointer items-center justify-center rounded-full text-on-surface-variant"
-            onClick={() => setDisplay((d) => addMonths(d, -1))}
+            aria-label={monthLabel}
+            aria-expanded={months}
+            aria-keyshortcuts="Shift+M"
+            className="state-layer flex h-12 min-w-0 cursor-pointer items-center rounded-full px-2 text-label-large text-on-surface-variant"
+            onClick={() => toggle("month")}
             type="button">
-            {chevron("left")}
+            <span className="truncate">{monthFormat.format(active)}</span>
+            {chevron("down")}
           </button>
           <button
-            aria-label={labels?.nextMonth ?? "Next month"}
-            className="state-layer flex h-12 w-12 cursor-pointer items-center justify-center rounded-full text-on-surface-variant"
-            onClick={() => setDisplay((d) => addMonths(d, 1))}
+            aria-label={yearLabel}
+            aria-expanded={view === "year"}
+            aria-keyshortcuts="Shift+Y"
+            className="state-layer flex h-12 shrink-0 cursor-pointer items-center rounded-full px-2 text-label-large text-on-surface-variant"
+            onClick={() => toggle("year")}
             type="button">
-            {chevron("right")}
+            {year}
+            {chevron("down")}
           </button>
         </div>
-      </div>
-
-      {yearView ? (
-        <div className="grid max-h-[268px] grid-cols-3 gap-0 overflow-y-auto py-4">
-          {years.map((year) => {
-            const selected = display.getFullYear() === year;
-            return (
-              <div className="flex items-center justify-center py-1" key={year}>
+        {days && (
+          <div className="flex gap-1">
+            {([-1, 1] as const).map((delta) => {
+              const next = clampDate(shiftMonth(active, delta), min, max);
+              return (
                 <button
-                  aria-pressed={selected}
-                  className={cn(
-                    "state-layer flex h-9 w-18 cursor-pointer items-center justify-center rounded-full text-body-large",
-                    selected
-                      ? "bg-primary text-on-primary"
-                      : "text-on-surface-variant",
-                  )}
+                  key={delta}
+                  aria-label={
+                    delta === 1
+                      ? (labels?.nextMonth ?? "Next month")
+                      : (labels?.previousMonth ?? "Previous month")
+                  }
+                  className="state-layer flex h-12 w-12 cursor-pointer items-center justify-center rounded-full text-on-surface-variant disabled:opacity-38 rtl:rotate-180"
+                  disabled={next.getMonth() === month}
                   onClick={() => {
-                    setDisplay((d) => new Date(year, d.getMonth(), 1));
-                    setYearView(false);
+                    previousFirst.current = null;
+                    setCursor(next);
                   }}
                   type="button">
-                  {year}
+                  {chevron(delta === 1 ? "right" : "left")}
                 </button>
-              </div>
-            );
-          })}
-        </div>
-      ) : (
-        <>
-          {/* Weekday labels */}
-          <div className="grid grid-cols-7">
-            {weekdays.map((w, i) => (
-              <div
-                className="flex h-12 items-center justify-center text-body-large text-on-surface"
-                key={i}>
-                {w}
-              </div>
-            ))}
+              );
+            })}
           </div>
-          {/* Days are individually-labelled buttons reachable by
-           * Tab; no role="grid" (that would require a full grid
-           * keyboard model the picker does not implement). */}
-          <div className="grid grid-cols-7">
-            {cells.map((d, i) => {
-              if (!d) return <div className="h-12" key={i} />;
-              const disabled = isDisabled(d);
-              const isStart = isSameDay(d, rangeStart);
-              const isEnd = isSameDay(d, rangeEnd);
-              const selected = range ? isStart || isEnd : isSameDay(d, value);
-              const between =
-                range && isWithin(d, rangeStart ?? null, rangeEnd ?? null);
-              const isToday = isSameDay(d, today);
+        )}
+      </div>
+      <div
+        ref={grid}
+        role="grid"
+        aria-label={
+          days
+            ? formatMonthYear(active, locale)
+            : months
+              ? monthLabel
+              : yearLabel
+        }
+        aria-multiselectable={days && range ? true : undefined}
+        onScroll={scrolling ? onMonthScroll : undefined}
+        className={cn(
+          !days && "max-h-[288px] overflow-y-auto",
+          scrolling &&
+            "min-h-0 max-h-[48rem] scroll-pt-12 overflow-y-auto overscroll-contain [overflow-anchor:none]",
+        )}>
+        {days && (
+          <div
+            className={cn(
+              "grid grid-cols-7",
+              scrolling &&
+                "sticky top-0 z-[var(--md-sys-z-sticky)] bg-surface-container-high",
+            )}
+            role="row">
+            {weekdays.map((w, i) => {
+              const title = new Intl.DateTimeFormat(locale, {
+                weekday: "long",
+              }).format(new Date(2023, 0, 1 + ((weekStartsOn + i) % 7)));
               return (
                 <div
-                  className="relative flex h-12 items-center justify-center"
-                  key={i}>
-                  {/* Range band */}
-                  {(between ||
-                    (range &&
-                      (isStart || isEnd) &&
-                      rangeStart &&
-                      rangeEnd &&
-                      !isSameDay(rangeStart, rangeEnd))) && (
-                    <span
-                      className={cn(
-                        "absolute h-10 bg-secondary-container",
-                        between && "inset-x-0",
-                        isStart && !between && "right-0 left-1/2",
-                        isEnd && !between && "right-1/2 left-0",
-                      )}
-                    />
-                  )}
-                  <button
-                    aria-label={formatDayLabel(d, locale)}
-                    aria-pressed={selected}
-                    className={cn(
-                      "state-layer relative z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-body-large",
-                      disabled && "pointer-events-none text-on-surface/38",
-                      selected
-                        ? "bg-primary text-on-primary"
-                        : between
-                          ? "text-on-secondary-container"
-                          : isToday
-                            ? "text-primary ring-1 ring-inset ring-primary"
-                            : "text-on-surface",
-                    )}
-                    disabled={disabled}
-                    onClick={() => onSelect(d)}
-                    type="button">
-                    {d.getDate()}
-                  </button>
+                  aria-label={title}
+                  title={title}
+                  className="flex h-12 items-center justify-center text-body-large text-on-surface"
+                  key={i}
+                  role="columnheader">
+                  {w}
                 </div>
               );
             })}
           </div>
-        </>
-      )}
+        )}
+        {scrolling
+          ? visibleMonths.map(({date, cells}) => (
+              <div key={date.getTime()} role="rowgroup">
+                <div role="row">
+                  <div
+                    role="rowheader"
+                    aria-colspan={7}
+                    className="flex h-12 items-center px-3 text-title-small">
+                    {formatMonthYear(date, locale)}
+                  </div>
+                </div>
+                {renderRows(cells)}
+              </div>
+            ))
+          : renderRows(fields)}
+      </div>
     </div>
   );
 }
-
 export {Calendar};

@@ -1,0 +1,79 @@
+// A fixed scroll grid keeps native scroll snap stable. Each page describes
+// the mask over each tile. Only the masks move while dragging between pages.
+export type MaskedLayout = "multi-browse" | "hero" | "centered-hero";
+const GAP = 8;
+
+export function carouselGrid(
+  layout: MaskedLayout,
+  count: number,
+  width: number,
+  maxWidth: number,
+) {
+  const small = Math.max(40, Math.min(56, width * 0.12));
+  const centered = layout === "centered-hero";
+  const medium = layout === "multi-browse" && count >= 3;
+  const previews = count < 2 ? 0 : medium || centered ? 2 : 1;
+  const available = width - (medium ? 1 : previews) * (small + GAP);
+  // A medium preview uses half a large tile. Add large tiles at wide
+  // breakpoints, keeping the edge preview inside the viewport.
+  const columns = centered
+    ? 1
+    : Math.max(
+        1,
+        Math.min(
+          count - previews,
+          Math.ceil((available + GAP) / (maxWidth + GAP) - (medium ? 0.5 : 0)),
+        ),
+      );
+  const large =
+    (available - GAP * (columns - 1 + Number(medium))) /
+    (columns + (medium ? 0.5 : 0));
+  const stride = width / columns;
+  const last = count - columns;
+
+  function page(index: number) {
+    // Pull the previews to the leading edge as the last items come into view.
+    const before = centered
+      ? Math.min(index, 1)
+      : Math.max(0, previews - (last - index));
+    const first = index - before;
+    const widths = Array<number>(columns).fill(large);
+    if (medium) {
+      if (before === 2) widths.unshift(large / 2);
+      else widths.push(large / 2);
+    }
+    if (before > 0) widths.unshift(small);
+    if (previews > 0 && (centered ? index < last : before === 0))
+      widths.push(small);
+    let x = centered && index === 0 && count > 1 ? small + GAP : 0;
+    const tiles = widths.map((size) => {
+      const tile = {x, size};
+      x += size + GAP;
+      return tile;
+    });
+    return (i: number) =>
+      tiles[i - first] ?? {x: i < first ? 0 : width, size: 0};
+  }
+
+  function frame(scroll: number) {
+    const progress = Math.max(0, Math.min(last, Math.abs(scroll) / stride));
+    const from = Math.floor(progress);
+    const fraction = progress - from;
+    const a = page(from);
+    const b = page(Math.min(last, from + 1));
+    return (i: number) => {
+      const start = a(i),
+        end = b(i);
+      const size = start.size + (end.size - start.size) * fraction;
+      const x = start.x + (end.x - start.x) * fraction;
+      return {
+        size,
+        // Offset relative to the fixed slot. Keep the media at its large
+        // width, shifting its crop as it enters and leaves the viewport.
+        offset: x + (progress - i) * stride,
+        crop: (size - large) * (0.25 + (0.5 * (x + size / 2)) / width),
+      };
+    };
+  }
+  return {frame, large, stride};
+}

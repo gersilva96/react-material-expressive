@@ -17,6 +17,8 @@ interface DialogProps {
     children?: ReactNode;
     className?: string;
     dismissable?: boolean;   // scrim click + Escape close (default true)
+    fullScreen?: boolean;
+    label?: string; // accessible name when no Dialog.Header is present
     isVisible: boolean;
     onClose: () => void;
 }
@@ -81,3 +83,10 @@ const [open, setOpen] = useState(false);
   M3 spec lists those as optional/separate, and the basic dialog is
   faithful to it value-for-value (verified 2026-06-12 against
   m3.material.io and @material/web).
+
+## Full-screen
+
+Use `<Dialog fullScreen label="Edit profile" ...>` with a `TopAppBar.Small`
+and explicit close and commit controls. The panel fills the viewport without
+rounded corners or a surrounding gutter. Escape, Tab containment and focus
+restoration follow the basic dialog.

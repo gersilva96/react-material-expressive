@@ -8,6 +8,7 @@ export interface DividerProps extends ComponentProps<"hr"> {
    * 16 / right 0; `"middle"` both edges (middle-inset, 16/16); `"end"`
    * the trailing edge only. Omit for a full-width rule.
    */
+  vertical?: boolean;
   inset?: "start" | "middle" | "end";
 }
 
@@ -20,12 +21,20 @@ const INSET = {
 } as const;
 
 /** M3 divider: 1px rule in outline-variant (never `outline`). */
-function Divider({className, inset, ...props}: DividerProps) {
+function Divider({className, inset, vertical, ...props}: DividerProps) {
   return (
     <hr
+      aria-orientation={vertical ? "vertical" : undefined}
       className={cn(
-        "my-4 h-px w-full border-0 bg-outline-variant",
-        inset && INSET[inset],
+        "border-0 bg-outline-variant",
+        vertical ? "mx-4 h-auto w-px self-stretch" : "my-4 h-px w-full",
+        vertical
+          ? inset === "start"
+            ? "mt-4"
+            : inset === "end"
+              ? "mb-4"
+              : inset && "my-4"
+          : inset && INSET[inset],
         className,
       )}
       {...props}

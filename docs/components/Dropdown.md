@@ -26,15 +26,7 @@ interface DropdownProps {
   vibrant?: boolean; // tertiary-based scheme instead of standard
 }
 
-interface DropdownItemProps {
-  children?;
-  className?;
-  disabled?: boolean;
-  label?: ReactNode;
-  leftElement?: ReactNode; // 20px box (use icon size 20)
-  onClick?: MouseEventHandler<HTMLButtonElement>;
-  rightElement?: ReactNode; // trailing meta (body-small)
-}
+type DropdownItemProps = MenuItemProps; // see Menu.md
 ```
 
 ## Example
@@ -66,8 +58,7 @@ interface DropdownItemProps {
   it escapes `overflow` ancestors (e.g. a `Table` body) and auto-flips above
   the trigger when there isn't room below; it tracks the trigger on
   scroll/resize.
-- The whole wrapper toggles on click, so clicking an item also closes the
-  menu (select-like behavior).
+- Item activation closes the chain unless the item uses `keepOpen`.
 - The menu is content-width, clamped to the M3 spec's 112–280dp range
   (`w-max min-w-[112px] max-w-[280px]`); use `apart` for a detached look.
 - Icons are 20dp in the vertical menu — pass `size={20}` to `MaterialSymbol`
@@ -76,8 +67,8 @@ interface DropdownItemProps {
   corner-medium so they sit concentric with the menu's corner-large and
   don't read as a square cut against the rounded container; the inner
   corners stay extra-small.
-- The expressive shape-morph (corners growing on the active state) only
-  applies to submenu parents; this flat menu keeps the extra-small corner
-  and shows hover/focus/pressed through the state layer.
-- For corner positioning use `OverflowMenu` instead (still the baseline
-  square menu — not yet migrated to the vertical menu).
+- Use [OverflowMenu](OverflowMenu.md) for corner positioning.
+
+- ArrowDown opens on the first item. ArrowUp opens on the last. Escape
+  returns focus to the trigger. Items support `supportingText` and follow
+  the [shared menu keyboard and selection rules](Menu.md).
