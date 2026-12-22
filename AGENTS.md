@@ -70,8 +70,8 @@ still come from `styles.css`).
   tooltip→modal→snackbar) is defined in `styles.css` `:root` and documented in
   FOUNDATIONS.md → Stacking & z-index. Intra-component stacking (sliders,
   avatars, the icon-over-fill) stays a local literal — only overlays tokenize.
-- **Search layering**: leave the resting input in normal flow. Give the
-  dropdown token only to the docked results. Monitor layout shifts and
+- **Search layering**: leave the resting input in normal flow. Reveal obscured fields
+  on focus and elevate the docked field only with its open results. Monitor layout shifts and
   available height with `_usePopoverPosition`. Host fixed navigation belongs
   on the sticky layer.
 - **Shared fields**: filled and outlined text controls, Select and Combobox

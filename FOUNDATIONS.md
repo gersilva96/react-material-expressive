@@ -88,8 +88,8 @@ the dark scheme), consumed as full Tailwind literals like
 | `--md-sys-z-modal`    | 60    | dialogs, modal sheets, expanded modal rails and full-screen search                          |
 | `--md-sys-z-snackbar` | 70    | toasts                                                               |
 
-A closed Search bar stays in the content plane. The docked results portal
-uses the dropdown layer within its nearest modal or the document body.
+A closed Search bar stays in the content plane. The active docked view and
+its results portal use the dropdown layer within its nearest modal or the document body.
 A body-level menu at 50 stays below a modal at 60 regardless of mount order.
 The host app should keep sticky navigation at 20. Override any token to slot custom
 chrome between layers. A separate, clearly-local negative set

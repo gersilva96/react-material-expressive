@@ -97,11 +97,19 @@ interface SearchItemProps {
   (controlled or uncontrolled; clearing refocuses the input and fires
   `onClear`). It hides the inconsistent native `type=search` clear, and a
   `rightElement` takes precedence over it.
-- The bar has no overlay z-index and can shrink inside cards. The docked
+- The resting bar has no overlay z-index and can shrink inside cards.
+  On focus, an obscured field scrolls into view. While docked results
+  are open the field shares their elevation, including when the scroll
+  container has no room to move. Dismissal releases the field immediately. The docked
   panel uses `--md-sys-z-dropdown` in a portal, matches the field width and
   flips above the anchor when there is more room there. A non-interactive scrim dims the page while results are open.
   Avoid putting a z-index on the bar. A fixed NavigationBar should use
   `z-[var(--md-sys-z-sticky)]`.
+- The [docked view height](https://m3.material.io/components/search/specs)
+  is measured across the field and its results. The 240dp minimum includes
+  a 56dp field and 2dp gap, leaving a 182dp minimum panel when space permits.
+  A short list can have space below it. The full view is capped at two thirds
+  of the viewport height.
 - The searchbox uses the hint as its default accessible name. Override
   `aria-label` or `aria-labelledby` on the input as needed. The trailing slot
   can contain multiple controls. An explicit trailing slot takes priority over Clear.

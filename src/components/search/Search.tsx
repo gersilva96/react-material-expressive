@@ -7,6 +7,7 @@ import {
   useState,
 } from "react";
 import {createPortal} from "react-dom";
+import {useIsomorphicLayoutEffect} from "../../utils/_useIsomorphicLayoutEffect";
 import {cn} from "../../utils/helpers";
 import {useDismissable} from "../_useDismissable";
 import {useFocusTrap} from "../_useFocusTrap";
@@ -16,6 +17,31 @@ import {useScrollLock} from "../_useScrollLock";
 import {SearchContext} from "./_context";
 import {SearchItem} from "./SearchItem";
 import {SearchInput} from "./SearchInput";
+
+// The M3 docked height bounds apply to the complete view, including
+// the 56dp field and the space between the field and its results.
+const RESULT_GAP = 2;
+const HEADER_HEIGHT = 56 + RESULT_GAP;
+const MIN_RESULTS_HEIGHT = 240 - HEADER_HEIGHT;
+const MAX_RESULTS_HEIGHT = `calc(100dvh * 2 / 3 - ${HEADER_HEIGHT}px)`;
+
+function revealField(field: HTMLDivElement) {
+  const {top, bottom, left, width} = field.getBoundingClientRect();
+  if (!width) return;
+  // Native focus scrolling sees overflow clips, but can miss content
+  // behind a sticky header or bottom navigation in a nested scroller.
+  const doc = field.ownerDocument;
+  const hidden = [top + 1, bottom - 1].some((y) => {
+    const hit = doc.elementFromPoint?.(left + width / 2, y);
+    return hit && !field.contains(hit);
+  });
+  if (hidden)
+    field.scrollIntoView({
+      block: "center",
+      inline: "nearest",
+      behavior: "instant",
+    });
+}
 
 export interface SearchLabels {
   back?: string;
@@ -66,9 +92,14 @@ function Search({
     (layout === "full-screen" ||
       (layout === "auto" && compact && result !== undefined));
   const open = active && Boolean(result);
+  // Check occlusion before the portal mounts and the active surface rises.
+  useIsomorphicLayoutEffect(() => {
+    if (active && !fullScreen && wrapper.current) revealField(wrapper.current);
+  }, [active, fullScreen]);
+
   const {mounted, exiting} = useDismissable(open && !fullScreen, 150);
   const pos = usePopoverPosition(wrapper, results, mounted && !fullScreen, {
-    gap: 2,
+    gap: RESULT_GAP,
     matchWidth: true,
     fitHeight: true,
   });
@@ -158,11 +189,11 @@ function Search({
               left: pos.left,
               top: pos.top,
               width: pos.width,
-              minHeight: `min(${Math.min(240, pos.maxHeight ?? 240)}px,66dvh)`,
+              minHeight: `min(${Math.min(MIN_RESULTS_HEIGHT, pos.maxHeight ?? MIN_RESULTS_HEIGHT)}px, ${MAX_RESULTS_HEIGHT})`,
               maxHeight:
                 pos.maxHeight === undefined
-                  ? "66dvh"
-                  : `min(${pos.maxHeight}px,66dvh)`,
+                  ? MAX_RESULTS_HEIGHT
+                  : `min(${pos.maxHeight}px, ${MAX_RESULTS_HEIGHT})`,
             }
       }
       onClick={(event) => {
@@ -203,7 +234,9 @@ function Search({
         className={
           fullScreen
             ? "fixed inset-0 z-[var(--md-sys-z-modal)] flex flex-col bg-surface-container-low p-3"
-            : undefined
+            : open && mounted
+              ? "relative z-[var(--md-sys-z-dropdown)]"
+              : undefined
         }>
         <div
           className="flex h-14 w-full shrink-0 items-center rounded-[28px] bg-surface-container-high focus-within:outline-2 focus-within:outline-primary"
