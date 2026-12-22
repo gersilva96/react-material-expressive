@@ -1,6 +1,7 @@
 import {useId} from "react";
 import {cn} from "../../utils/helpers";
 import {
+  fieldSurface,
   FieldIcon,
   FloatingLabel,
   labelColor,
@@ -19,15 +20,9 @@ import {
 export type {ComboboxLabels, ComboboxOption};
 export type ComboboxFilledProps = ComboboxBaseProps;
 
-/**
- * M3 filled combobox: the filled text field anatomy (height 56, shape
- * extra-small on the top corners, surface-container-highest, floating label,
- * active indicator) over an ARIA combobox `<input>` with a portaled listbox.
- * Options are consumer-controlled for async search — type to fire
- * `onInputChange`, then feed the already-filtered `options` back in.
- * Controllable via `value` + `onChange`.
- */
-function ComboboxFilled({
+/** Shared Expressive field. Only the surface differs between variants. */
+export function ComboboxControl({
+  outlined,
   className,
   clearable = true,
   defaultValue,
@@ -49,7 +44,7 @@ function ComboboxFilled({
   supportingText,
   value: valueProp,
   ...inputProps
-}: ComboboxFilledProps) {
+}: ComboboxFilledProps & {outlined: boolean}) {
   const l = {...COMBOBOX_LABELS, ...labels};
   const autoId = useId();
   const inputId = id ?? `${autoId}-input`;
@@ -89,9 +84,13 @@ function ComboboxFilled({
   return (
     <div className={cn("w-full", className)}>
       <div className="relative" ref={wrapper}>
-        <div className="group relative flex h-14 w-full overflow-hidden rounded-t-extra-small">
+        <div
+          className={cn(
+            fieldSurface(outlined, active, error, disabled),
+            "h-14",
+          )}>
           {leftElement ? (
-            <FieldIcon className="top-1/2 left-3 z-10 -translate-y-1/2">
+            <FieldIcon className="top-1/2 left-4 -translate-y-1/2">
               {leftElement}
             </FieldIcon>
           ) : null}
@@ -111,10 +110,10 @@ function ComboboxFilled({
             aria-invalid={error || undefined}
             autoComplete="off"
             className={cn(
-              "h-14 w-full bg-surface-container-highest text-body-large text-on-surface outline-none disabled:cursor-not-allowed disabled:bg-on-surface/4 disabled:text-on-surface/38",
+              "h-14 w-full bg-transparent text-body-large text-on-surface outline-none disabled:cursor-not-allowed disabled:text-on-surface/38",
               label ? "pt-5 pb-1" : "",
-              leftElement ? "pl-12" : "pl-4",
-              showClear ? "pr-20" : "pr-12",
+              leftElement ? "pl-14" : "pl-4",
+              showClear ? "pr-20" : "pr-14",
               inputClassName,
             )}
             disabled={disabled}
@@ -142,32 +141,18 @@ function ComboboxFilled({
               className="ease-md-linear pointer-events-none absolute inset-0 bg-on-surface opacity-0 transition-opacity duration-[15ms] group-hover:opacity-8"
             />
           ) : null}
-          {/* active indicator */}
-          <span
-            aria-hidden
-            className={cn(
-              "pointer-events-none absolute inset-x-0 bottom-0 transition-all",
-              error
-                ? "bg-error"
-                : active
-                  ? "bg-primary"
-                  : "bg-on-surface-variant",
-              active || error ? "h-0.5" : "h-px",
-              disabled && "bg-on-surface/38",
-            )}
-          />
           {label ? (
             <FloatingLabel
-              className={labelColor({disabled, error, focused: active})}
+              className={labelColor({disabled, error})}
               floating={floating}
               floatingClassName={cn(
-                "top-2 text-body-small",
-                leftElement ? "left-12" : "left-4",
+                "top-2 text-label-small",
+                leftElement ? "left-14" : "left-4",
               )}
               htmlFor={inputId}
               restingClassName={cn(
                 "top-1/2 -translate-y-1/2 text-body-large",
-                leftElement ? "left-12" : "left-4",
+                leftElement ? "left-14" : "left-4",
               )}>
               {label}
             </FloatingLabel>
@@ -209,4 +194,6 @@ function ComboboxFilled({
   );
 }
 
-export {ComboboxFilled};
+export function ComboboxFilled(props: ComboboxFilledProps) {
+  return <ComboboxControl {...props} outlined={false} />;
+}

@@ -1,11 +1,9 @@
 # Text fields — InputOutlined / InputFilled / TextFieldOutlined / TextFieldFilled
 
-M3 text fields: height 56, shape **extra-small** (4 — filled: top corners
-only), `body-large` input text, `on-surface-variant` placeholder, 24px
-leading/trailing icons (12dp from the edge, 16dp gap to the text → 52dp
-input padding on that side). The floating label is driven by **focus/value
-state** (not `:placeholder-shown`), so it always lands in the same place.
-`Input*` are single-line `<input>`; `TextField*` are `<textarea>`.
+[Expressive text fields](https://m3.material.io/components/text-fields/specs)
+use a 56dp minimum height, rounded medium corners and an in-container
+label. Icons occupy 24dp with 16dp padding and a 16dp gap to the text.
+`Input*` uses a single-line input. `TextField*` uses a textarea.
 
 ## Import
 
@@ -29,6 +27,8 @@ interface InputOutlinedProps extends Omit<ComponentProps<"input">, "size"> {
   label?: string; // floating label
   leftElement?: ReactNode; // 24px icon box
   rightElement?: ReactNode;
+  prefixText?: string;
+  suffixText?: string;
   supportingText?: ReactNode;
 }
 // InputFilled: same. TextField*: extends ComponentProps<"textarea"> (rows = 4).
@@ -39,14 +39,14 @@ work — the float state tracks either.
 
 ## Anatomy notes
 
-- Outlined: the label notches the border via `fieldset/legend`, so it works
-  over any background (cards, sheets, colored sections).
-- Filled: surface-container-highest container, hover state layer and an
-  active indicator line (1px on-surface-variant → on-surface on hover →
-  2px primary on focus, error on error).
+- The filled surface uses `surface-container`. Outlined fields use
+  `outline-variant`. Both float the label inside the container and use
+  a primary focus ring. The previous notch and underline are removed.
+- Use `prefixText` and `suffixText` for units or currency. Include essential
+  units in the accessible label. Affixes appear when the label floats.
 - `placeholder` only shows while the label is floated (or when no label).
 - In the **error** state the **trailing** icon (`rightElement`) recolors to
-  `error` along with the outline/indicator, label and supporting text; the
+  `error` along with the outline, label and supporting text; the
   **leading** icon (`leftElement`) stays `on-surface-variant` per the M3 spec.
   A trailing icon that draws with `currentColor` picks this up automatically.
 - The float animation is a transform-only tween between two label copies
@@ -71,4 +71,4 @@ work — the float state tracks either.
 
 - Pass `label` for the M3 look; with only `placeholder` they behave as
   plain fields.
-- `disabled` follows M3 (38% content, 4% filled container).
+- `disabled` follows M3 (38% content, 10% filled container).

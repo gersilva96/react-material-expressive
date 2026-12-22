@@ -74,3 +74,5 @@ highlights by prefix (200ms buffer).
 - The label float shares the text fields' animation: a transform-only
   tween between two label copies (@material/web technique) — font-size
   never interpolates.
+
+Both surfaces share the [Expressive text field](TextField.md) shape, in-container label and focus ring.

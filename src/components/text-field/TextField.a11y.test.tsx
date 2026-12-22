@@ -1,4 +1,4 @@
-import {render, screen} from "@testing-library/react";
+import {fireEvent, render, screen} from "@testing-library/react";
 import {axe} from "jest-axe";
 import {describe, expect, it} from "vitest";
 import {InputFilled} from "./InputFilled";
@@ -13,6 +13,22 @@ describe.each(fields)("$name", ({Component}) => {
   it("renders the labelled input", () => {
     render(<Component label="Email" />);
     expect(screen.getByLabelText("Email")).toBeInTheDocument();
+  });
+
+  it("uses the same in-container label and affixes on both surfaces", () => {
+    const {container} = render(
+      <Component label="Cost" prefixText="$" suffixText="USD" />,
+    );
+    const input = screen.getByLabelText("Cost");
+    expect(container.querySelector("fieldset")).toBeNull();
+    expect(screen.queryByText("USD")).toBeNull();
+    fireEvent.click(input.parentElement!);
+    expect(input).toHaveFocus();
+    expect(screen.getByText("$")).toBeInTheDocument();
+    expect(screen.getByText("USD")).toBeInTheDocument();
+    expect(
+      screen.getByText("Cost", {selector: "[aria-hidden] span"}).parentElement,
+    ).toHaveClass("text-label-small", "text-on-surface-variant");
   });
 
   it("links supporting text via aria-describedby", () => {
