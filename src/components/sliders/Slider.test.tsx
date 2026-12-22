@@ -1,0 +1,70 @@
+import {fireEvent, render, screen} from "@testing-library/react";
+import {axe} from "jest-axe";
+import {describe, expect, it, vi} from "vitest";
+import {Slider} from "./Slider";
+import {SliderDual} from "./SliderDual";
+
+describe("Expressive sliders", () => {
+  it("starts a centered slider at the midpoint and omits inset icons", () => {
+    const onChange = vi.fn();
+    render(
+      <Slider
+        centered
+        icon="volume"
+        min={-30}
+        max={30}
+        size="m"
+        onChange={onChange}
+      />,
+    );
+    const input = screen.getByRole("slider");
+    expect(input).toHaveValue("0");
+    expect(screen.queryByText("volume")).not.toBeInTheDocument();
+    fireEvent.change(input, {target: {value: "-18"}});
+    expect(onChange).toHaveBeenCalledWith(-18);
+    expect(input).toHaveValue("-18");
+  });
+
+  it("shows discrete intermediate stops from the configured step", () => {
+    const {container, rerender} = render(
+      <Slider stops step={25} defaultValue={0} />,
+    );
+    expect(container.querySelectorAll("[data-stop]")).toHaveLength(3);
+    rerender(<Slider step={25} defaultValue={0} />);
+    expect(container.querySelectorAll("[data-stop]")).toHaveLength(0);
+  });
+
+  it("colors the stops on both sides of the midpoint and hides the selected mark", () => {
+    const {container, rerender} = render(
+      <Slider centered min={-1} max={1} step={0.25} stops value={-0.5} />,
+    );
+    const stop = (pct: number) =>
+      container.querySelector(`[data-stop="${pct}"]`);
+    expect(stop(25)).toBeNull();
+    expect(stop(37.5)).toHaveClass("bg-on-primary");
+    expect(stop(62.5)).toHaveClass("bg-on-secondary-container");
+    rerender(
+      <Slider centered min={-1} max={1} step={0.25} stops value={0.5} />,
+    );
+    expect(stop(37.5)).toHaveClass("bg-on-secondary-container");
+    expect(stop(62.5)).toHaveClass("bg-on-primary");
+    expect(stop(75)).toBeNull();
+  });
+
+  it("exposes vertical controls with accessible names", async () => {
+    const {container} = render(
+      <>
+        <Slider vertical centered />
+        <SliderDual vertical stops step={10} />
+      </>,
+    );
+    const inputs = screen.getAllByRole("slider");
+    for (const input of inputs)
+      expect(input).toHaveAttribute("aria-orientation", "vertical");
+    expect(inputs[1]).toHaveAccessibleName("Range slider minimum");
+    expect(inputs[2]).toHaveAccessibleName("Range slider maximum");
+    fireEvent.change(inputs[1], {target: {value: "100"}});
+    expect(inputs[1]).toHaveValue("90");
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});

@@ -14,6 +14,7 @@ import {Divider} from "react-material-expressive";
 ```ts
 interface DividerProps extends ComponentProps<"hr"> {
   // M3 inset dividers (16dp). Omit for a full-width rule.
+  vertical?: boolean; // stretches in a flex row
   inset?: "start" | "middle" | "end";
 }
 ```
@@ -46,3 +47,5 @@ direction.
 - Horizontal only. M3's web spec and @material/web don't define a vertical
   divider (it exists only in Compose as `VerticalDivider`); for a vertical
   rule use a `1px`-wide `bg-outline-variant` element directly.
+
+Use `<Divider vertical />` between columns. Insets then apply to the top and bottom.
