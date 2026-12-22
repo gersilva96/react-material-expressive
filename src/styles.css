@@ -653,21 +653,6 @@
   .chips::before {
     inset: -1px;
   }
-  /* Input chip remove affordance: mw's chip touch span (48px tall,
-     * trailing-action wide) — the spec asks min 48dp for the close icon
-     * target, which necessarily bleeds past the 32dp container. */
-  .chipRemoveHit {
-    position: relative;
-  }
-  .chipRemoveHit::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    height: 48px;
-    width: 34px;
-    transform: translate(-50%, -50%);
-  }
   .state-layer:disabled::after,
   .state-layer:disabled::before,
   .state-layer[aria-disabled="true"]::after,
@@ -855,10 +840,10 @@
     @apply bg-tertiary-container text-on-tertiary-container disabled:bg-on-surface/12 disabled:text-on-surface/38;
   }
 
-  /* --- Chips: height 32, shape small, label-large.
+  /* --- Chips: height 32, shape medium, label-large.
      * Padding 16 (8 on icon/remove side) applied by the component. --- */
   .chips {
-    @apply inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-small text-label-large whitespace-nowrap select-none disabled:cursor-not-allowed;
+    @apply inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-medium text-label-large whitespace-nowrap select-none disabled:cursor-not-allowed;
     /* mw chips snap elevation (no md-elevation transition), unlike
          * buttons/FABs which animate it at 280ms. */
     transition:

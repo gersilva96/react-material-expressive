@@ -2,10 +2,11 @@ import {ComponentProps, ReactNode} from "react";
 import {Icon} from "../../elements/common/Icon";
 import {cn} from "../../utils/helpers";
 import {useRipple} from "../../utils/_ripple";
+import {fabColor, type FABVariant} from "./FAB";
 
 /** M3E color styles: primary/secondary/tertiary = the *-container sets
  * (primary-container is the spec default). */
-export type ExtendedFABVariant = "primary" | "secondary" | "tertiary";
+export type ExtendedFABVariant = FABVariant;
 
 /** M3 Expressive extended FAB sizes: small 56 / medium 80 / large 96. */
 export type ExtendedFABSize = "small" | "medium" | "large";
@@ -21,6 +22,8 @@ export interface ExtendedFABProps extends ComponentProps<"button"> {
   icon?: ReactNode;
   /** M3 Expressive size (small 56 / medium 80 / large 96). */
   size?: ExtendedFABSize;
+  /** Use the solid color and matching on-color instead of the container pair. */
+  solid?: boolean;
   /** Label fallback when no children are passed. */
   text?: string;
   variant?: ExtendedFABVariant;
@@ -39,6 +42,7 @@ function ExtendedFAB({
   className,
   icon,
   size = "small",
+  solid = false,
   text,
   type = "button",
   variant = "primary",
@@ -47,7 +51,12 @@ function ExtendedFAB({
   useRipple();
   return (
     <button
-      className={cn("fabExtended", variant, SIZES[size].classes, className)}
+      className={cn(
+        "fabExtended",
+        fabColor(variant, solid),
+        SIZES[size].classes,
+        className,
+      )}
       type={type}
       {...props}>
       <Icon icon={icon} size={SIZES[size].icon} />

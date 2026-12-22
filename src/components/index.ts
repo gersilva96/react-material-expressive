@@ -27,7 +27,11 @@ export type {ButtonGroupProps} from "./button/ButtonGroup";
 export {ButtonGroupConnected} from "./button/ButtonGroupConnected";
 export type {ButtonGroupConnectedProps} from "./button/ButtonGroupConnected";
 export {ExtendedFAB} from "./button/ExtendedFAB";
-export type {ExtendedFABProps, ExtendedFABVariant} from "./button/ExtendedFAB";
+export type {
+  ExtendedFABProps,
+  ExtendedFABSize,
+  ExtendedFABVariant,
+} from "./button/ExtendedFAB";
 export {FAB} from "./button/FAB";
 export type {FABProps, FABSize, FABVariant} from "./button/FAB";
 export {FABMenu} from "./button/FABMenu";
@@ -57,7 +61,12 @@ export type {CardBodyProps} from "./cards/CardBody";
 export type {CardFooterProps} from "./cards/CardFooter";
 export type {CardHeaderProps} from "./cards/CardHeader";
 export {Chips} from "./chips/Chips";
-export type {ChipsLabels, ChipsProps, ChipsVariant} from "./chips/Chips";
+export type {
+  ChipsGroupProps,
+  ChipsLabels,
+  ChipsProps,
+  ChipsVariant,
+} from "./chips/Chips";
 export {ComboboxFilled} from "./combobox/ComboboxFilled";
 export type {
   ComboboxFilledProps,
