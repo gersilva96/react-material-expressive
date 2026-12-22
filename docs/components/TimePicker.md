@@ -1,83 +1,104 @@
 # TimePicker
 
-M3 modal time picker built over the library's `Dialog`: a 256dp clock dial
-with a draggable selector, the big HH:MM time selector, an AM/PM period
-selector, and a keyboard-input toggle. Container surface-container-high,
-level 3, extra-large (28). Controllable and presentational.
+Choose a time to the nearest minute. [M3 Expressive](https://m3.material.io/components/time-pickers/specs)
+supports scroll and keyboard input both inline and in dialogs. The clock dial
+is modal only. All three variants support 12-hour and 24-hour display.
 
-- **Dial** (default) — pick the hour on the clock (releasing advances to
-  minutes), then the minute. The selected field is `primary-container`; the
-  dial selector is `primary` (2dp track, 48dp handle, 8dp centre).
-- **Input** (`input`) — two editable fields (display-medium, focus
-  `primary-container` + 2dp primary outline) plus the AM/PM selector.
+| Placement           | Initial mode                        | Input toggle                   | Commit                                                              |
+| ------------------- | ----------------------------------- | ------------------------------ | ------------------------------------------------------------------- |
+| `TimePicker`        | `dial` (default), `scroll`, `input` | Dial ↔ input or scroll ↔ input | **OK** confirms the draft. Cancel, Escape and the scrim discard it. |
+| `TimePicker.Inline` | `scroll` (default), `input`         | Scroll ↔ input                 | Each valid edit calls `onChange`.                                   |
 
-Selection is drafted and committed on **OK**.
-
-## Import
+## Examples
 
 ```tsx
-import {TimePicker, type TimeValue} from "react-material-expressive";
+import {useState} from "react";
+import {Button, TimePicker, type TimeValue} from "react-material-expressive";
+
+function Alarm() {
+  const [open, setOpen] = useState(false);
+  const [time, setTime] = useState<TimeValue>({hours: 18, minutes: 30});
+  return (
+    <>
+      <TimePicker.Inline hourCycle={24} value={time} onChange={setTime} />
+      <Button onClick={() => setOpen(true)}>Set alarm</Button>
+      <TimePicker
+        isVisible={open}
+        variant="dial"
+        orientation="horizontal"
+        hourCycle={24}
+        value={time}
+        onClose={() => setOpen(false)}
+        onConfirm={setTime}
+      />
+    </>
+  );
+}
 ```
 
 ## API
 
 ```ts
 interface TimeValue {
-  hours: number; // 0–23
+  hours: number; // 0–23 in both display cycles
   minutes: number; // 0–59
 }
 
 interface TimePickerProps {
-  input?: boolean; // start in keyboard-input mode
+  hourCycle?: 12 | 24; // default 12
+  input?: boolean; // shorthand for variant="input"
   isVisible: boolean;
-  labels?: TimePickerLabels; // every user-facing string (see below)
+  labels?: TimePickerLabels;
   onClose: () => void;
-  onConfirm?: (value: TimeValue) => void; // OK
-  value?: TimeValue; // default { hours: 12, minutes: 0 }
+  onConfirm?: (value: TimeValue) => void;
+  orientation?: "horizontal" | "vertical"; // dial only, default vertical
+  value?: TimeValue; // initial draft, defaults to noon
+  variant?: "dial" | "input" | "scroll"; // takes precedence over input
 }
 
-// All text lives in `labels` — each key optional, English defaults shown.
+interface TimePickerInlineProps {
+  defaultValue?: TimeValue; // uncontrolled, defaults to noon
+  disabled?: boolean;
+  hourCycle?: 12 | 24;
+  labels?: TimePickerLabels;
+  onChange?: (value: TimeValue) => void;
+  value?: TimeValue; // controlled
+  variant?: "scroll" | "input";
+}
+
 interface TimePickerLabels {
-  supporting?: ReactNode; // "Select time"
-  cancel?: ReactNode; // "Cancel"
-  confirm?: ReactNode; // "OK"
-  am?: string; // "AM"
-  pm?: string; // "PM"
-  switchToDial?: string; // aria (input→dial toggle)
-  switchToInput?: string; // aria (dial→input toggle)
-  hour?: string; // aria "Hour"
-  minute?: string; // aria "Minute"
+  am?: string;
+  cancel?: ReactNode;
+  confirm?: ReactNode;
+  hour?: string;
+  hourError?: string;
+  minute?: string;
+  minuteError?: string;
+  pm?: string;
+  supporting?: ReactNode; // accessible name, default "Select time"
+  switchToDial?: string;
+  switchToInput?: string;
+  switchToScroll?: string;
 }
 ```
 
-## Example
+## Behavior and accessibility
 
-```tsx
-const [open, setOpen] = useState(false);
-const [time, setTime] = useState<TimeValue>({hours: 10, minutes: 30});
-
-<Button onClick={() => setOpen(true)}>Pick a time</Button>
-<TimePicker
-    isVisible={open}
-    onClose={() => setOpen(false)}
-    onConfirm={setTime}
-    value={time}
-/>;
-```
-
-## Gotchas
-
-- `value.hours` is 24-hour (0–23); the dial/fields display 12-hour with the
-  AM/PM selector, which rewrites `hours` by ±12.
-- The dial is pointer-driven (tap or drag a number). The keyboard-input
-  mode is the accessible path for exact entry.
-- Every user-facing string (visible text **and** aria-labels) is in
-  `labels`, e.g. `labels={{cancel: "Cancelar", am: "a.m.", pm: "p.m."}}`;
-  unset keys keep the English defaults.
-
-## Accepted gaps (criterion)
-
-- 12-hour with AM/PM only; the 24-hour dial (inner ring) is not
-  implemented.
-- The dial selection is pointer-only; there is no arrow-key rotation of the
-  hand (use input mode for keyboard).
+- The [Expressive update](https://m3.material.io/components/time-pickers/overview)
+  removes the visible headline. `labels.supporting` still names the dialog or
+  inline group for assistive technology.
+- The dial uses a 256px face, 48px handle and 2px track. In 24-hour mode,
+  the outer ring covers 00–11 and the inner ring covers 12–23. In 12-hour
+  mode the native AM/PM radio group changes the period. Pass the user's
+  preferred cycle explicitly.
+- The modal initially focuses the hour field. Use arrows to switch fields,
+  then Enter to focus the dial. Right or Down advances clockwise, Left or Up
+  reverses. A tap, drag release, Enter or Space advances from hours to minutes.
+  See [keyboard guidance](https://m3.material.io/components/time-pickers/accessibility).
+- Scroll uses the same wheel as [ScrollField](ScrollField.md). The adjacent
+  keyboard button switches both fields to direct entry. Invalid input shows
+  a field-specific error and disables **OK**. Switching back discards invalid
+  text and keeps the last valid time.
+- The horizontal dial wraps when space is limited. Use inline scroll or
+  input when the available height cannot accommodate the clock, as described
+  in the [adaptive guidance](https://m3.material.io/components/time-pickers/guidelines).

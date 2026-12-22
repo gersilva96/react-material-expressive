@@ -24,7 +24,7 @@ export function isSameMonth(a: Date, b: Date): boolean {
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth();
 }
 
-/** A new date `n` months from `d` (clamped to the target month's length). */
+/** The first day of the month `n` months from `d`. */
 export function addMonths(d: Date, n: number): Date {
   return new Date(d.getFullYear(), d.getMonth() + n, 1);
 }
@@ -85,6 +85,7 @@ export function weekdayLabels(weekStartsOn: number, locale?: string): string[] {
 
 export function formatMonthYear(d: Date, locale?: string): string {
   return new Intl.DateTimeFormat(locale, {
+    calendar: "gregory",
     month: "long",
     year: "numeric",
   }).format(d);
@@ -94,6 +95,7 @@ export function formatMonthYear(d: Date, locale?: string): string {
 export function formatHeadline(d: Date | null, locale?: string): string {
   if (!d) return "";
   return new Intl.DateTimeFormat(locale, {
+    calendar: "gregory",
     weekday: "short",
     month: "short",
     day: "numeric",
@@ -103,15 +105,55 @@ export function formatHeadline(d: Date | null, locale?: string): string {
 /** Compact date for the input/text field, e.g. "08/17/2024". */
 export function formatShort(d: Date | null, locale?: string): string {
   if (!d) return "";
-  return new Intl.DateTimeFormat(locale).format(d);
+  return new Intl.DateTimeFormat(locale, {
+    calendar: "gregory",
+    numberingSystem: "latn",
+  }).format(d);
 }
 
-/** Full localized date for a day cell's accessible name. */
-export function formatDayLabel(d: Date, locale?: string): string {
+// Use the same Gregorian day/month/year order for display, hint and parsing.
+// Explicit construction avoids UTC date-only shifts and Date.parse ambiguity.
+function dateOrder(locale?: string) {
   return new Intl.DateTimeFormat(locale, {
-    day: "numeric",
-    month: "long",
-    weekday: "long",
-    year: "numeric",
-  }).format(d);
+    calendar: "gregory",
+    numberingSystem: "latn",
+  })
+    .formatToParts(new Date(2026, 10, 22))
+    .map((p) => p.type)
+    .filter((p) => p === "day" || p === "month" || p === "year");
+}
+
+export function dateHint(locale?: string) {
+  const parts = {day: "DD", month: "MM", year: "YYYY"};
+  return dateOrder(locale)
+    .map((part) => parts[part])
+    .join("/");
+}
+
+/** Null clears the field. Undefined indicates malformed or unavailable dates. */
+export function parseDate(
+  text: string,
+  locale?: string,
+  min?: Date | null,
+  max?: Date | null,
+): Date | null | undefined {
+  const raw = text.trim();
+  if (!raw) return null;
+  if (!/^\d{1,4}[-/.\s]+\d{1,2}[-/.\s]+\d{1,4}$/.test(raw)) return;
+  const parts = raw.split(/[-/.\s]+/);
+  const order =
+    parts[0].length === 4 ? ["year", "month", "day"] : dateOrder(locale);
+  const year = Number(parts[order.indexOf("year")]),
+    month = Number(parts[order.indexOf("month")]),
+    day = Number(parts[order.indexOf("day")]);
+  if (year < 1000) return;
+  const date = new Date(year, month - 1, day);
+  if (
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day ||
+    (min && isBefore(date, min)) ||
+    (max && isBefore(max, date))
+  )
+    return;
+  return date;
 }

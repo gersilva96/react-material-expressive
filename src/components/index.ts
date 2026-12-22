@@ -155,6 +155,11 @@ export type {
 } from "./progress-bar/LoadingIndicator";
 export {Progress} from "./progress-bar/Progress";
 export type {ProgressLabels, ProgressProps} from "./progress-bar/Progress";
+export {ScrollField} from "./scroll-field/ScrollField";
+export type {
+  ScrollFieldProps,
+  ScrollFieldLabels,
+} from "./scroll-field/ScrollField";
 export {Search} from "./search/Search";
 export type {SearchLabels, SearchProps} from "./search/Search";
 export {SearchInput} from "./search/SearchInput";
@@ -198,6 +203,7 @@ export {TextFieldOutlined} from "./text-field/TextFieldOutlined";
 export type {TextFieldOutlinedProps} from "./text-field/TextFieldOutlined";
 export {TimePicker} from "./time-picker/TimePicker";
 export type {
+  TimePickerInlineProps,
   TimePickerLabels,
   TimePickerProps,
   TimeValue,
