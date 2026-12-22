@@ -195,7 +195,7 @@
   --md-sys-z-base: 0; /* default content plane */
   --md-sys-z-raised: 10; /* in-flow raised bits (FAB-in-toolbar, indicators) */
   --md-sys-z-sticky: 20; /* sticky/stacked in-flow chrome (avatar overlaps) */
-  --md-sys-z-dropdown: 30; /* anchored inline popovers (Select/Search/docked pickers) */
+  --md-sys-z-dropdown: 30; /* anchored popovers (Select/Search/docked pickers) */
   --md-sys-z-menu: 50; /* portaled menus & popovers (Dropdown/OverflowMenu/SplitButton/Menu.Sub/Combobox) */
   --md-sys-z-tooltip: 55; /* tooltips ride just above menus */
   --md-sys-z-modal: 60; /* dialogs, sheets, modal rail + their scrims */
@@ -286,7 +286,7 @@
   --animate-scrim-drawer-out: fade-out 250ms var(--md-sys-motion-easing-linear)
     both;
   --animate-dialog-in: dialog-in 500ms var(--md-sys-motion-easing-emphasized)
-    both;
+    backwards;
   --animate-dialog-out: dialog-out 150ms
     var(--md-sys-motion-easing-emphasized-accelerate) both;
   --animate-menu-in: menu-in 500ms var(--md-sys-motion-easing-emphasized) both;
@@ -299,11 +299,11 @@
   --animate-transition-top: transition-top 400ms
     var(--md-sys-motion-easing-emphasized-decelerate) both;
   --animate-transition-bottom: transition-bottom 400ms
-    var(--md-sys-motion-easing-emphasized-decelerate) both;
+    var(--md-sys-motion-easing-emphasized-decelerate) backwards;
   --animate-transition-left: transition-left 400ms
     var(--md-sys-motion-easing-emphasized-decelerate) both;
   --animate-transition-right: transition-right 400ms
-    var(--md-sys-motion-easing-emphasized-decelerate) both;
+    var(--md-sys-motion-easing-emphasized-decelerate) backwards;
   --animate-transition-bottom-out: transition-bottom-out 200ms
     var(--md-sys-motion-easing-emphasized-accelerate) both;
   --animate-transition-left-out: transition-left-out 200ms
@@ -1293,8 +1293,7 @@
     @apply pointer-events-auto absolute -inset-x-2 -top-2 -bottom-7;
   }
 
-  /* Navigation bar container: M3E flexible bar is 64dp (the baseline
-     * 80dp survives as `tall`); vertical items split the width equally,
+  /* Navigation bar container: M3E flexible bar is 64dp; vertical items split the width equally,
      * horizontal items split a centered band. */
   .navBar {
     @apply flex h-16 w-full flex-row items-center bg-surface-container text-on-surface;

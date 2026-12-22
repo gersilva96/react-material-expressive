@@ -1,4 +1,12 @@
-import {ChangeEvent, ComponentProps, ReactNode, useRef} from "react";
+import {
+  ChangeEvent,
+  ComponentProps,
+  ReactNode,
+  useCallback,
+  useContext,
+  useRef,
+} from "react";
+import {SearchContext} from "./_context";
 import {cn} from "../../utils/helpers";
 import {useControlled} from "../../utils/_useControlled";
 
@@ -14,8 +22,10 @@ const SEARCH_INPUT_LABELS: Required<SearchInputLabels> = {
   placeholder: "Search",
 };
 
-export interface SearchInputProps
-  extends Omit<ComponentProps<"input">, "placeholder" | "size"> {
+export interface SearchInputProps extends Omit<
+  ComponentProps<"input">,
+  "placeholder" | "size"
+> {
   /** Class for the wrapper. */
   className?: string;
   /** Render a clear (×) button in the trailing slot when the input has a
@@ -59,12 +69,22 @@ function SearchInput({
   leftElement,
   onChange,
   onClear,
+  ref,
   rightElement,
   value: valueProp,
   ...inputProps
 }: SearchInputProps) {
   const l = {...SEARCH_INPUT_LABELS, ...labels};
   const input = useRef<HTMLInputElement>(null);
+  const {fullScreen, resultsId} = useContext(SearchContext);
+  const attach = useCallback(
+    (node: HTMLInputElement | null) => {
+      input.current = node;
+      if (typeof ref === "function") return ref(node);
+      if (ref) ref.current = node;
+    },
+    [ref],
+  );
   const [value, setValue] = useControlled<string>(
     valueProp as string | undefined,
     typeof defaultValue === "string" ? defaultValue : "",
@@ -99,18 +119,24 @@ function SearchInput({
   };
 
   return (
-    <div className={cn("relative flex h-14 w-full", className)}>
-      {leftElement ? (
-        <div className="absolute left-0 flex h-14 w-14 items-center justify-center text-on-surface">
+    <div
+      className={cn(
+        "relative flex h-14 w-full min-w-0 items-center",
+        className,
+      )}>
+      {leftElement && !fullScreen ? (
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center text-on-surface">
           {leftElement}
         </div>
       ) : null}
       <input
+        aria-label={l.placeholder}
+        aria-controls={resultsId}
         autoComplete="off"
         className={cn(
-          "h-14 w-full bg-transparent text-body-large text-on-surface outline-none placeholder:text-on-surface-variant",
-          leftElement ? "pl-14" : "pl-4",
-          rightElement || showClear ? "pr-14" : "pr-4",
+          "h-14 min-w-0 flex-1 bg-transparent text-body-large text-on-surface outline-none placeholder:text-on-surface-variant",
+          leftElement || fullScreen ? "pl-1" : "pl-4",
+          rightElement || showClear ? "pr-1" : "pr-4",
           // Hide the inconsistent native clear when we render our own.
           showClear && "[&::-webkit-search-cancel-button]:hidden",
           inputClassName,
@@ -119,15 +145,15 @@ function SearchInput({
         {...inputProps}
         onChange={handleChange}
         placeholder={l.placeholder}
-        ref={input}
+        ref={attach}
         value={value}
       />
       {rightElement ? (
-        <div className="absolute right-0 flex h-14 w-14 items-center justify-center text-on-surface-variant">
+        <div className="flex h-14 min-w-14 shrink-0 items-center justify-center text-on-surface-variant">
           {rightElement}
         </div>
       ) : showClear ? (
-        <div className="absolute right-0 flex h-14 w-14 items-center justify-center">
+        <div className="flex h-14 min-w-14 shrink-0 items-center justify-center">
           <button
             aria-label={l.clear}
             className="state-layer flex h-12 w-12 cursor-pointer items-center justify-center rounded-full text-on-surface-variant"

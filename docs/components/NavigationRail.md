@@ -35,6 +35,7 @@ interface NavigationRailProps {
   bottom?: ReactNode; // bottom-aligned slot
   children?: ReactNode; // NavigationRail.Item list
   className?: string;
+  hideWhenCollapsed?: boolean; // provide an external trigger
   expanded?: boolean; // 220dp morph (drive from the menu button)
   fabIcon?: ReactNode; // rail FAB (extends with fabLabel when expanded)
   fabLabel?: ReactNode;
@@ -106,3 +107,7 @@ const [expanded, setExpanded] = useState(false);
 - The destinations area scrolls only when the items genuinely overflow the
   rail height; the header and bottom slot keep their natural size, so a few
   destinations never show a scrollbar even when the rail is short.
+
+An expanded modal rail locks page scrolling, moves focus inside, wraps Tab
+and restores focus on dismissal. `hideWhenCollapsed` removes the collapsed
+rail from layout and keyboard navigation.

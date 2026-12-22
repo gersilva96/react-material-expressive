@@ -28,15 +28,24 @@ function rect(r: Partial<DOMRect>): DOMRect {
 interface HostProps {
   anchorRect: DOMRect;
   floatingRect: DOMRect;
+  fitHeight?: boolean;
   gap?: number;
   matchWidth?: boolean;
   placement: PopoverPlacement;
 }
 
-function Host({anchorRect, floatingRect, gap, matchWidth, placement}: HostProps) {
+function Host({
+  anchorRect,
+  floatingRect,
+  fitHeight,
+  gap,
+  matchWidth,
+  placement,
+}: HostProps) {
   const anchor = useRef<HTMLDivElement>(null);
   const floating = useRef<HTMLDivElement>(null);
   const pos = usePopoverPosition(anchor, floating, true, {
+    fitHeight,
     gap,
     matchWidth,
     placement,
@@ -67,8 +76,14 @@ function readPos(): PopoverPosition {
 const original = {height: window.innerHeight, width: window.innerWidth};
 
 function setViewport(width: number, height: number) {
-  Object.defineProperty(window, "innerWidth", {configurable: true, value: width});
-  Object.defineProperty(window, "innerHeight", {configurable: true, value: height});
+  Object.defineProperty(window, "innerWidth", {
+    configurable: true,
+    value: width,
+  });
+  Object.defineProperty(window, "innerHeight", {
+    configurable: true,
+    value: height,
+  });
 }
 
 afterEach(() => {
@@ -80,7 +95,13 @@ describe("usePopoverPosition", () => {
     setViewport(1000, 800);
     render(
       <Host
-        anchorRect={rect({bottom: 140, left: 50, right: 150, top: 100, width: 100})}
+        anchorRect={rect({
+          bottom: 140,
+          left: 50,
+          right: 150,
+          top: 100,
+          width: 100,
+        })}
         floatingRect={rect({height: 200, width: 80})}
         placement="bottom-start"
       />,
@@ -95,7 +116,13 @@ describe("usePopoverPosition", () => {
     setViewport(1000, 800);
     render(
       <Host
-        anchorRect={rect({bottom: 740, left: 50, right: 150, top: 700, width: 100})}
+        anchorRect={rect({
+          bottom: 740,
+          left: 50,
+          right: 150,
+          top: 700,
+          width: 100,
+        })}
         floatingRect={rect({height: 200, width: 80})}
         placement="bottom-start"
       />,
@@ -109,7 +136,13 @@ describe("usePopoverPosition", () => {
     setViewport(1000, 800);
     render(
       <Host
-        anchorRect={rect({bottom: 140, left: 50, right: 150, top: 100, width: 100})}
+        anchorRect={rect({
+          bottom: 140,
+          left: 50,
+          right: 150,
+          top: 100,
+          width: 100,
+        })}
         floatingRect={rect({height: 100, width: 80})}
         placement="bottom-end"
       />,
@@ -121,7 +154,13 @@ describe("usePopoverPosition", () => {
     setViewport(1000, 800);
     render(
       <Host
-        anchorRect={rect({bottom: 140, left: 50, right: 250, top: 100, width: 200})}
+        anchorRect={rect({
+          bottom: 140,
+          left: 50,
+          right: 250,
+          top: 100,
+          width: 200,
+        })}
         floatingRect={rect({height: 100, width: 80})}
         matchWidth
         placement="bottom-start"
@@ -132,3 +171,23 @@ describe("usePopoverPosition", () => {
     expect(pos.left).toBe(50);
   });
 });
+
+it.each([
+  {top: 240, bottom: 296, expectedTop: 298, maxHeight: 294},
+  {top: 340, bottom: 396, expectedTop: 8, maxHeight: 330},
+])(
+  "keeps tall results clear of the bar at $top",
+  ({top, bottom, expectedTop, maxHeight}) => {
+    setViewport(400, 600);
+    render(
+      <Host
+        placement="bottom-start"
+        gap={2}
+        fitHeight
+        anchorRect={rect({top, bottom, left: 16, width: 368})}
+        floatingRect={rect({height: 396, width: 368})}
+      />,
+    );
+    expect(readPos()).toMatchObject({top: expectedTop, maxHeight});
+  },
+);

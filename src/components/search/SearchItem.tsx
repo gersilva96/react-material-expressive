@@ -23,6 +23,7 @@ function SearchItem({
   useRipple();
   return (
     <button
+      data-search-item=""
       className={cn(
         "state-layer flex h-14 w-full shrink-0 cursor-pointer items-center justify-start px-4 text-body-large text-on-surface",
         className,

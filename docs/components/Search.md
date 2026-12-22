@@ -1,16 +1,12 @@
 # Search / SearchInput / SearchItem
 
-M3 search bar + docked search view. Default = the M3 Expressive **contained**
-style: a persistent full-pill bar on `surface-container-high` that, on
-click/focus, opens a **separate** suggestions card below — `corner-medium`
-(12) all around, a 2dp gap, no divider, elevation 3. The bar leading icon is
-`on-surface` (primary affordance), the trailing icon/avatar `on-surface-variant`.
-Items are 56dp `body-large` rows. Closes on outside click or Escape.
+[Material search](https://m3.material.io/components/search/specs) uses the contained style.
+The default `auto` layout uses full-screen search at [compact widths](https://m3.material.io/foundations/layout/breakpoints/compact) below 600 CSS pixels when
+a results slot is supplied and docked search otherwise. Pass `layout="docked"`
+or `layout="full-screen"` to override it. The field keeps its value on open.
 
-> **M3 Expressive note:** the legacy **divided** style (`divided`) joins the
-> bar and results with an `outline` divider and squares off the bar's bottom
-> corners (extra-large). M3 Expressive marks it _"not recommended — use
-> contained"_; it stays for baseline parity.
+**Migration.** Remove `divided`. Put custom results styles on
+`resultClassName` because the docked panel can live outside the bar's DOM tree.
 
 ## Import
 
@@ -24,9 +20,16 @@ import {Search, SearchInput} from "react-material-expressive";
 interface SearchProps {
   children: ReactNode; // the bar content (SearchInput)
   className?: string;
-  divided?: boolean; // baseline joined-with-divider style (legacy)
+  layout?: "auto" | "docked" | "full-screen";
+  labels?: SearchLabels; // back, search and results
   result?: ReactNode; // Search.Item list shown while open
   resultClassName?: string;
+}
+
+interface SearchLabels {
+  back?: string;
+  search?: string;
+  results?: string;
 }
 
 interface SearchInputProps extends Omit<
@@ -39,7 +42,7 @@ interface SearchInputProps extends Omit<
   labels?: SearchInputLabels; // accessible names
   leftElement?: ReactNode; // 56px slot (search icon / back)
   onClear?: () => void; // called after the clear button empties the input
-  rightElement?: ReactNode; // 56px slot (avatar / mic) — wins over clear
+  rightElement?: ReactNode; // flexible trailing slot — wins over clear
 }
 
 interface SearchInputLabels {
@@ -48,8 +51,8 @@ interface SearchInputLabels {
 }
 
 interface SearchItemProps {
-  children?;
-  className?;
+  children?: ReactNode;
+  className?: string;
   label?: ReactNode;
   leftElement?: ReactNode; // 24px box
   onClick?: MouseEventHandler<HTMLButtonElement>;
@@ -94,15 +97,16 @@ interface SearchItemProps {
   (controlled or uncontrolled; clearing refocuses the input and fires
   `onClear`). It hides the inconsistent native `type=search` clear, and a
   `rightElement` takes precedence over it.
-- The suggestions card opens with the menu choreography (500ms emphasized
-  clip reveal with staggered items, 150ms accelerate exit). In the default
-  **contained** style the bar keeps its 28px pill shape and the card floats
-  2dp below (corner-medium, level-3 shadow). With `divided` the bar's bottom
-  corners square off in step with the reveal (real 28px pill — half the 56dp
-  bar) and the card joins it via the `outline` divider.
-- The bar is flat at rest (tonal-first, matching Compose's `Level0` default);
-  the search-bar token nominally specifies elevation 3.
-- Like the lib's menus, the docked card is an inline overlay (no full-page
-  scrim).
-- **BREAKING:** the native `placeholder` prop was replaced by
-  `labels={{placeholder}}`.
+- The bar has no overlay z-index and can shrink inside cards. The docked
+  panel uses `--md-sys-z-dropdown` in a portal, matches the field width and
+  flips above the anchor when there is more room there. A non-interactive scrim dims the page while results are open.
+  Avoid putting a z-index on the bar. A fixed NavigationBar should use
+  `z-[var(--md-sys-z-sticky)]`.
+- The searchbox uses the hint as its default accessible name. Override
+  `aria-label` or `aria-labelledby` on the input as needed. The trailing slot
+  can contain multiple controls. An explicit trailing slot takes priority over Clear.
+- Arrow keys move between results and the field. Escape closes and refocuses
+  the input. Activating an item dismisses the view unless its handler prevents
+  default. Full-screen search adds a back button, locks scrolling and traps Tab.
+- For local themes, style the portal host or override the results classes.
+  The default portal host is the closest modal or the document body.

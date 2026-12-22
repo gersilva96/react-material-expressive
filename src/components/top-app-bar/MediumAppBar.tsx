@@ -2,6 +2,7 @@ import {ReactNode} from "react";
 import {cn} from "../../utils/helpers";
 
 export interface CollapsingAppBarProps {
+  centered?: boolean;
   children?: ReactNode;
   className?: string;
   leftElement?: ReactNode;
@@ -16,6 +17,7 @@ export interface CollapsingAppBarProps {
  * height 112 (136 with a subtitle). The M3 baseline medium app bar is no
  * longer recommended; this is the flexible default. */
 function MediumAppBar({
+  centered,
   children,
   className,
   leftElement,
@@ -40,7 +42,11 @@ function MediumAppBar({
           {rightElement}
         </div>
       </div>
-      <div className="mt-auto flex w-full flex-col px-4">
+      <div
+        className={cn(
+          "mt-auto flex w-full flex-col px-4",
+          centered && "items-center text-center",
+        )}>
         <h1 className="text-headline-medium">{title ?? children}</h1>
         {hasSubtitle ? (
           <p className="text-label-large text-on-surface-variant">{subtitle}</p>

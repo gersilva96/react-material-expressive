@@ -140,7 +140,7 @@ export type {
 export {Progress} from "./progress-bar/Progress";
 export type {ProgressLabels, ProgressProps} from "./progress-bar/Progress";
 export {Search} from "./search/Search";
-export type {SearchProps} from "./search/Search";
+export type {SearchLabels, SearchProps} from "./search/Search";
 export {SearchInput} from "./search/SearchInput";
 export type {SearchInputLabels, SearchInputProps} from "./search/SearchInput";
 export type {SearchItemProps} from "./search/SearchItem";
@@ -207,7 +207,7 @@ export type {
 export {Tooltip} from "./tooltips/Tooltip";
 export type {TooltipProps} from "./tooltips/Tooltip";
 export {TopAppBar} from "./top-app-bar/TopAppBar";
-export type {TopAppBarProps} from "./top-app-bar/TopAppBar";
+export type {TopAppBarProps, SearchAppBarProps} from "./top-app-bar/TopAppBar";
 export type {AppBarRowProps} from "./top-app-bar/SmallAppBar";
 export type {CollapsingAppBarProps} from "./top-app-bar/MediumAppBar";
 export {Video} from "./video/Video";

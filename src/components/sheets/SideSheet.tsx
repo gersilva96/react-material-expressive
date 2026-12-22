@@ -1,6 +1,7 @@
-import {ReactNode, useEffect, useId, useRef} from "react";
+import {ReactNode, useId, useRef} from "react";
 import {cn} from "../../utils/helpers";
 import {useDismissable} from "../_useDismissable";
+import {useScrollLock} from "../_useScrollLock";
 import {useFocusTrap} from "../_useFocusTrap";
 import {IconButton} from "../button/IconButton";
 
@@ -24,6 +25,8 @@ export interface SideSheetProps {
    * custom one. */
   closeButton?: boolean | ReactNode;
   isVisible?: boolean;
+  /** Standard sheets participate in layout and leave the page interactive. */
+  variant?: "modal" | "standard";
   /** Customizable accessible names. */
   labels?: SideSheetLabels;
   onClose?: () => void;
@@ -54,35 +57,67 @@ function SideSheet({
   className,
   closeButton,
   isVisible = false,
+  variant = "modal",
   labels,
   onClose,
   title,
 }: SideSheetProps) {
+  const modal = variant === "modal";
   const {exiting, mounted} = useDismissable(isVisible, 200);
   const l = {...SIDE_SHEET_LABELS, ...labels};
   const panel = useRef<HTMLElement>(null);
-  const trapTab = useFocusTrap(panel, mounted);
+  const trapTab = useFocusTrap(
+    panel,
+    modal && mounted,
+    undefined,
+    isVisible ? onClose : undefined,
+  );
   const titleId = useId();
 
-  useEffect(() => {
-    if (!mounted) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previous;
-    };
-  }, [mounted]);
-
-  useEffect(() => {
-    if (!isVisible || !onClose) return;
-    const handler = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", handler);
-    return () => document.removeEventListener("keydown", handler);
-  }, [isVisible, onClose]);
+  useScrollLock(modal && mounted);
 
   if (!mounted) return null;
+
+  const content = (
+    <aside
+      aria-label={!title ? l.label : undefined}
+      aria-labelledby={title ? titleId : undefined}
+      aria-modal={modal || undefined}
+      className={cn(
+        modal
+          ? "flex h-full w-[360px] max-w-[90vw] flex-col overflow-y-auto rounded-l-large bg-surface-container-low p-6 text-on-surface shadow-mm-1 sm:w-[400px]"
+          : "flex h-full w-[360px] max-w-full flex-col overflow-y-auto bg-surface p-6 text-on-surface",
+        exiting ? "animate-transition-right-out" : "animate-transition-right",
+        className,
+      )}
+      onClick={modal ? (event) => event.stopPropagation() : undefined}
+      onKeyDown={modal ? trapTab : undefined}
+      ref={panel}
+      role={modal ? "dialog" : undefined}
+      tabIndex={modal ? -1 : undefined}>
+      {title || closeButton ? (
+        <div className="mb-4 flex w-full items-center justify-between gap-3">
+          <div
+            className="flex w-full justify-start text-title-large text-on-surface-variant"
+            id={titleId}>
+            {title}
+          </div>
+          {closeButton === true ? (
+            <IconButton
+              aria-label={l.close}
+              icon={<CloseIcon />}
+              onClick={onClose}
+              variant="standard"
+            />
+          ) : (
+            closeButton
+          )}
+        </div>
+      ) : null}
+      {children}
+    </aside>
+  );
+  if (!modal) return content;
 
   return (
     <div
@@ -91,41 +126,7 @@ function SideSheet({
         exiting ? "animate-scrim-sheet-out" : "animate-scrim-sheet-in",
       )}
       onClick={onClose}>
-      <aside
-        aria-label={!title ? l.label : undefined}
-        aria-labelledby={title ? titleId : undefined}
-        aria-modal="true"
-        className={cn(
-          "flex h-full w-[360px] max-w-[90vw] flex-col overflow-y-auto rounded-l-large bg-surface-container-low p-6 text-on-surface shadow-mm-1 sm:w-[400px]",
-          exiting ? "animate-transition-right-out" : "animate-transition-right",
-          className,
-        )}
-        onClick={(event) => event.stopPropagation()}
-        onKeyDown={trapTab}
-        ref={panel}
-        role="dialog"
-        tabIndex={-1}>
-        {title || closeButton ? (
-          <div className="mb-4 flex w-full items-center justify-between gap-3">
-            <div
-              className="flex w-full justify-start text-title-large text-on-surface-variant"
-              id={titleId}>
-              {title}
-            </div>
-            {closeButton === true ? (
-              <IconButton
-                aria-label={l.close}
-                icon={<CloseIcon />}
-                onClick={onClose}
-                variant="standard"
-              />
-            ) : (
-              closeButton
-            )}
-          </div>
-        ) : null}
-        {children}
-      </aside>
+      {content}
     </div>
   );
 }

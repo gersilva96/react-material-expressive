@@ -76,3 +76,10 @@ interface NavBarItemProps {
   desktop layouts should use a navigation rail.
 - Vertical items split the bar width equally; horizontal items are
   fixed-width and centered (the bar adds the outer margins).
+
+## Fixed navigation
+
+Place the bar outside scrolling content. Reserve its height at the bottom of
+the scroll region. For a Tailwind host use `fixed inset-x-0 bottom-0
+z-[var(--md-sys-z-sticky)]`. Closed search fields remain in the content layer.
+The [Search](Search.md) full-screen view intentionally covers the navigation.

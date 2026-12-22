@@ -1,4 +1,4 @@
-import {ComponentProps} from "react";
+import {ComponentProps, ReactNode} from "react";
 import {cn} from "../../utils/helpers";
 import {CenterAppBar} from "./CenterAppBar";
 import {LargeAppBar} from "./LargeAppBar";
@@ -25,6 +25,30 @@ function TopAppBar({children, className, ...props}: TopAppBarProps) {
   );
 }
 
+export interface SearchAppBarProps {
+  children: ReactNode;
+  className?: string;
+  leftElement?: ReactNode;
+  rightElement?: ReactNode;
+}
+
+function SearchAppBar({
+  children,
+  className,
+  leftElement,
+  rightElement,
+}: SearchAppBarProps) {
+  return (
+    <div
+      className={cn("flex min-h-16 w-full items-center gap-2 px-3", className)}>
+      {leftElement}
+      <div className="flex min-w-0 flex-1 justify-center">{children}</div>
+      {rightElement}
+    </div>
+  );
+}
+
+TopAppBar.Search = SearchAppBar;
 TopAppBar.Small = SmallAppBar;
 TopAppBar.Medium = MediumAppBar;
 TopAppBar.Large = LargeAppBar;

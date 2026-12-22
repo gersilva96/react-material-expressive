@@ -1,6 +1,7 @@
-import {ReactNode, useEffect, useRef} from "react";
+import {ReactNode, useRef} from "react";
 import {cn} from "../../utils/helpers";
 import {useDismissable} from "../_useDismissable";
+import {useScrollLock} from "../_useScrollLock";
 import {useFocusTrap} from "../_useFocusTrap";
 
 export interface BottomSheetProps {
@@ -9,6 +10,8 @@ export interface BottomSheetProps {
   /** Show the M3 drag handle (32x4). Default true. */
   dragHandle?: boolean;
   isVisible?: boolean;
+  /** Standard sheets participate in layout and leave the page interactive. */
+  variant?: "modal" | "standard";
   /** Accessible name for the sheet (it is a modal dialog). */
   label?: string;
   onClose?: () => void;
@@ -23,32 +26,52 @@ function BottomSheet({
   className,
   dragHandle = true,
   isVisible = false,
+  variant = "modal",
   label,
   onClose,
 }: BottomSheetProps) {
+  const modal = variant === "modal";
   const {exiting, mounted} = useDismissable(isVisible, 200);
   const panel = useRef<HTMLDivElement>(null);
-  const trapTab = useFocusTrap(panel, mounted);
+  const trapTab = useFocusTrap(
+    panel,
+    modal && mounted,
+    undefined,
+    isVisible ? onClose : undefined,
+  );
 
-  useEffect(() => {
-    if (!mounted) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previous;
-    };
-  }, [mounted]);
-
-  useEffect(() => {
-    if (!isVisible || !onClose) return;
-    const handler = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", handler);
-    return () => document.removeEventListener("keydown", handler);
-  }, [isVisible, onClose]);
+  useScrollLock(modal && mounted);
 
   if (!mounted) return null;
+
+  const content = (
+    <div
+      aria-label={label}
+      aria-modal={modal || undefined}
+      className={cn(
+        modal &&
+          "mt-18 max-h-[calc(100dvh-72px)] min-[641px]:mx-14 min-[641px]:mt-14 min-[641px]:max-h-[calc(100dvh-56px)]",
+        "flex w-full max-w-[640px] flex-col overflow-y-auto rounded-t-extra-large bg-surface-container-low px-6 pb-7 text-on-surface shadow-mm-1",
+        exiting ? "animate-transition-bottom-out" : "animate-transition-bottom",
+        className,
+      )}
+      onClick={modal ? (event) => event.stopPropagation() : undefined}
+      onKeyDown={modal ? trapTab : undefined}
+      ref={panel}
+      role={modal ? "dialog" : "region"}
+      tabIndex={modal ? -1 : undefined}>
+      {dragHandle ? (
+        // Visual handle only. Place any dismissal action in the content.
+        <div aria-hidden className="flex items-center justify-center py-4">
+          <span className="flex h-1 w-8 rounded-full bg-on-surface-variant" />
+        </div>
+      ) : (
+        <div className="pt-6" />
+      )}
+      {children}
+    </div>
+  );
+  if (!modal) return content;
 
   return (
     <div
@@ -57,33 +80,7 @@ function BottomSheet({
         exiting ? "animate-scrim-sheet-out" : "animate-scrim-sheet-in",
       )}
       onClick={onClose}>
-      <div
-        aria-label={label}
-        aria-modal="true"
-        className={cn(
-          "mt-18 flex max-h-[calc(100vh-72px)] w-full max-w-[640px] flex-col overflow-y-auto rounded-t-extra-large bg-surface-container-low px-6 pb-7 text-on-surface shadow-mm-1",
-          exiting
-            ? "animate-transition-bottom-out"
-            : "animate-transition-bottom",
-          className,
-        )}
-        onClick={(event) => event.stopPropagation()}
-        onKeyDown={trapTab}
-        ref={panel}
-        role="dialog"
-        tabIndex={-1}>
-        {dragHandle ? (
-          // Decorative — Escape and the scrim close the sheet.
-          <div
-            aria-hidden
-            className="flex items-center justify-center py-[22px]">
-            <span className="flex h-1 w-8 rounded-full bg-on-surface-variant" />
-          </div>
-        ) : (
-          <div className="pt-6" />
-        )}
-        {children}
-      </div>
+      {content}
     </div>
   );
 }

@@ -13,6 +13,8 @@ const SNACKBAR_LABELS: Required<SnackbarLabels> = {dismiss: "Dismiss"};
 export interface SnackbarProps {
   /** Optional action button label (rendered as an M3 text button). */
   actionLabel?: string;
+  /** Stack long actions below the message, aligned to the trailing edge. */
+  stacked?: boolean;
   /** Auto-close after N ms (calls onClose). Pauses on hover/focus. */
   autoHideDuration?: number;
   /** Extra trailing content (e.g. custom buttons). */
@@ -60,6 +62,7 @@ function Snackbar({
   onAction,
   onClose,
   showClose,
+  stacked,
   text,
 }: SnackbarProps) {
   useRipple();
@@ -93,6 +96,7 @@ function Snackbar({
         <div
           className={cn(
             "flex min-h-12 w-full max-w-[600px] items-center justify-between gap-2 rounded-extra-small bg-inverse-surface py-1 pr-2 pl-4 text-body-medium text-inverse-on-surface shadow-mm-3 sm:min-w-[344px]",
+            stacked && "flex-col items-stretch",
             exiting ? "animate-snackbar-out" : "animate-snackbar-in",
             className,
           )}
@@ -104,7 +108,7 @@ function Snackbar({
            * container py-1, so two-line snackbars reach 68dp (single
            * 48). */}
           <div className="flex py-2.5">{text}</div>
-          <div className="flex shrink-0 flex-row items-center gap-1">
+          <div className="flex shrink-0 flex-row items-center justify-end gap-1">
             {actionLabel ? (
               <button
                 className="btn text px-3 text-inverse-primary"

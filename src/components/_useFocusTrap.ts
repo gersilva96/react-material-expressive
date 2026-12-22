@@ -1,5 +1,9 @@
 import {KeyboardEvent as ReactKeyboardEvent, RefObject, useEffect} from "react";
 
+// Only the top surface owns Escape, Tab and focus restoration. If a lower
+// surface unmounts first, pass its return target to the next surface.
+const stack: {panel: HTMLElement; restoreTo: HTMLElement | null}[] = [];
+
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -16,18 +20,60 @@ const FOCUSABLE =
 export function useFocusTrap<T extends HTMLElement>(
   panel: RefObject<T | null>,
   active: boolean,
+  initialFocus = "[autofocus]",
+  onEscape?: () => void,
 ) {
   useEffect(() => {
-    if (!active) return;
-    const restoreTo = document.activeElement as HTMLElement | null;
-    const autofocus = panel.current?.querySelector<HTMLElement>("[autofocus]");
-    (autofocus ?? panel.current)?.focus();
-    return () => restoreTo?.focus();
-  }, [active, panel]);
+    const node = panel.current;
+    if (!active || !node) return;
+    const entry = {
+      panel: node,
+      restoreTo: document.activeElement as HTMLElement | null,
+    };
+    stack.push(entry);
+    (node.querySelector<HTMLElement>(initialFocus) ?? node).focus();
+    return () => {
+      const index = stack.indexOf(entry);
+      const next = stack[index + 1];
+      stack.splice(index, 1);
+      if (!next) entry.restoreTo?.focus({preventScroll: true});
+      else if (node.contains(next.restoreTo)) next.restoreTo = entry.restoreTo;
+    };
+  }, [active, initialFocus, panel]);
+
+  useEffect(() => {
+    if (!active || !onEscape) return;
+    const handler = (event: KeyboardEvent) => {
+      if (
+        event.key === "Escape" &&
+        !event.defaultPrevented &&
+        stack.at(-1)?.panel === panel.current
+      ) {
+        event.preventDefault();
+        onEscape();
+      }
+    };
+    document.addEventListener("keydown", handler);
+    return () => document.removeEventListener("keydown", handler);
+  }, [active, onEscape, panel]);
 
   return (event: ReactKeyboardEvent) => {
-    if (event.key !== "Tab" || !panel.current) return;
-    const focusables = panel.current.querySelectorAll<HTMLElement>(FOCUSABLE);
+    if (
+      !active ||
+      stack.at(-1)?.panel !== panel.current ||
+      event.defaultPrevented ||
+      event.key !== "Tab" ||
+      !panel.current
+    )
+      return;
+    const focusables = Array.from(
+      panel.current.querySelectorAll<HTMLElement>(FOCUSABLE),
+    ).filter(
+      (element) =>
+        element.tabIndex >= 0 &&
+        !element.matches(":disabled, input[type=hidden]") &&
+        !element.closest("[hidden],[inert]"),
+    );
     if (!focusables.length) {
       event.preventDefault();
       return;
