@@ -1,0 +1,95 @@
+import {fireEvent, render, screen} from "@testing-library/react";
+import {axe} from "jest-axe";
+import {describe, expect, it, vi} from "vitest";
+import {Carousel, type CarouselLayout} from "./Carousel";
+
+const layouts: CarouselLayout[] = [
+  "multi-browse",
+  "hero",
+  "centered-hero",
+  "uncontained",
+  "uncontained-multi-aspect",
+  "full-screen",
+];
+const slides = ["Lake", "Sea", "Glacier"].map((label) => (
+  <Carousel.Item label={label} key={label} href={"#" + label}>
+    {label}
+  </Carousel.Item>
+));
+
+describe("Carousel", () => {
+  it.each(layouts)("supports arrow navigation in %s", (layout) => {
+    render(<Carousel layout={layout}>{slides}</Carousel>);
+    const links = screen.getAllByRole("link");
+    links[0].focus();
+    fireEvent.keyDown(links[0], {
+      key: layout === "full-screen" ? "ArrowDown" : "ArrowRight",
+    });
+    expect(links[1]).toHaveFocus();
+    fireEvent.keyDown(links[1], {key: "End"});
+    expect(links[2]).toHaveFocus();
+    fireEvent.keyDown(links[2], {key: "Home"});
+    expect(links[0]).toHaveFocus();
+  });
+  it("expands inline without requiring a second scroll axis", async () => {
+    const {container} = render(
+      <Carousel labels={{label: "Lakes", showAll: "All lakes"}}>
+        {slides}
+      </Carousel>,
+    );
+    expect(screen.getByRole("region", {name: "Lakes"})).toBeVisible();
+    const expand = screen.getByRole("button", {name: "All lakes"});
+    expect(expand).toHaveAttribute("aria-expanded", "false");
+    const first = screen.getAllByRole("link")[0];
+    fireEvent.keyDown(first, {key: "ArrowDown"});
+    expect(expand).toHaveFocus();
+    fireEvent.click(expand);
+    expect(first).toHaveFocus();
+    expect(expand).toHaveAttribute("aria-expanded", "true");
+    expect(await axe(container)).toHaveNoViolations();
+  });
+  it("changes the crop on scroll and removes it when reduced motion is enabled", () => {
+    const media = Object.assign(new EventTarget(), {matches: false});
+    vi.stubGlobal("matchMedia", () => media);
+    const width = vi
+      .spyOn(Element.prototype, "clientWidth", "get")
+      .mockReturnValue(400);
+    try {
+      const {unmount} = render(<Carousel layout="hero">{slides}</Carousel>);
+      const track = screen.getByRole("list");
+      const [first, second] = screen.getAllByRole("listitem");
+      const mask = (item: HTMLElement) =>
+        item.style.getPropertyValue("--carousel-mask");
+      expect(mask(first)).toBe("344px");
+      expect(mask(second)).toBe("48px");
+      fireEvent.scroll(track, {target: {scrollLeft: 400}});
+      expect(mask(first)).toBe("0px");
+      expect(mask(second)).toBe("344px");
+      media.matches = true;
+      media.dispatchEvent(new Event("change"));
+      expect(mask(first)).toBe("");
+      expect(track.style.getPropertyValue("--carousel-media")).toBe("");
+      unmount();
+      media.matches = false;
+      media.dispatchEvent(new Event("change"));
+      expect(mask(second)).toBe("");
+    } finally {
+      width.mockRestore();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("retains a native action and announces the slide position", () => {
+    const onClick = vi.fn();
+    render(
+      <Carousel layout="full-screen">
+        <Carousel.Item label="Play" onClick={onClick}>
+          Video
+        </Carousel.Item>
+      </Carousel>,
+    );
+    fireEvent.click(screen.getByRole("button", {name: /Play.*1.*1/}));
+    expect(onClick).toHaveBeenCalledOnce();
+    expect(screen.queryByText("Show all")).toBeNull();
+  });
+});

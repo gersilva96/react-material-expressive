@@ -55,6 +55,13 @@ export type {
   SplitButtonProps,
   SplitButtonVariant,
 } from "./button/SplitButton";
+export {Carousel} from "./carousel/Carousel";
+export type {
+  CarouselProps,
+  CarouselLabels,
+  CarouselItemProps,
+  CarouselLayout,
+} from "./carousel/Carousel";
 export {Card} from "./cards/Card";
 export type {CardProps, CardVariant} from "./cards/Card";
 export type {CardBodyProps} from "./cards/CardBody";
