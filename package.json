@@ -51,6 +51,7 @@
     "./package.json": "./package.json"
   },
   "scripts": {
+    "audit:material": "node scripts/audit-material.mjs",
     "clean": "rimraf dist",
     "build:css": "tailwindcss -i src/styles.css -o dist/styles.css --minify",
     "build:lib": "tsup",

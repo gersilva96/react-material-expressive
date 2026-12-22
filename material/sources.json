@@ -1,0 +1,265 @@
+{
+  "version": "2026-12-17_12-20-16",
+  "components": {
+    "app-bars": {
+      "overview": "a5f710dbd0bf0053b0a9715ffd06d32e240205026131160ae10168acbc3bec43",
+      "specs": "1126509f4b7cae8eac67f1dbb64449083ca0b63646cce057d2e481fe04bd0aac",
+      "guidelines": "8b1ef6d08efef5c19cd8e7f8548af6868cfc69c6554ab3cd74f0c049b65d294e",
+      "accessibility": "a47543e5101f9b2af007a5868aaa7d658408cf7f192431005c0f77bda7cb3174",
+      "07341534518f78d0": "195c96ad8f6a4f073ebc7e42684ba53d504a4ed849c98594ee356182ac18f87f",
+      "3ec622835c7987b5": "a17cd72c26332e7aa9ec1e18649c2be0e4efcdd29567256330663b12a10dcac9"
+    },
+    "badges": {
+      "overview": "e414a24865ee7f86dd45877b3f863ffb1ca1619c83ca330d5b097f458793945d",
+      "specs": "359a032f89e598a4057aef63627c4d051f87ed7dab08e67157cdd35541e836a1",
+      "guidelines": "f99cc3bdcd7c644ea0ee75fdf26299d2d6b4b58d4e274d512822ce26406c5f72",
+      "accessibility": "92b53991f5fe0829f68af74ec5e938e66ce477b86f5140b2a5b6ed8828576661",
+      "59a1b3a9a90ca8b3": "ff268174eb96d7207c2280f068c58500eb71c96889c53604f0b2c22a329142e8"
+    },
+    "bottom-sheets": {
+      "overview": "5b15f8c0f2a37caafd43f57e16e35fb620243a1bf90971fb4ff9d0b139eb8b38",
+      "specs": "3d5f1601da40e2d8ab6d989720bc5e03867e82a59d92f76ab569bef01c5dec1f",
+      "guidelines": "9fbcd5a15d437419541c6d5143437e5c18abdab44c2f8b4e5389da5576844560",
+      "accessibility": "4944ec11ec59662ef6fcc3a8f2bfb43d70911404b914dad8b4e8c65060f68023",
+      "75e530a1014802b3": "dc47de223a34f8f88b26ecbebb2647a319c813595f53ba51f0247deb139ca194"
+    },
+    "button-groups": {
+      "overview": "56a424b4e6c9d8a34a03ca04e198d655fff6eb97eb542ae9c69ec077061f2057",
+      "specs": "93c528077a0811e343c3f77efb6f03d6bd29c07fa860beec5eb1a6a57e44f76b",
+      "guidelines": "3362bbdad15e9c4bba8bc27084e517d1927ab8b18824e72a4914e9402bbb966b",
+      "accessibility": "f6c5d8b45515d93916a6c214b25ce1633856bb20cdf4f7abfbd29f3d1300b64d",
+      "082d7fd6e058b011": "26f7077b0625091addaa14c655aaa1a60547c9dfae1fe6d7b376d26ee50a7180"
+    },
+    "buttons": {
+      "overview": "c4861885c654baab8b16703c8402d99ab0879af9b9641ac9aa571adee091505e",
+      "specs": "fe97955da05ca819c31138bb2f4baa9df146bb1179930c5feaa21ff9d27fdbe3",
+      "guidelines": "24c9f62c8d1008316b8859e6b5a9519d796bb52506d91fb78153cb4122fd4cb4",
+      "accessibility": "44661d3a890b8e7ddcc362a59646c6d53ebffcf8a259924a1b5056994d61641c",
+      "1c4257f8804f9478": "4248067f8560b117923e27e952b5ce1b35ca746a60dc76a9359478dd0a1aba38"
+    },
+    "cards": {
+      "overview": "c75d2dc4eca8daa50ee7faf3c5f5481ebf2729ee5a4014058516aaa6f5bf4f5c",
+      "specs": "d7593b946b0affb2e6b100ec88520dbaa4070672193a1035f9c331c00df93c04",
+      "guidelines": "2a82e0fa123145810a401d7c1911e83780529187705de63f04122e16d738802a",
+      "accessibility": "c6ccfe0c6df99ee44b2a2835bcd95897c5753ffb4a5fc446b253d69a68b8373c",
+      "100ebfb4332adab1": "0390b6aa344b0e2c13b11fa0a8dc68fd80f771e45a7afedaaf0bb38a3dec00b0"
+    },
+    "carousel": {
+      "overview": "c1aa6102a7da569ddaeffa235a451551f85989b34d723c8547d192c53a6aa98f",
+      "specs": "75d159d5cfb605f0bd46fa3d87b729b8da9d3dfca8d2b6355b013f39ebbf12a7",
+      "guidelines": "6608c66daf36e68328b6f3b26ad27fa008d975e6a7bc6733d99368a7db33be3d",
+      "accessibility": "10a77ff3cdc5d1997247b0b87a620364937193804497caf2b5a5bd08677dea9c",
+      "43a124d2adc8a2ef": "3f435d280ec8b8eb0d1b71adc7f4325c1b3c0b998b03fdbce280efe76121fb38"
+    },
+    "checkbox": {
+      "overview": "84a025f23d9144a2dfe2d6469d726b5818ffb4c86262834e39e6fc9230827677",
+      "specs": "4d9e7487e4f486de062b6a0a0750cdf9bcf90f0b895bbb77b398f760baf5944e",
+      "guidelines": "299da2c2647364358cc0ec717825a7df4fb1a89eadd5f3004bf65779ca61d99d",
+      "accessibility": "9e211e63d001a40691dd7bf2da57b3316f5db7067b58d00842e2c861db1e3d01",
+      "31f16b44fe03b0c0": "45d88e8334c6abf432d4acfbe2be0d3c0e1a34470cdaea4eb1e5050258d320b5"
+    },
+    "chips": {
+      "overview": "ef94700f698c267f62f10f743373b18e37b2a5ca54d776049f91dd57bcbe9ea7",
+      "specs": "fd94a752ae1420872b57310a9e2852ac20245c3393a93012a96ba8af7476e5b7",
+      "guidelines": "a8072db95b80fe7fc89cb4d90507f4265db1e3e3cf94b94a6bc4eebe300bb4a3",
+      "accessibility": "f851fc1269e2b23eed1b5de84bbcd64e2c1b3c38f7f98da578bcc99ced5c8362",
+      "484a63be03b01a17": "2d4b73df87eb8be72bd479d04bd6b3c093bbbd98d68fea4c933ebea6d6fdefe5"
+    },
+    "date-pickers": {
+      "overview": "580ac9a696031d768dbca3dbc698b4ed8e37fe639e30d8db5ba0c82c147a5735",
+      "specs": "e7d67e082ea7fc5ca72e359cf6ea1812072286d66451e34e5a694ca1946ce55b",
+      "guidelines": "6a11ee552b0438657cb58d0481a97679f010a3157d7dc5d996df2cdfffa22c90",
+      "accessibility": "c2e0b021dc23a6d921551e624b2b66859b0e499114e6da5f971051312cdea11b",
+      "01c5310367774eb8": "89caebbb3dc5df6cb30b45360679e8a4b9675e2d19cf95836175db9954a36527"
+    },
+    "dialogs": {
+      "overview": "2f6195dda52724f6715d03b5fadc9d0ecfed7ec9f8b65ebd6683a1675c57ec6f",
+      "specs": "d4fc9b3d480808eb229d0743be32c5f11915b221ed4044b464fad4f3a7eba31c",
+      "guidelines": "27fda3f81de4b8a1bd8572eca0d99d50a26d595513df9c5779db12f0a92a4703",
+      "accessibility": "2bd3d61624a2491b58464ba1cc2921a315943358bca5dbf767c8a20a551bcd68",
+      "0b1e39a67d5bafdc": "7cc48169e4229eb5ca548d4ca9d1d89fe7af9fd0beecd88d5ff35287d93ea67b"
+    },
+    "divider": {
+      "overview": "ffb6efe3d7d8bae69ef76bcefd9a7938ba843ffeaf63b1056489673a5909a219",
+      "specs": "8e87cf092bb75378123d6dabfdfa5a1e3fbd44439cfa00668ea67773d1772138",
+      "guidelines": "5ec9a2d31811fb299e5f66a628185099c28df6a7c3d1f48bcb5763ef2cdb46fd",
+      "accessibility": "5177c4bf185ca5f3e0a8b8c564d8ad5eb6f8a1c11a6a5929ab683f33f1edce48",
+      "77f7657eb270e53d": "d0b66bee1e62ac6da38ee46ef27000713284df41f01e25b9ed9269400333d791"
+    },
+    "extended-fab": {
+      "overview": "0becb18b30c196905caf55ad3060b71859601d1e8bd0d940645446c4525bea2b",
+      "specs": "ad180f5ffc7233ec9d2fdf33b39da461c587259ec0e347de32bea8aad9c1bcab",
+      "guidelines": "e5270e97a166ac0a97a0985f72e1331dfde77b2ce5dfd7ddc57dff048f8bcd98",
+      "accessibility": "6065c2565911799a6e971287f8f22a3f51278cc99ab7bb619df702434b7db243",
+      "36500f77b86d20a5": "144b8e3325c2ee1ef28e1306ae0a3294fe37a6cb982614d73d51016a8d951832"
+    },
+    "fab-menu": {
+      "overview": "a8e2e5319fb17070e62c29bedd894f0e3fae2315f464385b361109489086d5d3",
+      "specs": "043163959b75cafcae9db641138e66392f1f1118982396a438e759c4a47203c6",
+      "guidelines": "25cba721d56eaf215b46e4c09b32e63c381a052b8933d97f5ab47e51bb5c10a8",
+      "accessibility": "b7d90489c16e0231ee05cfeae68ff7fa4c4d36c3617c349b20d02a7a7d95d310",
+      "1a076cec8bc202c2": "f7a1c4223747404cc36f2656685aa61914d87b7aa2f668554c5ed819b2aec7ff"
+    },
+    "floating-action-button": {
+      "overview": "c5ab92da9f31ed0dee76165e8ca16109e0ae850c0f3d5cca986f17452b67b337",
+      "specs": "7d7220dc8a42cb1db12ea73e3f4a611b34a9a40f12e9410f71c6330e1a2fa73b",
+      "guidelines": "f097f15222623abdd0333104c81e695855d57867f9e3540e5af6cdff010449c4",
+      "accessibility": "1ae98b165e1152fc4d400d9c57cc070128c205d565dc11fcd5c51958a303ff0f",
+      "41587918e51cca98": "0b0e77a491514830ce4e9c4961130419c3eb0390a3c8e413393e4aef8b05f136"
+    },
+    "icon-buttons": {
+      "overview": "4eaa6c0c7841e88dc7850a70b570f0f1ba194562202491184bbaf9007979fb1e",
+      "specs": "011f06e32b5c527c6aa00be1034e89b1ae530d60f4450ece504a8aa4438d9a00",
+      "guidelines": "0e12ac608e5128d11295171b66cbf3b9a9146afce4324dd5c637db9309fd7f04",
+      "accessibility": "3c0bbef7ded80055be814ec03c02ef4ac06d228bc54866287cd6ec0b40151f37",
+      "0fe2282006ae098b": "d08de460b3ab357ccddbf7c3f0e770bab8b2e6c17e3eb84fb0b8b2dbd0d6c63a"
+    },
+    "lists": {
+      "overview": "0ed0c6c6bd64b5c58ca623ce84a6c2c14bc553553d9ecce9c92f7548eac6678c",
+      "specs": "d7a8f023b6110d53e6058281b52b489985bc99559dcfc8920e66cdea609edb41",
+      "guidelines": "8c1f1af63ffcbf9735112c54a33763e6a01e11d80691ada42fc7668b05cb2fd5",
+      "accessibility": "5feb6de658e09c76d4fc92cb55369eace7d2f94f9610bafdf6a9cf0c1c1ea508",
+      "6c818a16475113bd": "4ef5601955d9978b5013756dca3c58e0c955969d6e757494648b98fa3d200de5"
+    },
+    "loading-indicator": {
+      "overview": "3883de6af41f2525e3b0093fb65bdce448f97d7d600cff08a1390f01d3e34bfe",
+      "specs": "49d6af53e1ac633ed028b0cfb16be63ddd0c4c0649161127b4fe954489b52761",
+      "guidelines": "0fa361300486cffc65530e014fbf78e00e5421693c65bec118dd75ea79a8969a",
+      "accessibility": "ee7c3b953757c55fa85e067db1acbc5d905b8905eac078725f7b9b5eb511ab74",
+      "68895be451a51c31": "ae628392737d54fe38b967382a8b35bfeefb1b55857e5c8291f81dad941a8152"
+    },
+    "menus": {
+      "overview": "6bac380c64376eba09dcd09d14ee9eb231992b8b5caa62ab8b31242f397ad060",
+      "specs": "e88f1b70055c9b0c675729caa2b92fbf55c7ca4d8cab5b05312c38754274d98f",
+      "guidelines": "6173ec9857059f9b90863c8a531c03a90f01ae11e4ebf4e1d2b882a9dab90fd6",
+      "accessibility": "02aa5c8b493addbed02ded2b41ec2cadc45bf6d43ddb155b67e47658b3c77766",
+      "385a28e5d3bb3dd0": "22c1b7d62526bad9340516d364cb3a1dcc74d03d9da4a466b6994075312b87cd"
+    },
+    "navigation-bar": {
+      "overview": "0314c16378f9293b79d5dff28f5158a74b5c255f90f0704123c8b3d51869ea78",
+      "specs": "a8d58f18909c69a55d81600e115320e56fcb5feee72ef2e9f5e42de49a135ffb",
+      "guidelines": "f0a5b30dd5a769ac5a7ee2489904329b49b0134ef2be3074fec775a4a30fa79a",
+      "accessibility": "d472afde4e38e77da31b44e8dad93fc343b246ebfd1cfef11162f75baedbf2ab",
+      "52865380210a9b69": "c9fc1f26e2e64014009adc0b9f65682b0de9d7e31936cb15b260feee706e3041"
+    },
+    "navigation-drawer": {
+      "overview": "8346e5d7d9a99e8abb72430960a9e892ef8d1cd8134779b8e985099157e37373",
+      "specs": "92cdf583ca6af12cc15e484cb3e58ae7a51ad0bdf16d2c81198f68acf8ea4468",
+      "guidelines": "65e1cad5ba0cd69526fb0e5407d289072dad3e0806ef81b0887759da3096ee74",
+      "accessibility": "d99227b250bc070e4a577638dff1bd50fb9713b44e5f277873e3fa56fb8454cc",
+      "376969f91547be8e": "b163dcb91f2488d9dc39d946750b58379fbe476c20c33ba216b065ee91e6ce5a"
+    },
+    "navigation-rail": {
+      "overview": "64f03abb938db2cae3e9afd59b5e884ca2c53408713601954f8c1cc974f3fa84",
+      "specs": "ae41c509327784912f547397d72daee64c4efb6a88c0f4c0b34d98bf39cf7198",
+      "guidelines": "657a710e730b378bbff2ffc3065d5d2b8b7d0691b3a157ff717375207d379b5f",
+      "accessibility": "476ede04a3207f2d9e74a845bde9c6beb5f36bf3dcf16dc06f378b44c7043b78",
+      "5b55bd7cc1ea6e29": "c56e98e12ac0d471277813ac502318e677bf82f265941a025776de3c46b47159"
+    },
+    "progress-indicators": {
+      "overview": "200f1082109de0b5d8ebbbd47c5301488c11b0b6b997e3e74e990818ae94d86d",
+      "specs": "e3bc666e92df7e20ca9207f6793e584fe14a256eee983a335c58068f492ae91c",
+      "guidelines": "813c08c155c2f15515b4d08dfee16569aa546ca207680391761f807c00ffb4bb",
+      "accessibility": "7445c9180c998cf64bc1602bf2f51bf0be361a0e343949b4417a960fd417feef",
+      "6f51f7ab7775a392": "37b308d1104a89624b7c7a52ef9fecadd7177e2fa7a17934ab1b8aed411a06bc"
+    },
+    "radio-button": {
+      "overview": "7d80cff306cf0cc6949e8079cf86edf84e91d999adf5c5fceb4bf3187fd81ab9",
+      "specs": "12d62dce42cc09e892774ca5ef01dfa1510132b85919755c74b714f4221dbafd",
+      "guidelines": "2a2a20da7fcef35e50f8ee30514ee99116317c851cd2205a247317782cb93912",
+      "accessibility": "a4310f60491be4f0a5a6e2b233b3be49fcf7ac9bfb7262299ea6951b395b9ecd",
+      "6acb269a58d5f93f": "4b8cef3dcaf603a5132eff691dbab4e9782ea71cd6e7baff1889a1cfe050f54e"
+    },
+    "scroll-fields": {
+      "overview": "c675c9a57b6f342c057e31f03088a74cd065d35e413ff1f8b2d64231d6b73f13",
+      "specs": "c86cc5c44d0fddb01dc2d8735f48a1ae643578c23f122363d40ab47cc8330281",
+      "guidelines": "dd0fbff7cff9f3235c6cec2cc045eb51dd26545f40d781351354feda679d0351",
+      "accessibility": "34bcaefc3a240c032f9669e2c43057eb1bbd20ef2a6191df91a5062c4b75f495",
+      "42f95ef205743188": "ea3b26bce2f5f91146222cd35c418d38dc824223bfb26bf3143788e423fda423"
+    },
+    "search": {
+      "overview": "70d74720eba7056d463017f76875b15817b28828a10ead84816a76ac620eaa6b",
+      "specs": "13666493c6aff5480b68de91cab89e998c410db01af23d2c79dae93839812d1c",
+      "guidelines": "9e8d645b486fb295c708ab1d91636c707ae1d4fb0fd735d3ee9a0c720111989a",
+      "accessibility": "2ee14b2ae480f93e3965ccd9dc8ab6c84cf2fca9192b5e240d5c2e48510ec909",
+      "07341534518f78d0": "195c96ad8f6a4f073ebc7e42684ba53d504a4ed849c98594ee356182ac18f87f"
+    },
+    "segmented-buttons": {
+      "overview": "b5a169ff422fb29849f0b04167a9d12390f0c101fd2fbfcf4ee76b4d120a978d",
+      "specs": "302a06d8161404803cdc8cbdfd1bbd39c83a30ad392a806e7b63b58eb0cfe105",
+      "guidelines": "3e21afad7c48f41dfb07e035e2ef5fcfec5ef98779dabe6fa4d9e282142c67a7",
+      "accessibility": "81978c8accd0e4d4ee42c3cc253bcea92b564779b764956cf5809a2973a48312",
+      "67e2613d87ca6f98": "4ddcfc359cde83306104daea5ffbe932d1d125969e7bd7535cf0b3560b48f724"
+    },
+    "side-sheets": {
+      "overview": "6e3c4943f76dc954fb42f9d07d176827e47b64918a8770d36754c57fb09252b6",
+      "specs": "92bdf09d5bd7a6579cab6dec40a890805e153f66bfad57c47b0aca1a6b7913ff",
+      "guidelines": "d219128c901d5a9fdc22e23fc1f904798b4fb44edc394425ea4976da5662acef",
+      "accessibility": "bfd58285159d852e8ffdb26fb52aa0384cc79b1127638dd5e5f0f0492b7c3091",
+      "06c2c925cf96adca": "1bf84c70fdea7393ac7617682b5b6494dd84cfc3d9ffd9369c978fb91c1891a1"
+    },
+    "sliders": {
+      "overview": "e5f9129b6267176e9daa1219aaf78146c36233f41a37c861457dc8e21a394e9b",
+      "specs": "7f98285f18e232b4c8864ab513152c92a50aed3795a4b4717e38d6da7b48f000",
+      "guidelines": "00b3199254d467db86656d8f4c36ad88999772c68be7fa31492dafe9be1c46b9",
+      "accessibility": "d2dd909d736faf52784247283ed3875b0fd5b9d4c5037c701e8395114e11c2ee",
+      "0045edb815f2325e": "df977ba12db083dde6b5e98206496fbe2a18998cb04adab110040f6030a27e60"
+    },
+    "snackbar": {
+      "overview": "94becec415c73fd62080f6085ff133477d83c82413badf6c2c4bde478877fe09",
+      "specs": "5bc0e916b6c610f9874e974bc333458bb18b087aa722ad28db5039d6f698656c",
+      "guidelines": "c67c91ca1b208426bcafc1af806038ec4167fe62173773cba061a23ee46a5b96",
+      "accessibility": "d03138d73d42b2f44582b54165d64d62e8ffff93e97341851c9020658d4f13a6",
+      "346ae12a744b45dd": "68c669ec4865b6b7d946eb6a4cf8bc0af943307c0047876f6b4c8662df978e7d"
+    },
+    "split-button": {
+      "overview": "068369570864a48d2d7d7c8e8301c1a87c0d81868900eac7b3e3c4bc6a1d1a51",
+      "specs": "55e928f8d437077ea75e8d17fe45ef64be71533fb1c5b0a01fa6c539fc08639a",
+      "guidelines": "8f467a4d0944cc27fb804e442f2ef4e1a5bb335b77eb7ad4c8a44ad387bde243",
+      "accessibility": "43a16a60607d030c43fb9d4c850c4ea3eb8851c29fca3b124a4aec238cfd898c",
+      "624e8f2da4007fc8": "8c2cdbd3ed12ca18888976e1118d5db549645179bdcf4faa827901d32cb109d7"
+    },
+    "switch": {
+      "overview": "61416000db8f17d4824aa16ffbba8c74afff1d30cd2d565d02ff4a1d064b6229",
+      "specs": "c50d138dc292bd7ca3830246fa7762b1b87b7e0c191980cebae0e9ec822708ed",
+      "guidelines": "a901a76fb2d75700d5a171f9f551fe064f7698b3b1e13e5a2bb977e198dc1497",
+      "accessibility": "c9bf5096d2053fbd795835668f126b3fad3e8d7eeb232aa907a6707549e62446",
+      "33b1b2925d9ff561": "10eea996fb9ace019b396b059f01ce4ffa22eded0174cd4b43254960553d604a"
+    },
+    "tabs": {
+      "overview": "231689559658dd73b34350008de2b9dda107873f927eb70592b0cceada81b5c1",
+      "specs": "59b4cdd86df6a9570eb2bcf80e912f84e26c00d14de6ae2567c8aa1b71e7ba97",
+      "guidelines": "ece4083bba7bc21c153c404afd6baa06ac80e8ca99ede36376347e0038e1197a",
+      "accessibility": "9913d8dc39dd903a3c503e9a40c66ec700a74f8a96e4f624e158ac1091fd3a4f",
+      "6039f0080a95df1e": "1fa088c3c2f082fe25e288598aebf7a7d7d96cccca435fba09f2da037df20afa"
+    },
+    "text-fields": {
+      "overview": "d02ac7443d912c274a2c2cb15086961edc577732679b3093cecea86c441f6f05",
+      "specs": "d8eae0d4cda6e980d958a5fc6e29e7ef8506eee1c53b516e9ef882988e50d99c",
+      "guidelines": "4a8818ffa01d3d96c8a6067f9fb4c2dbdf0dc0f50d924f83c709b6f6a9351252",
+      "accessibility": "c660fd291737c000532d210aa33d2c6d401cb8f83e04a3e015a514cd59b18986",
+      "60990dd98dea0998": "fa41dcc5605f74f85d826d1ea9f05c194f05cdda364f762f15406c5632d0658e"
+    },
+    "time-pickers": {
+      "overview": "17acd695a0f6f85a47a6d6c6ce347ae1c9a1e333c708520713ec8866633a4293",
+      "specs": "b7ef7735ab2528bd787c72a831c8cff2eac12a3b62ce68cddb7ee0237857fa0c",
+      "guidelines": "f98f00a23a7c0ce7315a98466d5812a9ba1506cdfa7e0599b618c44538c4e92d",
+      "accessibility": "3ea5099cbb33c69564453715e4b4acf66fa8d3f0bc4369896f47bc78ceb87272",
+      "39f4b152dd9bd292": "086f8390f65efda5a81068cdc896ec7359b25415203a6b78ac23e89f00f1ff22"
+    },
+    "toolbars": {
+      "overview": "2a5d02be98bec1924d09156b67dcd3ee9542e0bfde822734dcd855acc3118e6c",
+      "specs": "1cd21cc17fe1c58910f84fe44baf989dd4267d1ea1ea7062cab8df9d0302a2ec",
+      "guidelines": "f9852922470afbe9b79dc651637707e40b5e57a27bb8383614304969a3bfd148",
+      "accessibility": "03d73b995f78fcd5c9ef917f9a5a76013747f1ffefffd123ef95c2d14814d354",
+      "2956a7939bf0879c": "72d8ebf256efb92d931c672eba4933d9063fe1532b0c1a2f6e91e0431e7aa889"
+    },
+    "tooltips": {
+      "overview": "a4d8f17af300d735b3d85ce69c6f083e3dbe75d2222ec5b4645f636c3b911975",
+      "specs": "0be62e49e20997ddbaa0b0221ea6088da04e18ecfd63af00a886f197d145e279",
+      "guidelines": "6855b189df79044ba633daf4eb275012415125c795c834f8f20e9e4534c946f5",
+      "accessibility": "5c8bcce710a43b3273e9ca1ee55a2c3f2ea898563b17fb96ad9797b1fcb972cf",
+      "37697297db0555a6": "80de7d8cc3b89d984d208806d7e8996910d3c7f441b10d4e58bf8f4638bd8b7f"
+    }
+  }
+}
