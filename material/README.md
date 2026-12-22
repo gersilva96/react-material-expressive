@@ -6,7 +6,7 @@ Use [the component matrix](components.md) with the [official component index](ht
 
 The source snapshot is the site's published build `2026-12-17_12-20-16`. Compare the overview, specs, guidelines and accessibility tabs for every family. Use the Expressive column when there is one, and retain the base component when it has no replacement. Separate Android-only capabilities and implementation choices from missing web variants. App-specific helpers such as Gallery remain separate from the Material catalog. No copying the site's prose or assets.
 
-The reported case has a search inside clipped scrolling content intersecting a fixed NavigationBar. Keep the bar in normal stacking order. Only visible docked suggestions may use the dropdown token. Test the closed, open and dismissed states with a sticky navigation sibling. Raising all navigation above popovers would also change unrelated menus and pickers. Full-screen search is intentionally modal and needs focus containment and restoration.
+The reported case has a search inside clipped scrolling content intersecting a fixed NavigationBar. Keep the bar in normal stacking order. An open docked view elevates the input and its results together. Test the closed, open and dismissed states with a sticky navigation sibling. Raising all navigation above popovers would also change unrelated menus and pickers. Full-screen search is intentionally modal and needs focus containment and restoration.
 
 Add missing layouts through existing components and slots. Add independent Carousel and ScrollField primitives, reuse ScrollField in time selection, and distinguish inline sheets from modals. Keep keyboard access, localizable labels and existing theme tokens. Replace superseded visuals and document migration for consumers. Retiring public props requires a major release. This change removes the superseded APIs for the next major. See [migration](../CHANGELOG.md#unreleased). Publishing and dashboard upgrades are separate release steps.
 
@@ -17,7 +17,7 @@ Check the [sitemap](https://m3.material.io/sitemap.xml) for new component paths,
 ## Implementation checklist
 
 - [x] Check the component matrix against every overview and configuration table. Close missing web variants including the 24-hour dial. Track non-variant gaps separately.
-- [x] Reproduce the Search stacking bug in tests. Move dropdown elevation onto the results, keep the input shrinkable and make dismissal and result navigation keyboard accessible. Use the existing portal placement helper for clipped cards, flipping upward when space runs out. Add full-screen search and search app bars.
+- [x] Reproduce the Search stacking bug in tests. Limit dropdown elevation to the active search view, keep the input shrinkable and make dismissal and result navigation keyboard accessible. Use the existing portal placement helper for clipped cards, flipping upward when space runs out. Add full-screen search and search app bars.
 - [x] Add ScrollField, the three time picker variants and the six carousel layouts with keyboard tests. Update their API pages and examples.
 - [x] Check centered and vertical sliders, discrete stops, FAB colors, rail visibility, chips, lists, standard sheets and full-screen dialogs. Test semantics and focus. Sync the migration notes.
 - [x] Build and check the package and both consumers. Keep the dependency installable from npm and provide a reproducible local preview of unreleased APIs.
@@ -70,7 +70,7 @@ both consumers to the verified new release before merging their branches.
 | Check | Result |
 | --- | --- |
 | Official reference | 37 families × 4 tabs = 148. The comparison passed on a second fetch. Two families redirect to replacements. |
-| Library | 200 tests passed across 29 suites. TypeScript, ESLint and a clean build passed. All 56 component API pages appear in the package index. |
+| Library | 215 tests passed across 30 suites. TypeScript, ESLint and a clean build passed. All 56 component API pages appear in the package index. |
 | Storybook | TypeScript and the static build passed. The generated index contained 264 stories, including `Components/Search/Sticky Navigation`. |
 | Next.js | Production build passed in a clean copy. The rendered home page contained the carousel, timer, time picker and search controls. |
 | Integration | Both installed previews matched the local ESM, CommonJS, declarations, CSS and theme files byte for byte. The registry release alone does not include the new API. |
