@@ -14,7 +14,7 @@
 - [README](README.md) — install, quickstart, theming, icons, media/link
   injection, i18n (per-component `labels` prop, English defaults only;
   `locale` for Intl formatting), exports.
-- [FOUNDATIONS](FOUNDATIONS.md) — authoritative M3 sources and the
+- [FOUNDATIONS](https://github.com/gersilva96/react-material-expressive/blob/main/FOUNDATIONS.md) — authoritative M3 sources and the
   cross-cutting foundations: tokens, state layers, motion, elevation, the type
   scale, and the documented `--md-sys-z-*` overlay stacking scale.
 - [CHANGELOG](CHANGELOG.md) — per-release history; each breaking change carries
@@ -42,23 +42,24 @@
 ### Containment
 - [Card (+Header/Body/Footer)](docs/components/Card.md) — card (shape medium) with composable sub-parts.
 - [Dialog (+Header/Body/Footer)](docs/components/Dialog.md) — focus-trapped modal dialog with sub-parts.
-- [BottomSheet and SideSheet](docs/components/Sheets.md) — modal sheets over a 32% scrim.
+- [BottomSheet and SideSheet](docs/components/Sheets.md) — standard and modal sheets.
 - [Divider](docs/components/Divider.md) — 1px `outline-variant` rule.
-- [List (+List.Item)](docs/components/List.md) — expressive (tiles) or plain list.
+- [List (+List.Item)](docs/components/List.md) — standard or segmented list with selection and expansion.
 - [Table (+Head/Body/Row/Cell/HeaderCell/TextContainer)](docs/components/Table.md) — data table with horizontal scroll and composable parts.
 
 ### Selection and input
 - [Checkbox](docs/components/Checkbox.md) — custom-rendered checkbox over a native input.
 - [Radio](docs/components/Radio.md) — custom-rendered radio over a native input.
 - [Switch](docs/components/Switch.md) — M3 switch (52×32) over a native input.
-- [Chips](docs/components/Chips.md) — chip (height 32) with an optional remove affordance.
-- [Slider and SliderDual](docs/components/Slider.md) — single and dual-thumb sliders, arrow-key operable.
+- [Chips](docs/components/Chips.md) — filter and input chips, including Chips.Group.
+- [Slider and SliderDual](docs/components/Slider.md) — standard, centered and range sliders in both orientations.
 - [TextField (InputOutlined/InputFilled/TextFieldOutlined/TextFieldFilled)](docs/components/TextField.md) — outlined/filled fields and textareas with error + supporting text.
 - [Select (SelectFilled/SelectOutlined)](docs/components/Select.md) — outlined/filled select over a listbox, with typeahead.
 - [Combobox (ComboboxFilled/ComboboxOutlined)](docs/components/Combobox.md) — ARIA combobox with consumer-controlled async options, loading and clearable.
 - [Amount](docs/components/Amount.md) — quantity stepper pill (minus / value / plus).
 - [DatePicker (+Docked) and DateRangePicker](docs/components/DatePicker.md) — modal + docked date pickers and a range picker; the docked field takes error state.
-- [TimePicker (dial + input)](docs/components/TimePicker.md) — modal time picker: clock dial + keyboard input.
+- [ScrollField](docs/components/ScrollField.md) — finite or looping values, direct entry.
+- [TimePicker (dial, scroll and input)](docs/components/TimePicker.md) — modal or inline time picker, 12 or 24 hours.
 
 ### Navigation
 - [NavigationBar (+Item)](docs/components/NavigationBar.md) — flexible bottom navigation bar.
@@ -67,7 +68,7 @@
 - [DockedToolbar and FloatingToolbar](docs/components/Toolbar.md) — docked and floating expressive toolbars.
 - [TabsPrimary and TabsSecondary](docs/components/Tabs.md) — primary and secondary tabs, arrow-key operable.
 - [LinkBox and LinkContainer](docs/components/Link.md) — router-agnostic native `<a>` link helpers.
-- [Search (+Input/Item)](docs/components/Search.md) — search bar + docked results; `SearchInput` supports `clearable`.
+- [Search (+Input/Item)](docs/components/Search.md) — contained search with docked or full-screen results. `SearchInput` supports `clearable`.
 
 ### Menus
 - [Menu (+Item/Group/Sub/Label/Divider)](docs/components/Menu.md) — shared M3E vertical-menu primitive; the host positions it.
@@ -80,6 +81,7 @@
 - [AvatarStack](docs/components/AvatarStack.md) — overlapping avatar row with a hover raise.
 - [Img](docs/components/Img.md) — native `<img>` in a MediaFrame (object-fit, hide-on-error).
 - [MediaFrame](docs/components/MediaFrame.md) — presentational media frame (size/aspect/radius) with media injection.
+- [Carousel](docs/components/Carousel.md) — six layouts with native scrolling.
 - [Gallery (+Row)](docs/components/Gallery.md) — stacked media gallery composed with `Gallery.Row`.
 - [Stories (+User/Business)](docs/components/Stories.md) — horizontal story strip with User/Business items.
 - [Video](docs/components/Video.md) — native looping ambient/media video.

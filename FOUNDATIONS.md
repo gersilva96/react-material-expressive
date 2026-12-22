@@ -82,15 +82,16 @@ the dark scheme), consumed as full Tailwind literals like
 | `--md-sys-z-base`     | 0     | default content plane                                                |
 | `--md-sys-z-raised`   | 10    | in-flow raised bits (FAB-in-toolbar, indicators)                     |
 | `--md-sys-z-sticky`   | 20    | sticky/stacked in-flow chrome (avatar overlaps)                      |
-| `--md-sys-z-dropdown` | 30    | anchored inline popovers (Select, Search, docked pickers)            |
+| `--md-sys-z-dropdown` | 30    | anchored results (Search portal, Select, docked pickers)            |
 | `--md-sys-z-menu`     | 50    | portaled menus & popovers (Dropdown, OverflowMenu, SplitButton, Menu.Sub, Combobox) |
 | `--md-sys-z-tooltip`  | 55    | tooltips                                                             |
-| `--md-sys-z-modal`    | 60    | dialogs, sheets, modal rail + their scrims                          |
+| `--md-sys-z-modal`    | 60    | dialogs, modal sheets, expanded modal rails and full-screen search                          |
 | `--md-sys-z-snackbar` | 70    | toasts                                                               |
 
-Menus sit **below** modals: a page-level menu yields to a dialog/sheet scrim,
-while a menu opened inside a dialog still paints above it (both portal to
-`document.body`; the menu mounts later). Override any token to slot custom
+A closed Search bar stays in the content plane. The docked results portal
+uses the dropdown layer within its nearest modal or the document body.
+A body-level menu at 50 stays below a modal at 60 regardless of mount order.
+The host app should keep sticky navigation at 20. Override any token to slot custom
 chrome between layers. A separate, clearly-local negative set
 (`--md-sys-z-state-press`/`-hover`, `--md-sys-z-nav-indicator`) lives inside
 isolated state-layer/nav hosts and never interacts with this scale.
@@ -127,14 +128,15 @@ isolated state-layer/nav hosts and never interacts with this scale.
 
 The kit is M3 **Expressive only**: anything the spec marks "no longer
 recommended" is not shipped (see the README "Expressive-only" section).
-Where the spec keeps more than one valid style, the recommended one is the
-default and the alternative stays available (List `plain`, Search `divided`,
-Progress/Circle `wavy`). When an audit finds a newly-deprecated variant,
-remove it (don't document it as legacy) and update the docs.
+Use the [reviewed component matrix](material/components.md) to distinguish
+base families, Expressive configurations and retired variants. Record public
+removals in the changelog with migration steps. The current text field
+container follows the medium shape token. Its in-field label is shared by
+both surfaces. Field fills and focus colors are component-specific.
 
 ## Accepted gaps
 
 Some spec details are intentionally not implemented (e.g. drag states, the
-adaptive arrangement of toolbars, full-screen calendar scrolling). Each is
+adaptive arrangement of toolbars, native carousel choreography). Each is
 recorded as an "accepted gap" in the relevant `docs/components/*.md` with the
 rationale, so they read as deliberate decisions rather than omissions.
