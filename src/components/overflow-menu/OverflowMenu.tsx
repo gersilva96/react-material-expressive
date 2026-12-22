@@ -4,9 +4,7 @@ import {
   type ReactElement,
   ReactNode,
   useEffect,
-  useId,
   useRef,
-  useState,
 } from "react";
 import {createPortal} from "react-dom";
 import {cn} from "../../utils/helpers";
@@ -17,6 +15,7 @@ import {
   usePopoverPosition,
 } from "../_usePopoverPosition";
 import {Menu} from "../menu/Menu";
+import {useMenuTrigger} from "../menu/_useMenuTrigger";
 import {MenuItem} from "../menu/MenuItem";
 
 export interface OverflowMenuProps {
@@ -55,12 +54,12 @@ function OverflowMenu({
   topRight,
   vibrant,
 }: OverflowMenuProps) {
-  const [open, setOpen] = useState(false);
+  const {open, menuId, onKeyDown, toggle, close, autoFocus} = useMenuTrigger();
   const wrapper = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLDivElement>(null);
   const floating = useRef<HTMLDivElement>(null);
   const wasOpen = useRef(false);
-  const menuId = useId();
+
   // Map the corner props to a preferred placement (default bottom-end).
   const placement: PopoverPlacement = topRight
     ? "top-end"
@@ -82,18 +81,23 @@ function OverflowMenu({
   // down (and vice-versa for a bottom placement).
   const up = placement.startsWith("top") !== pos.flippedVertically;
 
-  useOutsideClose(wrapper, () => setOpen(false), open);
+  useOutsideClose(wrapper, close, open);
 
   // The popup ARIA belongs on the focusable trigger control, not the
   // wrapper: clone a single element child to merge the menu-button state.
+  const triggerId = isValidElement<{id?: string}>(children)
+    ? (children.props.id ?? `${menuId}-trigger`)
+    : undefined;
   const triggerNode = isValidElement(children)
     ? cloneElement(
         children as ReactElement<{
+          id?: string;
           "aria-controls"?: string;
           "aria-expanded"?: boolean;
           "aria-haspopup"?: "menu";
         }>,
         {
+          id: triggerId,
           "aria-controls": open ? menuId : undefined,
           "aria-expanded": open,
           "aria-haspopup": "menu",
@@ -114,7 +118,8 @@ function OverflowMenu({
       ref={wrapper}>
       <div
         className="contents"
-        onClick={() => setOpen((active) => !active)}
+        onClick={toggle}
+        onKeyDown={onKeyDown}
         ref={trigger}>
         {triggerNode}
       </div>
@@ -125,10 +130,12 @@ function OverflowMenu({
               ref={floating}
               style={{left: pos.left, top: pos.top}}>
               <Menu
+                aria-labelledby={triggerId}
+                autoFocus={autoFocus}
                 className={menuClassName}
                 exiting={exiting}
                 id={menuId}
-                onClose={() => setOpen(false)}
+                onClose={close}
                 up={up}
                 vibrant={vibrant}>
                 {menu}

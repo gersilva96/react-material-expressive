@@ -75,3 +75,7 @@ button (which would otherwise be 42dp wide).
 - There is no `text` color variant: the spec only defines elevated,
   filled, tonal and outlined.
 - **BREAKING:** `menuLabel` was replaced by `labels={{menu}}`.
+
+- ArrowDown opens on the first item. ArrowUp opens on the last. Escape
+  returns focus to the trigger. Items support `supportingText` and follow
+  the [shared menu keyboard and selection rules](Menu.md).

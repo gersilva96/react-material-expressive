@@ -19,7 +19,9 @@ import {MenuSub} from "./MenuSub";
 export interface MenuProps {
   /** Move focus to the first item on open (default true; submenus opened
    * by hover pass false so the pointer keeps control). */
-  autoFocus?: boolean;
+  autoFocus?: boolean | "last";
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
   children?: ReactNode;
   className?: string;
   /** True while the close animation plays (from useDismissable). */
@@ -49,6 +51,8 @@ const TYPEAHEAD_MS = 200;
  */
 function Menu({
   autoFocus = true,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
   children,
   className,
   exiting,
@@ -77,31 +81,25 @@ function Menu({
 
   const close = useCallback(() => onClose?.(), [onClose]);
 
-  /** Current-level, enabled menu items (skips nested submenu contents). */
+  /** Current-level menu items, including focusable disabled items (skips nested submenu contents). */
   const items = useCallback((): HTMLElement[] => {
     const root = surface.current;
     if (!root) return [];
-    return [...root.querySelectorAll<HTMLElement>('[role="menuitem"]')].filter(
-      (el) =>
-        el.getAttribute("aria-disabled") !== "true" &&
-        el.closest('[role="menu"]') === root,
+    return [...root.querySelectorAll<HTMLElement>('[role^="menuitem"]')].filter(
+      (el) => el.closest('[role="menu"]') === root,
     );
   }, []);
 
-  // Focus moves into the menu on open so the keyboard works. A root menu
-  // (Dropdown / overflow / theme) focuses its SURFACE, so nothing is
-  // pre-highlighted and the first ArrowDown/ArrowUp lands on the first/last
-  // item — matches @material/web's default LIST_ROOT focus (and stops the
-  // first ArrowDown from skipping to the second item). A submenu opened by
-  // keyboard lands on its first item (WAI-ARIA submenu); a hover submenu
-  // passes autoFocus=false so the pointer keeps control.
+  // Hover-opened submenus leave focus in the parent. ArrowUp starts at
+  // the last item, all other keyboard and pointer openings at the first.
   useEffect(() => {
     if (exiting || !autoFocus) return;
-    if (submenu) items()[0]?.focus();
-    else surface.current?.focus();
-  }, [autoFocus, exiting, items, submenu]);
+    const target = items().at(autoFocus === "last" ? -1 : 0);
+    (target ?? surface.current)?.focus();
+  }, [autoFocus, exiting, items]);
 
   const focusAt = (list: HTMLElement[], index: number) => {
+    if (!list.length) return;
     const next = (index + list.length) % list.length;
     list[next]?.focus();
   };
@@ -136,19 +134,22 @@ function Menu({
         // Close a submenu back to its trigger (root ignores it).
         if (submenu) {
           event.preventDefault();
+          event.stopPropagation();
           close();
         }
         break;
       case "Escape":
         event.preventDefault();
+        event.stopPropagation();
         close();
         break;
       case "Tab":
-        close();
+        closeAll();
         break;
       default: {
         if (
           event.key.length !== 1 ||
+          event.key === " " ||
           event.altKey ||
           event.ctrlKey ||
           event.metaKey
@@ -156,8 +157,9 @@ function Menu({
           return;
         const now = Date.now();
         const stale = now - typeahead.current.time > TYPEAHEAD_MS;
-        const buffer =
-          (stale ? "" : typeahead.current.buffer) + event.key.toLowerCase();
+        const key = event.key.toLowerCase();
+        const previous = typeahead.current.buffer;
+        const buffer = stale || previous === key ? key : previous + key;
         typeahead.current = {buffer, time: now};
         // Match the visible label only — el.textContent would also
         // include the leading icon's ligature text and any trailing
@@ -166,7 +168,12 @@ function Menu({
           ((el.querySelector("[data-menu-label]") ?? el).textContent ?? "")
             .trim()
             .toLowerCase();
-        const match = list.find((el) => labelOf(el).startsWith(buffer));
+        // A repeated initial cycles through peers. Keep the current match
+        // when more characters narrow the search.
+        const start = Math.max(0, current + (buffer.length === 1 ? 1 : 0));
+        const match = [...list.slice(start), ...list.slice(0, start)].find(
+          (el) => labelOf(el).startsWith(buffer),
+        );
         match?.focus();
       }
     }
@@ -176,9 +183,6 @@ function Menu({
     <MenuContext.Provider value={{vibrant: scheme, closeAll}}>
       <div
         className={cn(
-          // outline-none: the surface is focusable (tabIndex -1) so a
-          // root menu can focus it on open without highlighting any
-          // item — it must never show a focus ring of its own.
           "z-[var(--md-sys-z-menu)] flex w-max min-w-[112px] max-w-[280px] flex-col outline-none [--menu-clip-bleed:-24px]",
           grouped
             ? // Transparent stack: each Menu.Group is its own
@@ -203,6 +207,8 @@ function Menu({
               : "animate-menu-in",
           className,
         )}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy}
         id={id}
         onKeyDown={onKeyDown}
         ref={surface}

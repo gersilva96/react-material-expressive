@@ -697,7 +697,7 @@
      * untouched on focus → the static 3px ring shows (a11y) with no restart:
      * a calm moving highlight like the Select listbox (which highlights via
      * aria-activedescendant, no real focus). */
-  .state-layer:focus-visible:not([role="menuitem"]),
+  .state-layer:focus-visible:not([role^="menuitem"]),
   .btn:focus-visible,
   .iconBtn:focus-visible,
   .fab:focus-visible,
@@ -715,20 +715,11 @@
      * (::after, ~10% on-surface) is the focus indicator. The :not() on the
      * rule above already keeps the item's menu-item-in stagger from
      * restarting on focus. */
-  [role="menuitem"]:focus-visible {
+  [role^="menuitem"]:focus-visible {
     outline: none;
   }
 
-  /* Tooltip (Compose Tooltip.kt AnimatedTooltip): shown on hover/
-     * focus-within after a 150ms appearance delay, animating fade
-     * (fast-effects ≈ 150ms linear) + scale 0.8↔1 FROM CENTER (fast-spatial
-     * spring) — the same FadeInFadeOutWithScale coreography as the Snackbar
-     * (graphicsLayer scaleX/Y = visible ? 1 : 0.8, alpha = visible ? 1 : 0,
-     * no transformOrigin set = center; plain and rich share it). Hover is
-     * gated under @media (hover:hover) so a touch tap doesn't leave it stuck
-     * open (AGENTS state-layer note); focus-within stays ungated for
-     * keyboard. The 150ms delay lives on the shown rules so only the
-     * APPEARANCE waits — hide is immediate. */
+  /* The trigger owns dismissal and activation. Only entering is delayed. */
   .tooltip {
     opacity: 0;
     transform: scale(0.8);
@@ -736,19 +727,11 @@
       opacity 150ms var(--md-sys-motion-easing-linear),
       transform 350ms var(--md-sys-motion-spring-fast-spatial);
   }
-  .group:focus-within:not([data-dismissed]) > .tooltip {
+  .group[data-tooltip-open] > .tooltip {
     opacity: 1;
     transform: scale(1);
     transition-delay: 150ms;
   }
-  @media (hover: hover) {
-    .group:hover:not([data-dismissed]) > .tooltip {
-      opacity: 1;
-      transform: scale(1);
-      transition-delay: 150ms;
-    }
-  }
-
   /* Elevation transitions at 280ms emphasized (@material/web button/
      * fab _elevation.scss); other props (shape morph, colors) at 200ms. */
   .btn,

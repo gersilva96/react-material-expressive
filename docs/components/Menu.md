@@ -1,20 +1,9 @@
 # Menu
 
-The M3 Expressive **vertical menu** surface and behaviour, used as the
-shared primitive behind the anchored menus (`Dropdown`, and — as they
-migrate — `OverflowMenu` / `ToggleThemeMenu`). It is **anchorless**: the
-host positions and mounts it; `Menu` owns the surface, the reveal
-animation and the WAI-ARIA menu keyboard.
-
-Backs `Dropdown`, `OverflowMenu`, `ToggleThemeMenu` and the `SplitButton`
-menu (thin trigger/anchor adapters over this primitive).
-
-Covered: surface, items (`selected`, `badge`, leading/trailing slots),
-group surfaces (`Menu.Group` — the "with gap" grouping), section labels
-(`Menu.Label`), dividers (`Menu.Divider`), **submenus (`Menu.Sub`)**, the
-standard + vibrant schemes and the full menu keyboard. Accepted gap: a
-2-line supporting-text item (not a kit building block — use the item
-content).
+The [M3 Expressive vertical menu](https://m3.material.io/components/menus/specs)
+provides standard and vibrant color schemes, grouping with gaps or dividers,
+one- and two-line items, and nested menus. The host positions and mounts it.
+Dropdown, OverflowMenu, ToggleThemeMenu and SplitButton use this surface.
 
 ## Import
 
@@ -26,6 +15,10 @@ import {Menu} from "react-material-expressive";
 
 ```ts
 interface MenuProps {
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
+  autoFocus?: boolean | "last"; // first by default
+  id?: string;
   children?: ReactNode; // Menu.Item list
   className?: string; // host positioning
   exiting?: boolean; // true while the close animation plays
@@ -41,6 +34,7 @@ interface MenuItemProps {
   disabled?: boolean;
   keepOpen?: boolean; // don't close the menu on activation
   label?: ReactNode;
+  supportingText?: ReactNode; // body-small, announced as a description
   leftElement?: ReactNode; // 20px leading box (use icon size 20)
   onClick?: MouseEventHandler<HTMLButtonElement>;
   rightElement?: ReactNode; // trailing shortcut text (label-large) or 20px icon
@@ -67,6 +61,7 @@ interface MenuSubProps {
   className?: string;
   disabled?: boolean;
   label?: ReactNode;
+  supportingText?: ReactNode; // body-small, announced as a description
   leftElement?: ReactNode; // 20px leading box
 }
 ```
@@ -101,16 +96,15 @@ across groups).
   20dp leading/trailing icons, 12dp padding. First/last items round their
   outer corner to corner-medium (concentric with the container); `selected`
   morphs the state layer to corner-medium with a tertiary fill.
-- Keyboard (WAI-ARIA menu): on open the menu **surface** is focused, so no
-  item is pre-highlighted and the first ArrowDown/ArrowUp lands on the
-  first/last item; thereafter ArrowUp/Down move between enabled items
-  (wrapping, across groups), Home/End jump, printable keys typeahead
-  (matched against the item's **label** only — leading icons and trailing
-  shortcuts are ignored), Escape closes. (A submenu opened by keyboard
-  instead focuses its first item, per the WAI-ARIA submenu pattern.) Items
-  are `role="menuitem"` with roving `tabindex`, so they are **not** in the
-  Tab order on purpose — Tab moves focus out of the menu; use the arrow keys
-  to move between items.
+- [Keyboard navigation](https://m3.material.io/components/menus/accessibility)
+  starts on the first item. ArrowUp on a closed trigger starts on the last
+  item. Hover-opened submenus leave focus in the parent. Arrows wrap across
+  groups, including disabled items, which cannot be activated. Home and End
+  jump to the edges. Type to match primary labels or repeat an initial to
+  cycle among matching labels. Escape closes one level. Tab closes the chain.
+- Each primary label names its item. `supportingText` appears on a second
+  line and is announced separately. Keep icons decorative and avoid nesting
+  interactive controls inside menu items.
 
 ## Example
 
@@ -118,6 +112,7 @@ across groups).
 <Menu onClose={close}>
   <Menu.Item
     label="Profile"
+    supportingText="Personal information"
     leftElement={<MaterialSymbol name="person" size={20} />}
   />
   <Menu.Item label="Settings" selected onClick={openSettings} />
@@ -149,5 +144,6 @@ Grouped with a gap (separate surfaces):
   `Menu.Sub` all render in a portal on `document.body`, placed by the shared
   internal `usePopoverPosition` helper (fixed positioning with viewport
   flip/shift), so they escape `overflow` ancestors.
-- `selected` is visual; for single-selection semantics in a picker, the
-  consumer still owns the selected value.
+- Use `selected={true}` or `selected={false}` for each selection option. The
+  role is `menuitemradio` by default and `menuitemcheckbox` with `keepOpen`.
+  The caller manages checked values. Omit `selected` for a regular `menuitem`.
