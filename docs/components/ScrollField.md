@@ -76,8 +76,16 @@ shrink to 120px. Give longer strings more room with `className`.
 - Provide a specific `labels.label` for each field. The wheel exposes a
   single spinbutton and announces the selected value. Up selects the previous
   item and Down selects the next. Home and End jump to either edge.
-- Native vertical scroll snapping centers the active item. Loops re-center
-  after the scroll settles. `onChange` fires as the selected row changes.
+- Native scrolling preserves touch momentum and snaps to the nearest row.
+  The labels scale as they approach the center without resizing the snap
+  targets. Reduced motion keeps the two type sizes without interpolation.
+- Loops keep complete copies of the options on both sides so a swipe can
+  travel through several turns. The wheel returns to an equivalent position
+  after [scrollend](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollend_event)
+  or an idle period on older browsers. `onChange` fires when the centered
+  option changes, including during movement. Re-centering is silent.
+- Keep a stable `values` array for controlled fields when the list stays
+  the same. This lets the wheel reuse its rendered labels across updates.
 - Press Enter or Space on the wheel to start typing. The first matching
   string completes on its initial letter. Numeric input must match a listed
   value. Unmatched input displays an error and keeps the last valid selection.

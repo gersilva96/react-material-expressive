@@ -1,4 +1,4 @@
-import {useEffect, useId, useRef, useState} from "react";
+import {useEffect, useId, useMemo, useRef, useState} from "react";
 import {cn} from "../../utils/helpers";
 import {useIsomorphicLayoutEffect} from "../../utils/_useIsomorphicLayoutEffect";
 import {IconButton} from "../button/IconButton";
@@ -52,6 +52,30 @@ interface FieldProps<T> {
 }
 
 const ROW = 64;
+// Even a short sequence (e.g. weekdays) needs room for a fast fling.
+// Buffer whole cycles so the logical index is always physicalRow % count.
+const BUFFER_ROWS = 60;
+const IDLE_MS = 160;
+
+// Only the text moves between the 45px and 57px type scales. The native
+// scroll-snap targets stay the same size throughout a gesture.
+function paintRows(list: HTMLDivElement, position: number, previous: number) {
+  const start = Math.floor(position);
+  const prior = Math.floor(previous);
+  for (const i of [prior, prior + 1]) {
+    if (i === start || i === start + 1) continue;
+    const row = list.children[i]?.firstElementChild as HTMLElement | undefined;
+    row?.style.removeProperty("--wheel-scale");
+    row?.removeAttribute("data-active");
+  }
+  for (const i of [start, start + 1]) {
+    const row = list.children[i]?.firstElementChild as HTMLElement | undefined;
+    if (!row) continue;
+    const distance = Math.abs(position - i);
+    row.style.setProperty("--wheel-scale", String(1 - (12 / 57) * distance));
+    row.toggleAttribute("data-active", i === Math.round(position));
+  }
+}
 
 // Native scrolling provides touch momentum, wheel/trackpad support and snapping.
 // For looping fields, re-center on the middle copy when scrolling settles.
@@ -67,26 +91,53 @@ export function Wheel<T extends number | string>({
   values,
 }: FieldProps<T> & {loop?: boolean; onEdit: () => void}) {
   const field = useRef<HTMLDivElement>(null);
-  const [preview, setPreview] = useState<number | null>(null);
+  const [scrolling, setScrolling] = useState(false);
   const count = values.length;
-  const offset = loop && count > 1 ? count : 0;
+  const offset = loop && count > 1 ? Math.ceil(BUFFER_ROWS / count) * count : 0;
   const index = Math.max(0, values.indexOf(value));
   const center = offset + index;
+  const list = useRef<HTMLDivElement>(null);
+  const position = useRef(center);
+  const idle = useRef<number | undefined>(undefined);
+
+  // Keep the complete subtree stable while the value changes. Both time
+  // fields can re-render without rebuilding all of the other wheel's labels.
+  const rows = useMemo(
+    () => (
+      <div ref={list} aria-hidden>
+        {Array.from({length: count + 2 * offset}, (_, i) => (
+          <div
+            key={i}
+            data-option={i % count}
+            className="flex snap-center items-center justify-center px-2"
+            style={{height: ROW}}>
+            <span className="text-display-large text-outline [scale:var(--wheel-scale,0.78947)] data-active:font-bold data-active:text-on-surface group-focus-visible:data-active:text-primary motion-reduce:[scale:0.78947] motion-reduce:data-active:[scale:1]">
+              {format(values[i % count])}
+            </span>
+          </div>
+        ))}
+      </div>
+    ),
+    [count, offset, values, format],
+  );
 
   useIsomorphicLayoutEffect(() => {
-    if (field.current && preview === null)
-      field.current.scrollTop = center * ROW;
-  }, [preview, center]);
+    const root = field.current;
+    if (!root || !list.current || scrolling) return;
+    if (root.scrollTop !== center * ROW) root.scrollTop = center * ROW;
+    paintRows(list.current, center, position.current);
+    position.current = center;
+  }, [scrolling, center, rows]);
 
-  useEffect(() => {
-    if (preview === null) return;
-    const timeout = window.setTimeout(() => setPreview(null), 120);
-    return () => window.clearTimeout(timeout);
-  }, [preview]);
+  useEffect(() => () => window.clearTimeout(idle.current), []);
+  const settle = () => {
+    window.clearTimeout(idle.current);
+    setScrolling(false);
+  };
 
-  const select = (position: number) => {
-    setPreview(null);
-    const next = values[loop ? (position + count) % count : position];
+  const select = (option: number) => {
+    settle();
+    const next = values[loop ? (option + count) % count : option];
     if (next !== undefined && next !== value) onChange(next);
   };
   const numeric =
@@ -131,47 +182,47 @@ export function Wheel<T extends number | string>({
         }
         event.preventDefault();
       }}
+      onClick={(event) => {
+        if (disabled || !(event.target instanceof Element)) return;
+        const option = event.target.closest<HTMLElement>("[data-option]");
+        if (!option) return;
+        event.currentTarget.focus({preventScroll: true});
+        select(Number(option.dataset.option));
+      }}
+      onScrollEnd={settle}
       onScroll={(event) => {
-        if (disabled) return;
-        const next = Math.max(
-          0,
-          Math.min(
-            Math.round(event.currentTarget.scrollTop / ROW),
-            count + 2 * offset - 1,
-          ),
-        );
-        if (next === (preview ?? center)) return;
-        setPreview(next);
+        const root = event.currentTarget;
+        if (disabled || !list.current) return;
+        // Older engines lack scrollend. Restart the fallback on *every*
+        // scroll event, including movement inside the same row.
+        if (!("onscrollend" in root)) {
+          window.clearTimeout(idle.current);
+          idle.current = window.setTimeout(settle, IDLE_MS);
+        }
+        const last = count + 2 * offset - 1;
+        let next = Math.max(0, Math.min(root.scrollTop / ROW, last));
+        // An unusually long continuous scroll can consume even the buffer.
+        // At the physical endpoint there is no remaining momentum to cancel.
+        if (offset && (next === 0 || next === last)) {
+          next = offset + (next % count);
+          root.scrollTop = next * ROW;
+        }
+        const before = position.current;
+        if (next === before) return;
+        paintRows(list.current, next, before);
+        position.current = next;
+        if (!scrolling) setScrolling(true);
+        const nearest = Math.round(next);
+        if (nearest === Math.round(before)) return;
         // Commit immediately so OK always sees the last visible selection.
-        const nextValue = values[next % count];
+        const nextValue = values[nearest % count];
         if (nextValue !== value) onChange(nextValue);
       }}
       ref={field}
       role="spinbutton"
       tabIndex={disabled ? -1 : 0}>
       <div aria-hidden style={{height: `calc(50% - ${ROW / 2}px)`}} />
-      {Array.from({length: count + 2 * offset}, (_, i) => {
-        const selected = i === (preview ?? center);
-        return (
-          <div
-            aria-hidden
-            className={cn(
-              "flex snap-center items-center justify-center px-2 transition-colors motion-reduce:transition-none",
-              selected
-                ? "text-display-large font-bold text-on-surface group-focus-visible:text-primary"
-                : "text-display-medium text-outline",
-            )}
-            key={i}
-            onClick={() => {
-              if (disabled) return;
-              field.current?.focus({preventScroll: true});
-              select(i % count);
-            }}
-            style={{height: ROW}}>
-            {format(values[i % count])}
-          </div>
-        );
-      })}
+      {rows}
       <div aria-hidden style={{height: `calc(50% - ${ROW / 2}px)`}} />
     </div>
   );

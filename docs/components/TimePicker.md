@@ -95,8 +95,11 @@ interface TimePickerLabels {
   then Enter to focus the dial. Right or Down advances clockwise, Left or Up
   reverses. A tap, drag release, Enter or Space advances from hours to minutes.
   See [keyboard guidance](https://m3.material.io/components/time-pickers/accessibility).
-- Scroll uses the same wheel as [ScrollField](ScrollField.md). The adjacent
-  keyboard button switches both fields to direct entry. Invalid input shows
+- Scroll uses the same wheel as [ScrollField](ScrollField.md). The hour
+  and minute wheels move independently and retain their rendered rows while
+  scrolling. The centered value updates immediately, even if the gesture
+  has just ended. The adjacent keyboard button switches both fields to
+  direct entry. Invalid input shows
   a field-specific error and disables **OK**. Switching back discards invalid
   text and keeps the last valid time.
 - The horizontal dial wraps when space is limited. Use inline scroll or

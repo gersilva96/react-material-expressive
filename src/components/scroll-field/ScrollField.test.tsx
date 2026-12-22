@@ -1,6 +1,7 @@
-import {fireEvent, render, screen, waitFor} from "@testing-library/react";
+import {act, fireEvent, render, screen} from "@testing-library/react";
 import {axe} from "jest-axe";
 import {describe, expect, it, vi} from "vitest";
+import {Wheel} from "./_Field";
 import {ScrollField} from "./ScrollField";
 
 describe("ScrollField", () => {
@@ -85,17 +86,128 @@ describe("ScrollField", () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
-  it("commits the centered value on scroll and silently re-centers a loop", async () => {
+  it("offers several complete turns in a short loop before a silent re-center", () => {
     const onChange = vi.fn();
     render(<ScrollField values={[1, 2, 3]} loop onChange={onChange} />);
     const field = screen.getByRole("spinbutton");
-    expect(field.scrollTop).toBe(3 * 64);
-    fireEvent.scroll(field, {target: {scrollTop: 2 * 64}});
+    const origin = field.scrollTop;
+    expect(origin).toBeGreaterThan(15 * 64);
+    fireEvent.scroll(field, {target: {scrollTop: origin - 13 * 64}});
     expect(onChange).toHaveBeenCalledWith(3);
     expect(field).toHaveAttribute("aria-valuenow", "3");
-    await waitFor(() => expect(field.scrollTop).toBe(5 * 64));
+    expect(field.scrollTop).toBe(origin - 13 * 64);
+    fireEvent(field, new Event("scrollend"));
+    expect(field.scrollTop).toBe(origin + 2 * 64);
     fireEvent.scroll(field);
     expect(onChange).toHaveBeenCalledOnce();
+  });
+
+  it("does not interrupt a slow gesture or repeat onChange within a row", () => {
+    vi.useFakeTimers();
+    try {
+      const change = vi.fn();
+      render(<ScrollField loop values={[1, 2, 3, 4]} onChange={change} />);
+      const field = screen.getByRole("spinbutton");
+      const origin = field.scrollTop;
+      for (const offset of [40, 45, 50, 55]) {
+        fireEvent.scroll(field, {target: {scrollTop: origin + offset}});
+        act(() => vi.advanceTimersByTime(75));
+        expect(field.scrollTop).toBe(origin + offset);
+      }
+      expect(change).toHaveBeenCalledOnce();
+      expect(change).toHaveBeenCalledWith(2);
+      fireEvent(field, new Event("scrollend"));
+      expect(field.scrollTop).toBe(origin + 64);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("preserves a partial gesture across parent renders until native scrollend", () => {
+    vi.useFakeTimers();
+    try {
+      const {rerender} = render(<ScrollField values={[1, 2, 3]} loop />);
+      const field = screen.getByRole("spinbutton");
+      Object.defineProperty(field, "onscrollend", {
+        value: null,
+        configurable: true,
+      });
+      const origin = field.scrollTop;
+      fireEvent.scroll(field, {target: {scrollTop: origin + 20}});
+      rerender(<ScrollField values={[1, 2, 3]} loop />);
+      act(() => vi.advanceTimersByTime(500));
+      expect(field.scrollTop).toBe(origin + 20);
+      fireEvent(field, new Event("scrollend"));
+      expect(field.scrollTop).toBe(origin);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("keeps adjacent options available at the physical end of an extended loop", () => {
+    const onChange = vi.fn();
+    render(
+      <ScrollField
+        loop
+        values={[1, 2, 3]}
+        defaultValue={2}
+        onChange={onChange}
+      />,
+    );
+    const field = screen.getByRole("spinbutton");
+    const origin = field.scrollTop;
+    fireEvent.scroll(field, {target: {scrollTop: 0}});
+    expect(field.scrollTop).toBe(origin - 64);
+    expect(onChange).toHaveBeenCalledWith(1);
+    fireEvent.scroll(field, {target: {scrollTop: field.scrollTop - 64}});
+    expect(onChange).toHaveBeenLastCalledWith(3);
+    expect(field.querySelectorAll("[data-active]")).toHaveLength(1);
+  });
+
+  it("interpolates adjacent labels between snap positions without changing the value early", () => {
+    const change = vi.fn();
+    render(<ScrollField values={[1, 2, 3]} onChange={change} />);
+    const field = screen.getByRole("spinbutton");
+    fireEvent.scroll(field, {target: {scrollTop: 16}});
+    const first = Number(
+      screen.getByText("1").style.getPropertyValue("--wheel-scale"),
+    );
+    const second = Number(
+      screen.getByText("2").style.getPropertyValue("--wheel-scale"),
+    );
+    expect(first).toBeLessThan(1);
+    expect(first).toBeGreaterThan(second);
+    expect(second).toBeGreaterThan(45 / 57);
+    expect(change).not.toHaveBeenCalled();
+  });
+
+  it("does not rebuild a stable option list while stepping", () => {
+    const items = [1, 2, 3];
+    const format = vi.fn(String);
+    const {rerender} = render(
+      <Wheel
+        values={items}
+        value={1}
+        format={format}
+        label="Step"
+        className=""
+        onChange={() => {}}
+        onEdit={() => {}}
+      />,
+    );
+    format.mockClear();
+    rerender(
+      <Wheel
+        values={items}
+        value={2}
+        format={format}
+        label="Step"
+        className=""
+        onChange={() => {}}
+        onEdit={() => {}}
+      />,
+    );
+    expect(format).toHaveBeenCalledOnce();
   });
 
   it("handles empty and changing lists", () => {

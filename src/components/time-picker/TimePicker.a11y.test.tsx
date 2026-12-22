@@ -214,6 +214,26 @@ describe("Expressive time picker", () => {
     expect(hour).toHaveValue("08");
   });
 
+  it("keeps the minute wheel position while the hour wheel loops repeatedly", () => {
+    const change = vi.fn();
+    render(
+      <TimePicker.Inline
+        defaultValue={{hours: 4, minutes: 15}}
+        onChange={change}
+      />,
+    );
+    const hour = screen.getByRole("spinbutton", {name: "Hour"});
+    const minute = screen.getByRole("spinbutton", {name: "Minute"});
+    const minuteTop = minute.scrollTop;
+    const origin = hour.scrollTop;
+    fireEvent.scroll(hour, {target: {scrollTop: origin + 25 * 64}});
+    expect(change).toHaveBeenCalledWith({hours: 5, minutes: 15});
+    expect(minute.scrollTop).toBe(minuteTop);
+    fireEvent(hour, new Event("scrollend"));
+    expect(hour.scrollTop).toBe(origin + 64);
+    expect(change).toHaveBeenCalledOnce();
+  });
+
   it("does not commit canceled edits", () => {
     const confirm = vi.fn(),
       close = vi.fn();
