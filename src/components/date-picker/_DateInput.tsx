@@ -1,4 +1,5 @@
-import {ReactNode, useState, useEffect} from "react";
+import {ReactNode, useEffect, useRef, useState} from "react";
+import {useIsomorphicLayoutEffect} from "../../utils/_useIsomorphicLayoutEffect";
 import {InputOutlined} from "../text-field/InputOutlined";
 import {formatShort, parseDate, dateHint} from "./_dateUtils";
 
@@ -50,8 +51,17 @@ export function DateInput({
   supportingText,
   value,
 }: DateInputProps) {
+  const input = useRef<HTMLInputElement>(null);
   const [text, setText] = useState<string | null>(null);
   const [invalid, setInvalid] = useState(false);
+  useIsomorphicLayoutEffect(() => {
+    if (!commitOnBlur) return;
+    // A form can validate while the docked field still has focus. Keep the
+    // visible error deferred until Enter or blur, but validate the draft now.
+    const bad = text !== null && parseDate(text, locale, min, max) === undefined;
+    input.current?.setCustomValidity(bad ? invalidDate : "");
+  }, [commitOnBlur, text, locale, min, max, invalidDate]);
+
   useEffect(() => {
     // Opening the docked calendar replaces any unfinished text edit.
     if (!calendarOpen) return;
@@ -74,6 +84,7 @@ export function DateInput({
   };
   return (
     <InputOutlined
+      ref={input}
       label={label}
       error={invalid || error}
       errorText={invalid ? invalidDate : errorText}

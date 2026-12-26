@@ -1,4 +1,6 @@
+import {useState} from "react";
 import {fireEvent, render, screen, within} from "@testing-library/react";
+import {userEvent} from "@testing-library/user-event";
 import {axe} from "jest-axe";
 import {describe, expect, it, vi} from "vitest";
 import {DateRangePicker} from "./DateRangePicker";
@@ -45,6 +47,76 @@ describe("DatePicker a11y", () => {
 });
 
 describe("DatePicker error state", () => {
+  it("blocks a stale controlled date on submit until the text is corrected", async () => {
+    const user = userEvent.setup();
+    const save = vi.fn();
+    function Form() {
+      const [date, setDate] = useState<Date | null>(new Date(2025, 11, 31));
+      return (
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            save(date);
+          }}>
+          <DatePicker.Docked
+            locale="es-AR"
+            labels={{invalidDate: "Fecha inválida"}}
+            value={date}
+            onChange={setDate}
+          />
+          <button type="submit">Guardar</button>
+        </form>
+      );
+    }
+    render(<Form />);
+    const field = screen.getByRole<HTMLInputElement>("textbox");
+    const submit = screen.getByRole("button", {name: "Guardar"});
+    const form = field.form!;
+    expect(form.checkValidity()).toBe(true);
+
+    await user.clear(field);
+    await user.type(field, "31/02/2026");
+    await user.tab();
+    expect(field).toHaveValue("31/02/2026");
+    expect(field).toHaveAttribute("aria-invalid", "true");
+    expect(form.checkValidity()).toBe(false);
+    expect(field.validationMessage).toBe("Fecha inválida");
+    await user.click(submit);
+    expect(save).not.toHaveBeenCalled();
+
+    await user.clear(field);
+    await user.type(field, "28/02/2026");
+    await user.tab();
+    expect(field.validationMessage).toBe("");
+    expect(form.checkValidity()).toBe(true);
+    await user.click(submit);
+    expect(save).toHaveBeenCalledExactlyOnceWith(new Date(2026, 1, 28));
+  });
+
+  it("rejects out-of-bounds text while editing and clears validity on empty input", () => {
+    const change = vi.fn();
+    render(
+      <DatePicker.Docked
+        locale="es-AR"
+        labels={{invalidDate: ""}}
+        min={new Date(2026, 0, 1)}
+        onChange={change}
+      />,
+    );
+    const field = screen.getByRole<HTMLInputElement>("textbox");
+    fireEvent.change(field, {target: {value: "31/12/2025"}});
+    expect(field.checkValidity()).toBe(false);
+    expect(field).not.toHaveAttribute("aria-invalid");
+    fireEvent.keyDown(field, {key: "Enter"});
+    expect(field.validity.customError).toBe(true);
+    expect(field.validationMessage).toBe("Enter a valid date");
+    expect(change).not.toHaveBeenCalled();
+    fireEvent.change(field, {target: {value: ""}});
+    fireEvent.blur(field);
+    expect(field.checkValidity()).toBe(true);
+    expect(change).toHaveBeenCalledExactlyOnceWith(null);
+  });
+
   it("marks the docked field invalid and exposes the error message", () => {
     render(<DatePicker.Docked error errorText="Required" />);
     const field = screen.getByLabelText("Date");
@@ -150,7 +222,7 @@ describe("Calendar navigation", () => {
   it("supports direct docked input in locale order and rejects calendar overflow", () => {
     const change = vi.fn();
     render(<DatePicker.Docked locale="es-AR" onChange={change} />);
-    const field = screen.getByRole("textbox");
+    const field = screen.getByRole<HTMLInputElement>("textbox");
     fireEvent.change(field, {target: {value: "31.02.2026"}});
     fireEvent.blur(field);
     expect(change).not.toHaveBeenCalled();
@@ -158,16 +230,18 @@ describe("Calendar navigation", () => {
     fireEvent.change(field, {target: {value: "20 03 2026"}});
     fireEvent.keyDown(field, {key: "Enter"});
     expect(change).toHaveBeenCalledWith(new Date(2026, 2, 20));
+    expect(field.checkValidity()).toBe(true);
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
   it("clears invalid docked text when selecting a date from the calendar", () => {
     render(<DatePicker.Docked locale="en-US" value={selected} />);
-    const field = screen.getByRole("textbox");
+    const field = screen.getByRole<HTMLInputElement>("textbox");
     fireEvent.change(field, {target: {value: "not a date"}});
     fireEvent.blur(field);
-    expect(field).toBeInvalid();
+    expect(field.validity.customError).toBe(true);
     fireEvent.click(screen.getByRole("button", {name: "Open calendar"}));
+    expect(field.checkValidity()).toBe(true);
     fireEvent.click(active());
     expect(field).toHaveValue("1/31/2024");
     expect(field).not.toBeInvalid();

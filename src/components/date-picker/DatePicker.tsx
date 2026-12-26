@@ -260,7 +260,7 @@ function DatePickerDocked({
       <DateInput
         commitOnBlur
         calendarOpen={open}
-        invalidDate={l.invalidDate}
+        invalidDate={l.invalidDate || DOCKED_LABELS.invalidDate}
         locale={locale}
         max={max}
         min={min}

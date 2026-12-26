@@ -112,6 +112,13 @@ const [date, setDate] = useState<Date | null>(null);
   Enter or blur. An empty input clears the value. The calendar button is the
   entry point for the popup. Escape or selecting a date returns focus to
   this button. Typing in the field leaves the popup closed.
+- **Native forms** reject malformed, impossible or out-of-range text in
+  `DatePicker.Docked` even before the field loses focus. While the draft is
+  invalid, `form.checkValidity()` returns `false`, normal submission is blocked,
+  and `onChange` does not replace the last committed date. Enter or blur shows
+  the error. Correcting or clearing the text restores validity. Opening the
+  calendar discards the draft and clears its error. The native message uses
+  `labels.invalidDate` and falls back to “Enter a valid date” for an empty label.
 - **Text entry** accepts Gregorian dates in locale order or year-month-day,
   with Latin digits, a four-digit year from 1000 through 9999 and slash, dot,
   dash or space separators. For example, `17/8/2026` in `es-AR` and

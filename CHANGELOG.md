@@ -10,6 +10,12 @@ what to adjust when upgrading.
 
 ## [Unreleased]
 
+### Fixed
+
+- `DatePicker.Docked` now blocks native form submission while typed text is
+  invalid, preventing a previously selected date from being saved by mistake
+  ([#18](https://github.com/gersilva96/react-material-expressive/issues/18)).
+
 ## [2.0.0] - 2026-12-22
 
 ### Breaking changes

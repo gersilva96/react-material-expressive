@@ -108,6 +108,9 @@ Interactive components own their semantics — don't push this onto consumers:
 - **ARIA**: correct roles and `aria-expanded`/`controls`/`selected`/`checked`/
   `modal`/`current` plus live regions where state changes must be announced.
   Popup ARIA goes on the real focusable trigger, not a wrapper.
+- **Docked date input**: keep native constraint validation in sync with the
+  typed draft, including before blur. Test `form.checkValidity()` and actual
+  submission in addition to `aria-invalid`. Invalid text must not emit a date.
 - **Names**: every interactive element the library renders has an accessible
   name (its content, a `labels` value, or a forwarded `aria-label`).
 - **Keyboard**: composite widgets (tabs, sliders, dial) are arrow-key
