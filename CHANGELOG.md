@@ -10,6 +10,8 @@ what to adjust when upgrading.
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-26
+
 ### Fixed
 
 - `DatePicker.Docked` now blocks native form submission while typed text is
@@ -163,7 +165,8 @@ baseline).
 - React 19+, **ESM + CJS** builds and **TypeScript** types, plus
   machine-readable per-component docs and an LLM index.
 
-[Unreleased]: https://github.com/gersilva96/react-material-expressive/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/gersilva96/react-material-expressive/compare/v2.0.1...HEAD
+[2.0.1]: https://github.com/gersilva96/react-material-expressive/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/gersilva96/react-material-expressive/compare/v1.1.2...v2.0.0
 [1.1.2]: https://github.com/gersilva96/react-material-expressive/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/gersilva96/react-material-expressive/compare/v1.1.0...v1.1.1
