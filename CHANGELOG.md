@@ -10,6 +10,11 @@ what to adjust when upgrading.
 
 ## [Unreleased]
 
+### Changed
+
+- Use Node.js 26 LTS for development and releases. CI now tests Node.js 24
+  and 26 alongside 20 and 22. The package still supports Node.js `>=20`.
+
 ## [2.0.1] - 2026-12-26
 
 ### Fixed

@@ -130,6 +130,12 @@ Never land a behavior change leaving docs that say otherwise.
 
 ## Commands
 
+Use Node.js 26 LTS for development and releases. The release workflow reads
+`.nvmrc`. Run `nvm install` from the library root if using nvm, then `npm ci`.
+CI verifies Node.js 20, 22, 24 and 26. Keep the development version in that
+matrix and preserve the package's `engines.node` minimum of `>=20` unless a
+breaking change is planned.
+
 | Command                                 | What it does                                                      |
 | --------------------------------------- | ----------------------------------------------------------------- |
 | `npm run audit:material` | Compare the official component sitemap, tabs and token data with the reviewed snapshot. See `material/README.md`. |
