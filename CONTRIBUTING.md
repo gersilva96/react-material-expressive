@@ -7,10 +7,13 @@ accessibility improvements.
 
 ## Getting started
 
+Use Node.js 26 LTS for development. If you use nvm, run `nvm install`
+after cloning to install and select the version in `.nvmrc`.
+
 ```bash
 git clone https://github.com/gersilva96/react-material-expressive.git
 cd react-material-expressive
-npm install
+npm ci
 ```
 
 Useful scripts:

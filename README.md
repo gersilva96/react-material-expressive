@@ -17,6 +17,7 @@ variables.
 > `package.json`.
 
 - React `>= 19` (peer dependency). ESM + CJS + TypeScript types.
+- Node.js `>= 20`. CI tests Node.js 20, 22, 24 and 26.
 - Pure UI kit: presentational, controllable components. No business logic,
   no data fetching, no app state.
 - Machine-readable docs per component in [`docs/components/`](https://github.com/gersilva96/react-material-expressive/tree/main/docs/components).
@@ -273,8 +274,11 @@ when upgrading.
 
 ## Development (this repo)
 
+Development and releases use Node.js 26 LTS. With nvm, run `nvm install`
+from the repository root to use the version in `.nvmrc`.
+
 ```bash
-npm install
+npm ci
 npm run build            # dist/: css + esm + cjs + dts + themes
 npm run typecheck && npm run lint && npm test
 ```
