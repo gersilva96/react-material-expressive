@@ -4,7 +4,7 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
-    ignores: ["node_modules", "dist"],
+    ignores: ["**/node_modules/**", "**/dist/**"],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
@@ -17,7 +17,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ["scripts/**/*.mjs"],
+    files: ["**/scripts/**/*.mjs"],
     languageOptions: {
       globals: {
         ...globals.node,

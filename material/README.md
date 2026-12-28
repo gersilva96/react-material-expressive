@@ -45,18 +45,18 @@ and [local foundations](../FOUNDATIONS.md).
 
 ## Consumer preview before publication
 
-These branches use APIs newer than the registry package. Keep them together
-for QA. From the parent directory after installing each repo's dependencies,
-run the following in a shell. This overlays the local tarball in the two
-ignored install directories and leaves package manifests untouched.
+To try an unreleased React build, use disposable checkouts of the library
+(`lib`), demo (`docs`) and Storybook (`storybook`). Install dependencies with
+`npm ci` in each. Run these commands from their parent directory. If the
+apps live together, substitute their paths for `docs` and `storybook`.
 
 ```sh
 (cd lib && npm run build)
 preview=$(mktemp -d)
-archive=$(cd lib && npm pack --ignore-scripts --silent --pack-destination "$preview")
+archive=$(cd lib && npm pack --workspace=react-material-expressive --ignore-scripts --silent --pack-destination "$preview")
 for consumer in storybook docs
 do
-  tar -xzf "$preview/$archive" --strip-components 1 -C "$consumer/node_modules/react-material-expressive"
+  npm install --prefix "$consumer" --no-save --package-lock=false "$preview/$archive"
 done
 (cd storybook && npm run build-storybook)
 (cd docs && npm run build)
