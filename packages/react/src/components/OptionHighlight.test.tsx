@@ -1,4 +1,5 @@
 import {fireEvent, render, screen} from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import {describe, expect, it, vi} from "vitest";
 import {ComboboxFilled} from "./combobox/ComboboxFilled";
 import {ComboboxOutlined} from "./combobox/ComboboxOutlined";
@@ -72,3 +73,39 @@ it("does not commit hidden results while a combobox is loading", () => {
   expect(field).not.toHaveAttribute("aria-activedescendant");
   expect(onChange).not.toHaveBeenCalled();
 });
+
+it.each([
+  ["filled", ComboboxFilled],
+  ["outlined", ComboboxOutlined],
+] as const)(
+  "prevents an implicit form submit after the active %s result disappears",
+  async (_, Control) => {
+    const user = userEvent.setup();
+    const submit = vi.fn();
+    const onChange = vi.fn();
+    const form = (items: typeof options) => (
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          submit();
+        }}>
+        <Control
+          name="fruit"
+          defaultValue="A"
+          options={items}
+          onChange={onChange}
+        />
+        <button type="submit">Save</button>
+      </form>
+    );
+    const {rerender} = render(form(options));
+    await user.tab();
+    await user.keyboard("{ArrowDown}{End}");
+    rerender(form(options.slice(0, 1)));
+    await user.keyboard("{Enter}");
+    expect(submit).not.toHaveBeenCalled();
+    expect(onChange).not.toHaveBeenCalled();
+    await user.keyboard("{Escape}{Enter}");
+    expect(submit).toHaveBeenCalledTimes(1);
+  },
+);
