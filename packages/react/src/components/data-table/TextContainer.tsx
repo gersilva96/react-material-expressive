@@ -11,7 +11,12 @@ export interface TextContainerProps {
 }
 
 /** Fixed-width wrapper for long text inside table cells. */
-function TextContainer({children, className, data, width}: TextContainerProps) {
+function TableTextContainer({
+  children,
+  className,
+  data,
+  width,
+}: TextContainerProps) {
   return (
     <div className={cn("flex", width ?? "w-[300px]", className)}>
       {children ?? data}
@@ -19,4 +24,4 @@ function TextContainer({children, className, data, width}: TextContainerProps) {
   );
 }
 
-export {TextContainer};
+export {TableTextContainer};

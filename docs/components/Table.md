@@ -31,9 +31,9 @@ interface TableHeaderCellProps extends ComponentProps<"th"> {
   data?: ReactNode;
 }
 interface TextContainerProps {
-  children?;
-  className?;
-  data?;
+  children?: ReactNode;
+  className?: string;
+  data?: ReactNode;
   width?: string;
 } // default w-[300px]
 ```
@@ -64,4 +64,6 @@ interface TextContainerProps {
 ## Gotchas
 
 - Wrap long copy in `Table.TextContainer` to keep a readable measure.
+  Pass a CSS class such as `width="w-1/2"` to change the width. You can import
+  `TextContainerProps` directly from `react-material-expressive`.
 - Cells accept `data` as a children fallback (handy when mapping objects).

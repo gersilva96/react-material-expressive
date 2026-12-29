@@ -58,6 +58,10 @@ still come from `styles.css`).
 - **`_*` files** are internal — never exported from public barrels.
 - **Child-only sub-components** live in the parent folder and are exposed as
   static properties (`Card.Header`, `Dialog.Footer`, `Menu.Item`, `*.Item`…).
+  Give the underlying function a distinct name such as `TableTextContainer`
+  for `Table.TextContainer`. Identical names can cause a self-reference in
+  the bundled declarations. Exercise the public API in `test-dts/` after
+  the build with `skipLibCheck` disabled.
 - **React 19**: `ref` as a prop (no `forwardRef`); native props via
   `ComponentProps<"...">`.
 - **Internal imports** by direct file path; **stories** import only public
@@ -142,7 +146,8 @@ Never land a behavior change leaving docs that say otherwise.
 
 Use Node.js 26 LTS for development and releases. The release workflow reads
 `.nvmrc`. Run `nvm install` from the library root if using nvm, then `npm ci`.
-CI verifies Node.js 20, 22, 24 and 26. Keep the development version in that
+CI installs with `npm ci --engine-strict` on Node.js 20, 22, 24 and 26.
+Keep the development version in that
 matrix and preserve the package's `engines.node` minimum of `>=20` unless a
 breaking change is planned.
 
@@ -156,11 +161,18 @@ breaking change is planned.
 | `npm test` | React release guard tests and Vitest (render + a11y assertions) |
 | `npm run test:watch` | Run Vitest in watch mode |
 | `npm run test:release` | Check stable React tag and changelog handling without a publication |
-| `npm run test:package` | Check the npm file list, copied docs, CSS and client directives after a build |
+| `npm run test:package` | Check package files, CSS, client directives and both declaration formats after a build |
+| `npm run test:types -w react-material-expressive` | Check the built ESM and CommonJS declarations and consumer examples with strict TypeScript |
 | `npm run pack:dry` | Preview the React package via its prepack build |
 | `npm run typecheck` / `lint` / `format` | `tsc --noEmit` / ESLint (`--max-warnings=0`) / Prettier           |
 
 ## Build & publish
+
+- The root pins esbuild for development and overrides only the copy requested
+  by tsup 8.5.1. Its original esbuild range stops before the security fix.
+  Keep the direct pin and the override together until tsup supports a patched
+  version on every Node version in CI. Verify changes with a clean `npm ci`,
+  `npm ls esbuild`, `npm audit` and the full package checks on the CI matrix.
 
 - The build compiles the CSS with the Tailwind CLI, then tsup emits
   ESM + CJS + dts for the single root entry; `scripts/copy-themes.mjs` copies

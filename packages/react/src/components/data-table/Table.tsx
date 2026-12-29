@@ -5,7 +5,7 @@ import {TableCell} from "./TableCell";
 import {TableHead} from "./TableHead";
 import {TableHeaderCell} from "./TableHeaderCell";
 import {TableRow} from "./TableRow";
-import {TextContainer} from "./TextContainer";
+import {TableTextContainer} from "./TextContainer";
 
 export interface TableProps extends ComponentProps<"table"> {
   /** Class for the scrollable wrapper. */
@@ -37,6 +37,6 @@ Table.Cell = TableCell;
 Table.Head = TableHead;
 Table.HeaderCell = TableHeaderCell;
 Table.Row = TableRow;
-Table.TextContainer = TextContainer;
+Table.TextContainer = TableTextContainer;
 
 export {Table};
