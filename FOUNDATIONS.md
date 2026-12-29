@@ -34,14 +34,39 @@ directions.
   `--md-sys-shape-corner-*`, `--md-sys-elevation-level1..5`,
   `--md-ref-typeface-brand/plain`, the motion easings/durations.
 - `:root` is the light scheme; `.dark, [data-theme="dark"]` is dark. Both are
-  verbatim Material Theme Builder exports — a new export pastes 1:1 over a
-  color block (same role order).
+  based on Material Theme Builder exports. Preserve the adjustments below
+  when refreshing the default palettes.
 - `theme.css` maps utilities to tokens with `@theme inline` so the `var()`s
   resolve per element and follow `[data-theme]` scopes at runtime. The
   `--text-*` scale is static in `@theme`.
 - `useMaterialTheme()` (no Provider) reads/writes `data-theme` on `<html>`,
   persists to `localStorage("md-theme")`, toggles `.dark`, and syncs across
   instances and tabs.
+
+### Enhanced text contrast in the default themes
+
+Keep the [Material role assignments](https://m3.material.io/styles/color/roles).
+The default palettes use four adjusted values from Google's color scheme
+generator with the existing light primary `#565992` as the key color and the
+Tonal Spot variant. Each row uses the indicated contrast level for that
+role only. These are library choices to meet the tested [WCAG 1.4.6
+thresholds](https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html).
+
+| Theme | Role | Contrast level | Value | Pair to verify |
+| --- | --- | ---: | --- | --- |
+| Light | primary | 0.125 | `#4B4E86` | LinkBox on surface and on-primary on filled actions |
+| Light | outline | 0.05 | `#76757E` | Unselected [scroll field](https://m3.material.io/components/scroll-fields/specs) values on surface-container-lowest |
+| Light | error | 0.30 | `#900009` | [Badge](https://m3.material.io/components/badges/specs) text, field labels and supporting text |
+| Dark | error | 0.60 | `#FFD7D2` | The same error pairs in dark mode |
+
+[Expressive text fields](https://m3.material.io/components/text-fields/specs)
+use error for labels on error-container and on-error for the error state
+layer. The layer brightens the light container and darkens the dark one
+on hover. Keep all other field states on their own roles.
+
+Run `npm run test:core` to check default sRGB ratios without rounding.
+Test component states against the compiled CSS in a browser too. Custom
+palettes and different host backgrounds need a separate contrast check.
 
 ## State layers
 

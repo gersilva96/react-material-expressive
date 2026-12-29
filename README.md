@@ -79,7 +79,9 @@ Everything resolves through **official M3 tokens** at runtime:
 `--md-sys-elevation-level1..5`, `--md-ref-typeface-brand/plain`.
 
 - `:root` ships the light scheme and `.dark, [data-theme="dark"]` the dark
-  one — both verbatim Material Theme Builder exports.
+  one. Both use Material Theme Builder palettes with selected tones adjusted
+  for enhanced text contrast. Check [text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html)
+  again when replacing the default colors or changing the surfaces behind text.
 
 Theme switching uses the prebuilt `ToggleTheme` / `ToggleThemeMenu`
 components (there is no ThemeProvider): they read/write `data-theme` on

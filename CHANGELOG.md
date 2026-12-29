@@ -10,6 +10,11 @@ what to adjust when upgrading.
 
 ## [Unreleased]
 
+### Fixed
+
+- Improve default text contrast for badges, links, scroll wheels and error
+  labels. Use the Material error hover layer on all shared text controls.
+
 ## [2.1.0] - 2026-12-28
 
 ### Added

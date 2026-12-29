@@ -98,6 +98,10 @@ still come from `styles.css`).
   field's placeholder/value over the leading icon). Pick the value per side
   instead: `leftElement ? "pl-13" : "pl-4"`. Two same-side longhands
   (`pl-4` + `pl-12`) are fine — `cn`/tailwind-merge collapses them to one.
+- **Color contrast**: preserve Material component color roles. When updating
+  the default palettes, review the contrast adjustments in FOUNDATIONS.md,
+  run `npm run test:core` and verify the rendered states in both themes.
+  Use the shared `FieldHover` for text controls, Select and Combobox.
 - **Overlay z-index via tokens**: every overlay layer goes through the
   `--md-sys-z-*` scale as a full literal (`z-[var(--md-sys-z-menu)]`), never a
   hard-coded `z-40`/`z-index`. The scale (base→raised→sticky→dropdown→menu→
