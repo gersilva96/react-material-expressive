@@ -10,6 +10,11 @@ what to adjust when upgrading.
 
 ## [Unreleased]
 
+### Changed
+
+- Separate the Material Expressive overview, React package guide and
+  shared core documentation. The React package now owns its npm README.
+
 ## [2.1.0] - 2026-12-28
 
 ### Added

@@ -1,9 +1,8 @@
-# Contributing
+# Contributing to Material Expressive
 
-Thanks for your interest in **react-material-expressive** — a community
-implementation of Material 3 Expressive for the web. Contributions of all
-kinds are welcome: bug reports, fidelity fixes, new components, docs and
-accessibility improvements.
+We welcome bug reports, improvements to accessibility and documentation,
+and contributions that bring components closer to the Material 3 Expressive
+specification.
 
 ## Getting started
 
@@ -11,22 +10,30 @@ Use Node.js 26 LTS for development. If you use nvm, run `nvm install`
 after cloning to install and select the version in `.nvmrc`.
 
 ```bash
-git clone https://github.com/gersilva96/react-material-expressive.git
-cd react-material-expressive
+git clone https://github.com/gersilva96/react-material-expressive.git material-expressive
+cd material-expressive
 npm ci
 ```
 
-Run commands from the repository root. Keep the single `package-lock.json`
-and editable docs there. npm links both workspaces during installation.
+Run commands from the repository root and keep the single `package-lock.json`
+there. npm links both workspaces during installation.
 
-- `packages/core` holds the shared styles, tokens and framework-independent
+- [Core](packages/core/README.md) holds the shared styles, tokens and framework-independent
   TypeScript modules. It is open source under MIT and private to npm. Test
   pure logic here without a DOM.
-- `packages/react` owns components, hooks, keyboard interactions and its
+- [React](packages/react/README.md) owns components, hooks, keyboard interactions and its
   build. Import shared modules via `@material-expressive/core/<subpath>`.
   Keep the React package usable on its own, including its TypeScript types.
 
-Useful scripts:
+## Documentation
+
+Use the [root README](README.md) for project navigation. Edit each
+workspace's README in place. The React README also appears on npm.
+When you change a React component, update its [API guide](docs/components/).
+Keep the [React catalog](packages/react/README.md#component-catalog) and
+[agent index](llms.txt) in sync with those guides.
+
+## Commands
 
 | Command             | What it does                                     |
 | ------------------- | ------------------------------------------------ |
