@@ -1,5 +1,10 @@
 import {describe, expect, it} from "vitest";
-import {carouselGrid} from "@material-expressive/core/carousel";
+import {
+  carouselGrid,
+  carouselMask,
+  carouselAspectRatio,
+  carouselMaxWidth,
+} from "@material-expressive/core/carousel";
 
 describe("Carousel snap geometry", () => {
   it("fits large, medium and small slots at compact widths", () => {
@@ -61,4 +66,43 @@ it.each(["multi-browse", "hero", "centered-hero"] as const)(
 it("keeps the number of keyframes per slide bounded for long lists", () => {
   const grid = carouselGrid("multi-browse", 1000, 360, 400);
   expect(grid.stops(500).length).toBeLessThanOrEqual(10);
+});
+
+it("mirrors both mask edges and the translation in RTL", () => {
+  const tile = {size: 80, offset: 18, crop: -12};
+  expect(carouselMask(tile, 120, false)).toEqual({
+    left: 12,
+    right: 28,
+    translateX: 6,
+  });
+  expect(carouselMask(tile, 120, true)).toEqual({
+    left: 28,
+    right: 12,
+    translateX: -6,
+  });
+});
+it.each(["multi-browse", "hero", "centered-hero"] as const)(
+  "preserves visible width for %s masks across the scroll range",
+  (layout) => {
+    const grid = carouselGrid(layout, 6, 360, 400);
+    for (const fraction of [0, 0.25, 0.5, 0.75, 1]) {
+      const frame = grid.frame(fraction * grid.distance);
+      for (let i = 0; i < 6; i++) {
+        const tile = frame(i);
+        const ltr = carouselMask(tile, grid.large, false);
+        const rtl = carouselMask(tile, grid.large, true);
+        expect(grid.large - ltr.left - ltr.right).toBeCloseTo(tile.size);
+        expect(rtl.left).toBeCloseTo(ltr.right);
+        expect(rtl.translateX).toBeCloseTo(-ltr.translateX);
+      }
+    }
+  },
+);
+it("clamps the preferred width and the uncontained tile ratio", () => {
+  expect(carouselAspectRatio()).toBe(1);
+  expect(carouselAspectRatio(0.3)).toBe(9 / 16);
+  expect(carouselAspectRatio(3)).toBe(16 / 9);
+  expect(carouselAspectRatio(1.5)).toBe(1.5);
+  expect(carouselMaxWidth(64)).toBe(120);
+  expect(carouselMaxWidth(400)).toBe(400);
 });

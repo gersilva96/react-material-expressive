@@ -15,7 +15,14 @@ import {cn} from "../../utils/helpers";
 import {useRipple} from "../../utils/_ripple";
 import {useIsomorphicLayoutEffect} from "../../utils/_useIsomorphicLayoutEffect";
 import {Button} from "../button/Button";
-import {carouselGrid, MaskedLayout} from "@material-expressive/core/carousel";
+import {
+  carouselGrid,
+  carouselMaxWidth,
+  carouselAspectRatio,
+  carouselMask,
+  type CarouselTile,
+  type MaskedLayout,
+} from "@material-expressive/core/carousel";
 
 export type CarouselLayout =
   | MaskedLayout
@@ -110,7 +117,7 @@ function Carousel({
   const uncontained =
     layout === "uncontained" || layout === "uncontained-multi-aspect";
   const masked = !all && !full && !uncontained;
-  const maxWidth = Math.max(120, maxItemWidth);
+  const maxWidth = carouselMaxWidth(maxItemWidth);
 
   useIsomorphicLayoutEffect(() => {
     // Expanding pushes the toggle below the list. Start browsing at the
@@ -155,21 +162,10 @@ function Carousel({
       list.style.setProperty("--carousel-media", grid.large + "px");
       // Move fixed-size media and clip both edges. Changing the item's
       // layout width during a drag can force the scroller to re-snap.
-      const style = ({
-        size,
-        offset,
-        crop,
-      }: {
-        size: number;
-        offset: number;
-        crop: number;
-      }) => {
-        const start = -crop,
-          end = grid.large - size + crop;
-        const left = rtl ? end : start,
-          right = rtl ? start : end;
+      const style = (tile: CarouselTile) => {
+        const {left, right, translateX} = carouselMask(tile, grid.large, rtl);
         return {
-          transform: `translateX(${(rtl ? -1 : 1) * (offset + crop)}px)`,
+          transform: `translateX(${translateX}px)`,
           clipPath: `inset(0 ${right}px 0 ${left}px round var(--md-sys-shape-corner-extra-large))`,
         };
       };
@@ -319,10 +315,7 @@ function Carousel({
                 ? undefined
                 : layout === "uncontained-multi-aspect"
                   ? {
-                      aspectRatio: Math.max(
-                        9 / 16,
-                        Math.min(16 / 9, slide.props.aspectRatio ?? 1),
-                      ),
+                      aspectRatio: carouselAspectRatio(slide.props.aspectRatio),
                       height: "100%",
                     }
                   : layout === "uncontained"

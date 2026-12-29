@@ -3,6 +3,31 @@
 export type MaskedLayout = "multi-browse" | "hero" | "centered-hero";
 const GAP = 8;
 
+export const carouselMaxWidth = (width: number) => Math.max(120, width);
+export const carouselAspectRatio = (ratio = 1) =>
+  Math.max(9 / 16, Math.min(16 / 9, ratio));
+
+export interface CarouselTile {
+  size: number;
+  offset: number;
+  crop: number;
+}
+
+/** Physical insets and translation for fixed-size media in either direction. */
+export function carouselMask(
+  {size, offset, crop}: CarouselTile,
+  large: number,
+  rtl: boolean,
+) {
+  const start = -crop,
+    end = large - size + crop;
+  return {
+    left: rtl ? end : start,
+    right: rtl ? start : end,
+    translateX: (rtl ? -1 : 1) * (offset + crop),
+  };
+}
+
 export function carouselGrid(
   layout: MaskedLayout,
   count: number,
