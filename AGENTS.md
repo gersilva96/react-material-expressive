@@ -270,8 +270,10 @@ Prepare each React release on a short branch after the feature PRs are green.
    It cannot publish to npm. If the API changed, update the React demo and
    Storybook together in a separate change.
 
-The npm trusted publisher for `gersilva96/react-material-expressive` must
-allow staging from `release.yml`. Use the Node version in `.nvmrc` and npm
+The npm trusted publisher for `react-material-expressive` must allow only
+staging from `gersilva96/material-expressive` and `release.yml`. Keep direct
+publication and dist-tag management disabled.
+Use the Node version in `.nvmrc` and npm
 11.15.0 or newer for [staged publishing](https://docs.npmjs.com/staged-publishing/).
 Keep npm credentials out of GitHub. Other adapters need distinct release flows.
 

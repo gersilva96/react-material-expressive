@@ -7,10 +7,10 @@
 
 ## Start here
 
-- [Project overview](https://github.com/gersilva96/react-material-expressive#readme) — packages and repository layout.
-- [React guide](https://github.com/gersilva96/react-material-expressive/blob/main/packages/react/README.md) — installation, examples, theming, localization and exports.
-- [Shared core](https://github.com/gersilva96/react-material-expressive/blob/main/packages/core/README.md) — internal modules, tokens and framework integration.
-- [Foundations](https://github.com/gersilva96/react-material-expressive/blob/main/FOUNDATIONS.md) — Material sources, tokens, motion, state layers and stacking order.
+- [Project overview](https://github.com/gersilva96/material-expressive#readme) — packages and repository layout.
+- [React guide](https://github.com/gersilva96/material-expressive/blob/main/packages/react/README.md) — installation, examples, theming, localization and exports.
+- [Shared core](https://github.com/gersilva96/material-expressive/blob/main/packages/core/README.md) — internal modules, tokens and framework integration.
+- [Foundations](https://github.com/gersilva96/material-expressive/blob/main/FOUNDATIONS.md) — Material sources, tokens, motion, state layers and stacking order.
 - [React changelog](CHANGELOG.md) — releases and migration notes.
 
 ## React component docs
