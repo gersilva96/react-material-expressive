@@ -22,6 +22,7 @@ what to adjust when upgrading.
 - Show slider values during native touch drags, including both range handles.
 - Allow taps on the range track to adjust the nearer handle without dragging.
 - Include the tab divider in the row height to prevent vertical scrolling.
+- Keep carousel media at a fixed size and synchronize its crop with native scrolling.
 
 ## [2.1.0] - 2026-12-28
 

@@ -55,6 +55,11 @@ export function carouselGrid(
       tiles[i - first] ?? {x: i < first ? 0 : width, size: 0};
   }
 
+  // Interpolate the crop between snap points, just like the mask edges.
+  // The native scroll timeline and the JS fallback share the same path.
+  const crop = ({x, size}: {x: number; size: number}) =>
+    (size - large) * (0.25 + (0.5 * (x + size / 2)) / width);
+
   function frame(scroll: number) {
     const progress = Math.max(0, Math.min(last, Math.abs(scroll) / stride));
     const from = Math.floor(progress);
@@ -71,9 +76,28 @@ export function carouselGrid(
         // Offset relative to the fixed slot. Keep the media at its large
         // width, shifting its crop as it enters and leaves the viewport.
         offset: x + (progress - i) * stride,
-        crop: (size - large) * (0.25 + (0.5 * (x + size / 2)) / width),
+        crop: crop(start) + (crop(end) - crop(start)) * fraction,
       };
     };
   }
-  return {frame, large, stride};
+  function stops(i: number) {
+    // Include one hidden stop beyond either edge, then hold the mask
+    // closed. Avoid a keyframe for every page of a long collection.
+    const first = Math.max(0, i - columns - previews);
+    const end = Math.min(last, i + previews + 1);
+    const points = [];
+    for (let index = first; index <= end; index++) {
+      const tile = page(index)(i);
+      points.push({
+        progress: last ? index / last : 0,
+        size: tile.size,
+        offset: tile.x + (index - i) * stride,
+        crop: crop(tile),
+      });
+    }
+    if (first > 0) points.unshift({...points[0], progress: 0});
+    if (end < last) points.push({...points[points.length - 1], progress: 1});
+    return points;
+  }
+  return {frame, large, stride, stops, distance: last * stride};
 }
