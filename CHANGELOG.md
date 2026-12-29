@@ -10,6 +10,13 @@ what to adjust when upgrading.
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-28
+
+### Added
+
+- Export `TableLabels` and accept `labels.scrollArea` to localize the
+  accessible name of an overflowing table's scroll area.
+
 ### Security
 
 - Update the lint, test and build tools to resolve npm advisories in the
@@ -18,8 +25,7 @@ what to adjust when upgrading.
 ### Fixed
 
 - Let keyboard users focus and scroll overflowing tables. The wrapper leaves
-  the tab order when the table fits. Use `labels.scrollArea` to translate its
-  accessible name.
+  the tab order when the table fits.
 - Fix the circular `Table.TextContainer` declaration in the ESM and CommonJS
   types so consumers can type-check the package with `skipLibCheck` disabled.
 
@@ -188,7 +194,8 @@ baseline).
 - React 19+, **ESM + CJS** builds and **TypeScript** types, plus
   machine-readable per-component docs and an LLM index.
 
-[Unreleased]: https://github.com/gersilva96/react-material-expressive/compare/v2.0.1...HEAD
+[Unreleased]: https://github.com/gersilva96/react-material-expressive/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/gersilva96/react-material-expressive/compare/v2.0.1...v2.1.0
 [2.0.1]: https://github.com/gersilva96/react-material-expressive/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/gersilva96/react-material-expressive/compare/v1.1.2...v2.0.0
 [1.1.2]: https://github.com/gersilva96/react-material-expressive/compare/v1.1.1...v1.1.2

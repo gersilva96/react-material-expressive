@@ -25,10 +25,34 @@ export function releaseNotes(tag, manifest, changelog) {
   return notes;
 }
 
+export function stagingVersion(previous, manifest, changelog) {
+  if (previous.name !== manifest.name || manifest.private) {
+    throw new Error("Expected the public React workspace");
+  }
+  if (previous.version === manifest.version) return "";
+  const stable = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
+  if (!stable.test(previous.version) || !stable.test(manifest.version)) {
+    throw new Error("Expected stable versions");
+  }
+  const before = previous.version.split(".").map(Number);
+  const after = manifest.version.split(".").map(Number);
+  const first = after.findIndex((part, i) => part !== before[i]);
+  if (first < 0 || after[first] <= before[first]) {
+    throw new Error("The React version must increase");
+  }
+  releaseNotes("v" + manifest.version, manifest, changelog);
+  return manifest.version;
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const manifest = JSON.parse(
     readFileSync("packages/react/package.json", "utf8"),
   );
   const changelog = readFileSync("CHANGELOG.md", "utf8");
-  console.log(releaseNotes(process.argv[2], manifest, changelog));
+  if (process.argv[2] === "--stage") {
+    const previous = JSON.parse(readFileSync(process.argv[3], "utf8"));
+    console.log(stagingVersion(previous, manifest, changelog));
+  } else {
+    console.log(releaseNotes(process.argv[2], manifest, changelog));
+  }
 }

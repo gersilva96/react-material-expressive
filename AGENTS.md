@@ -224,44 +224,47 @@ Branching is **GitHub Flow**: `main` is always publishable and is the only
 long-lived branch. Each change lands on a short branch off `main`
 (`feature/…`, `fix/…`, `hotfix/…`, `enhancement/…`) via PR with CI green; there
 is **no `develop` and no release/collector branch**. `main` is public — **never force-push it** (the pre-1.0.0
-amend-and-force-push flow is retired). Releases are cut by tagging `main`.
+amend-and-force-push flow is retired). Tags record releases after npm approval.
 
 Pick the version by **strict SemVer**: bug fixes only → PATCH (`1.0.1`);
 backward-compatible additions (new component/prop/export) → MINOR (`1.1.0`);
 any breaking change → MAJOR (`2.0.0`). One additive change makes the whole
 release a MINOR.
 
-When `main` is green and every change for the release is merged:
+Prepare each React release on a short branch after the feature PRs are green.
 
-1. **Finalize the CHANGELOG** — move `[Unreleased]` to a `## [X.Y.Z] - YYYY-MM-DD`
-   section and update the comparison links at the bottom.
-2. **Bump the version** without committing yet:
-   `npm version <patch|minor|major> --workspace=react-material-expressive --no-git-tag-version`
-   (updates `packages/react/package.json` and the root `package-lock.json`).
-3. **Commit + tag** in one clean release commit (gitmoji format, tag `vX.Y.Z`):
-   `git commit -am "🔖 Release: vX.Y.Z" && git tag -a vX.Y.Z -m "Release vX.Y.Z"`.
-   The tag **must be annotated** (`-a`) — `git push --follow-tags` only pushes
-   annotated tags, so a lightweight `git tag vX.Y.Z` is silently left behind and
-   the release never triggers.
-4. **Push** commit and tag: `git push --follow-tags`, then confirm the tag
-   landed with `git ls-remote --tags origin vX.Y.Z` (if it's missing, push it
-   explicitly: `git push origin vX.Y.Z`).
-5. **Automated from here** — `.github/workflows/release.yml` accepts stable
-   React tags only. Before publication it checks that the commit belongs to
-   `main`, the React package name and version match and the root changelog
-   contains release notes. It publishes only the React workspace over OIDC
-   with provenance, then creates the GitHub Release. Keep other packages
-   on separate tag patterns and workflows.
-6. **Watch the run.** A pre-publish failure is safe to re-run; once a version is
-   live on npm it can't be republished — fix forward with a new PATCH.
-7. **If the public API changed**, update the React demo and Storybook together
-   in the showcase repository (see below).
+1. Move the pending notes to a dated `## [X.Y.Z] - YYYY-MM-DD` section
+   and update the comparison links. Run
+   `npm version X.Y.Z --workspace=react-material-expressive --no-git-tag-version`.
+   Review the workspace manifest and the root lockfile. Do not tag the PR.
+2. Run the checks in CI and `npm run test:package` after building.
+   When a React version increase reaches `main`, the `stage` job in
+   `.github/workflows/release.yml` validates its release notes, builds,
+   tests and packs only React. It submits the checked archive with
+   `npm stage publish` and provenance. An unchanged version skips staging.
+   Keep the registered repository URL and workflow filename for OIDC.
+3. Confirm the run and inspect the pending entry with
+   `npm stage list react-material-expressive` and `npm stage view <stage-id>`.
+   Use `npm stage download <stage-id>` in a temporary directory. Verify the
+   downloaded SHA-512 against the workflow log. Test this exact archive in
+   an external consumer and in isolated copies of both showcase apps.
+   Never check credentials or the staged tarball into a repository.
+   Check for an existing candidate before retrying a failed run.
+4. Stop for a separate release decision. Approval in npm with 2FA makes
+   the staged version publicly available. Never automate approval or use
+   direct publication as a fallback. If validation fails, keep the
+   candidate pending for review.
+5. Only after confirming the public npm version and integrity, create an
+   annotated `vX.Y.Z` tag at the exact staged commit on `main`. Push only
+   that tag. The `github-release` job checks main ancestry, the tag and
+   notes, and the public tarball integrity before creating a GitHub Release.
+   It cannot publish to npm. If the API changed, update the React demo and
+   Storybook together in a separate change.
 
-**One-time setup:** the package has a GitHub Actions *trusted publisher*
-registered on npmjs.com (repo `gersilva96/react-material-expressive`, workflow
-`release.yml`, allowed action *npm publish*), so no npm token is stored
-anywhere. The workflow needs `id-token: write` and npm `>= 11.5.1` /
-Node `>= 22.14`. Preview the published file set anytime with `npm run pack:dry`.
+The npm trusted publisher for `gersilva96/react-material-expressive` must
+allow staging from `release.yml`. Use the Node version in `.nvmrc` and npm
+11.15.0 or newer for [staged publishing](https://docs.npmjs.com/staged-publishing/).
+Keep npm credentials out of GitHub. Other adapters need distinct release flows.
 
 ## Storybook & docs site
 
