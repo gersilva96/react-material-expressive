@@ -152,7 +152,7 @@ isolated state-layer/nav hosts and never interacts with this scale.
 ## Expressive-only
 
 The kit is M3 **Expressive only**: anything the spec marks "no longer
-recommended" is not shipped (see the README "Expressive-only" section).
+recommended" is not shipped (see [Expressive-only](packages/react/README.md#expressive-only)).
 Use the [reviewed component matrix](material/components.md) to distinguish
 base families, Expressive configurations and retired variants. Record public
 removals in the changelog with migration steps. The current text field

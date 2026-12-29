@@ -1,6 +1,7 @@
-import {ReactNode} from "react";
+import {CSSProperties, ReactNode} from "react";
 import {cn} from "../../utils/helpers";
 import {useControlled} from "../../utils/_useControlled";
+import {useSliderTouch} from "./_useSliderTouch";
 import {SliderTrack, axisClass, centerClass, position} from "./_SliderTrack";
 import {SLIDER_SIZES, SliderSize} from "@material-expressive/core/sliders";
 
@@ -34,7 +35,7 @@ export interface SliderDualProps {
   min?: number;
   /** Fires with the next {min, max} pair. */
   onChange?: (value: SliderDualValue) => void;
-  /** Show value indicators on hover/drag. Default true. */
+  /** Show value indicators on touch, hover and keyboard focus. Default true. */
   showLabel?: boolean;
   /** M3E track size: `xs` (default), `s`, `m`, `l`, `xl`. (The inset icon
    * is single-slider only.) */
@@ -49,10 +50,10 @@ export interface SliderDualProps {
   value?: SliderDualValue;
 }
 
-const thumbInteractive =
-  "pointer-events-none absolute inset-0 size-full appearance-none bg-transparent " +
-  "[&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:size-11 [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full " +
-  "[&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-11 [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-transparent";
+const rangeInput =
+  "absolute inset-0 size-full cursor-pointer appearance-none bg-transparent disabled:cursor-not-allowed " +
+  "[&::-webkit-slider-thumb]:size-11 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full " +
+  "[&::-moz-range-thumb]:size-11 [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-transparent";
 
 /**
  * M3 Expressive range slider: 16px inset track, two 4x44 handles with 6px
@@ -80,6 +81,7 @@ function SliderDual({
     valueProp,
     defaultValue ?? {max, min},
   );
+  const {active, touchProps} = useSliderTouch();
   const sz = SLIDER_SIZES[size];
   const stepSize = step ?? 1;
   const range = max > min ? max - min : 1;
@@ -90,7 +92,7 @@ function SliderDual({
     onChange?.(next);
   };
 
-  const indicator = (pct: number, value: number, peer: string) => (
+  const indicator = (edge: "min" | "max", pct: number, peer: string) => (
     <span
       aria-hidden
       className={cn(
@@ -99,23 +101,24 @@ function SliderDual({
         "bg-inverse-surface pointer-events-none absolute flex h-11 min-w-12 items-center justify-center rounded-full px-2 text-label-large text-inverse-on-surface opacity-0 transition-opacity",
         centerClass(vertical),
         vertical ? "left-full ml-3" : "bottom-full mb-3",
-        peer,
+        active ? active === edge && "opacity-100" : peer,
       )}
       style={{insetInlineStart: position(pct)}}>
       <span className="relative flex items-center gap-0.5 [writing-mode:horizontal-tb] [direction:ltr]">
-        {value}
+        {val[edge]}
         {tooltipChildren}
       </span>
     </span>
   );
 
-  const handle = (pct: number, peer: string) => (
+  const handle = (edge: "min" | "max", pct: number, peer: string) => (
     <span
       aria-hidden
       className={cn(
         "pointer-events-none absolute [inline-size:4px] rounded-full transition-[inline-size] duration-100 ease-emphasized",
         centerClass(vertical),
         disabled ? "bg-on-surface/38" : "bg-primary",
+        active === edge && !disabled && "[inline-size:2px]",
         peer,
       )}
       style={{insetInlineStart: position(pct), blockSize: sz.handle}}
@@ -141,11 +144,12 @@ function SliderDual({
       />
       <input
         aria-orientation={vertical ? "vertical" : undefined}
+        {...touchProps("min")}
         aria-label={`${l.label} ${l.minimum}`}
         className={cn(
           vertical && "[writing-mode:vertical-lr] [direction:rtl]",
           "peer/min z-10 opacity-0",
-          thumbInteractive,
+          rangeInput,
         )}
         disabled={disabled}
         max={max}
@@ -158,14 +162,23 @@ function SliderDual({
         type="range"
         value={val.min}
       />
+      {/* Keep both native tracks full-length. Only the upper input's hit
+          area is clipped, so taps reach the closer handle without dragging. */}
       <input
         aria-orientation={vertical ? "vertical" : undefined}
+        {...touchProps("max")}
         aria-label={`${l.label} ${l.maximum}`}
         className={cn(
           vertical && "[writing-mode:vertical-lr] [direction:rtl]",
           "peer/max z-10 opacity-0",
-          thumbInteractive,
+          rangeInput,
+          vertical
+            ? "[clip-path:inset(0_0_var(--slider-midpoint)_0)]"
+            : "[clip-path:inset(0_0_0_var(--slider-midpoint))] rtl:[clip-path:inset(0_var(--slider-midpoint)_0_0)]",
         )}
+        style={
+          {"--slider-midpoint": (minPct + maxPct) / 2 + "%"} as CSSProperties
+        }
         disabled={disabled}
         max={max}
         min={min}
@@ -179,23 +192,25 @@ function SliderDual({
       />
       {/* handles (4x44 narrowing to 2 pressed) */}
       {handle(
+        "min",
         minPct,
         "peer-active/min:[inline-size:2px] peer-focus-visible/min:outline-3 peer-focus-visible/min:outline-offset-2 peer-focus-visible/min:outline-secondary",
       )}
       {handle(
+        "max",
         maxPct,
         "peer-active/max:[inline-size:2px] peer-focus-visible/max:outline-3 peer-focus-visible/max:outline-offset-2 peer-focus-visible/max:outline-secondary",
       )}
       {showLabel && !disabled ? (
         <>
           {indicator(
+            "min",
             minPct,
-            val.min,
             "peer-hover/min:opacity-100 peer-focus-visible/min:opacity-100 peer-active/min:opacity-100",
           )}
           {indicator(
+            "max",
             maxPct,
-            val.max,
             "peer-hover/max:opacity-100 peer-focus-visible/max:opacity-100 peer-active/max:opacity-100",
           )}
         </>

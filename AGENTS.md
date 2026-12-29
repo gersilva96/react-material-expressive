@@ -1,15 +1,16 @@
-# AGENTS.md — react-material-expressive
+# AGENTS.md — Material Expressive
 
-Contributor and agent guide. The library is a pure React UI kit implementing
-**Material 3 Expressive**: presentational, framework-agnostic, with
-precompiled CSS and runtime token theming. `CLAUDE.md` is just a pointer
-(`@AGENTS.md`); this is the document to keep current.
+This guide covers the Material Expressive monorepo. Keep shared design
+decisions in the core and framework-specific behavior in each adapter.
+`CLAUDE.md` points here.
 
 ## Start here
 
-- [README.md](README.md) — consumer docs: install, quickstart, theming,
-  icons, media/link injection, i18n, exports.
-- [llms.txt](llms.txt) — LLM index of every `docs/components/*.md`.
+- [Project overview](README.md) — package map and entry points.
+- [React guide](packages/react/README.md) — npm installation, usage, themes,
+  icons, media, localization, exports and component catalog.
+- [Core guide](packages/core/README.md) — shared modules and adapter boundaries.
+- [llms.txt](llms.txt) — project index and links to React component guides.
 - [material/](material/README.md) — official family matrix and source change checks.
 - [FOUNDATIONS.md](FOUNDATIONS.md) — the authoritative M3 sources and the
   cross-cutting foundations (tokens, state layers, motion, elevation, type).
@@ -30,6 +31,9 @@ consumer entry points stable. Run npm scripts from the repository root.
   raw Tailwind theme and pure calculations for dates, carousel layout,
   navigation, sliders and progress geometry. Keep shared code independent
   of React, the DOM and other runtime packages. Test it in Node.
+- Keep carousel snap positions and crop interpolation in the core. React
+  applies transforms and clip paths to fixed-size media. Use the same
+  geometry for native scroll timelines and the scroll-event fallback.
 - Declare explicit subpaths in `packages/core/package.json`. npm links
   `@material-expressive/core` locally. Adapters import individual subpaths,
   bundle the code and types, and compile the shared CSS with their own
@@ -133,7 +137,8 @@ still come from `styles.css`).
   Export the `XLabels` type from the barrel and document it.
 - **Accessibility is owned by the component** (see below).
 - **Expressive-only**: variants the spec marks "no longer recommended" are not
-  shipped (see README + FOUNDATIONS).
+  shipped (see the [React guide](packages/react/README.md#expressive-only)
+  and [foundations](FOUNDATIONS.md#expressive-only)).
 
 ## Accessibility
 
@@ -164,10 +169,15 @@ Library + jest-axe; jsdom can't check contrast — that's verified visually).
 
 ## Documentation alongside changes
 
-Any change must update: this file (if conventions/architecture change), the
-touched `docs/components/*.md` (API, variants, gotchas, accepted gaps), and —
-when adding/renaming/removing a component — `llms.txt` and the README catalog.
-Never land a behavior change leaving docs that say otherwise.
+- Keep the root README focused on Material Expressive. Link each supported
+  workspace to its own tracked README. Give each framework its own installation
+  instructions, examples and catalog. List only available packages.
+- Update this guide when conventions or architecture change. Update the
+  [core guide](packages/core/README.md) when shared modules change.
+- Document React API and behavior in `docs/components/*.md`. Keep
+  `packages/react/README.md` and `llms.txt` in sync when adding, renaming
+  or removing component guides. Keep component links in the index relative
+  to the repository root so they also work in the npm archive.
 
 ## Commands
 
@@ -209,11 +219,13 @@ breaking change is planned.
   and run `npm run test:package` after every build. `scripts/copy-themes.mjs`
   copies the shared raw `theme.css` and stamps `"use client"` at byte 0 of
   both JavaScript entries.
-- Keep `README.md`, `LICENSE`, `CHANGELOG.md`, `llms.txt` and `docs/components/*.md`
-  at the repository root. The build copies them into the workspace using
-  `packages/react/scripts/copy-docs.mjs`. Those copies are ignored and cleaned
-  on each build. Never edit or commit them. `scripts/audit-material.mjs`
-  remains at the root next to the canonical `material/` and `docs/` trees.
+- npm ships the tracked `packages/react/README.md`. Never clean, generate,
+  ignore or overwrite it. Exclude its examples from the Tailwind scan.
+  The build copies only the root `LICENSE`, `CHANGELOG.md`, `llms.txt` and
+  `docs/components/*.md` into the React workspace. Those copies are ignored
+  and cleaned on each build. Edit the originals at the repository root.
+  Keep `scripts/audit-material.mjs` next to the canonical `material/` and
+  `docs/` trees.
 - Always select the React workspace when packing. For a local archive use
   `npm pack --workspace=react-material-expressive --pack-destination <directory>`.
   The workspace's `prepack` rebuilds the distribution and documentation.
@@ -265,8 +277,10 @@ Prepare each React release on a short branch after the feature PRs are green.
    It cannot publish to npm. If the API changed, update the React demo and
    Storybook together in a separate change.
 
-The npm trusted publisher for `gersilva96/react-material-expressive` must
-allow staging from `release.yml`. Use the Node version in `.nvmrc` and npm
+The npm trusted publisher for `react-material-expressive` must allow only
+staging from `gersilva96/material-expressive` and `release.yml`. Keep direct
+publication and dist-tag management disabled.
+Use the Node version in `.nvmrc` and npm
 11.15.0 or newer for [staged publishing](https://docs.npmjs.com/staged-publishing/).
 Keep npm credentials out of GitHub. Other adapters need distinct release flows.
 

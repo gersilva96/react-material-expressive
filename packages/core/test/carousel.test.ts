@@ -34,3 +34,31 @@ describe("Carousel snap geometry", () => {
     },
   );
 });
+
+it.each(["multi-browse", "hero", "centered-hero"] as const)(
+  "keeps %s scroll keyframes aligned with the fallback in both directions",
+  (layout) => {
+    const grid = carouselGrid(layout, 12, 850, 400);
+    for (let i = 0; i < 12; i++) {
+      const stops = grid.stops(i);
+      expect(stops[0].progress).toBe(0);
+      expect(stops.at(-1)?.progress).toBe(1);
+      for (let j = 1; j < stops.length; j++) {
+        const start = stops[j - 1];
+        const end = stops[j];
+        const x = ((start.progress + end.progress) / 2) * grid.distance;
+        const tile = grid.frame(-x)(i);
+        expect(tile.size).toBeCloseTo((start.size + end.size) / 2);
+        if (tile.size) {
+          expect(tile.offset).toBeCloseTo((start.offset + end.offset) / 2);
+          expect(tile.crop).toBeCloseTo((start.crop + end.crop) / 2);
+        }
+      }
+    }
+  },
+);
+
+it("keeps the number of keyframes per slide bounded for long lists", () => {
+  const grid = carouselGrid("multi-browse", 1000, 360, 400);
+  expect(grid.stops(500).length).toBeLessThanOrEqual(10);
+});
