@@ -1,19 +1,12 @@
 import {PointerEvent, Ref} from "react";
 import {cn} from "../../utils/helpers";
 
-const DIAL = 256;
-const CENTER = DIAL / 2;
-const RADIUS = 101;
-const INNER_RADIUS = 60;
-
-function point(angle: number, inner: boolean) {
-  const rad = ((angle - 90) * Math.PI) / 180;
-  const radius = inner ? INNER_RADIUS : RADIUS;
-  return {
-    x: CENTER + radius * Math.cos(rad),
-    y: CENTER + radius * Math.sin(rad),
-  };
-}
+import {
+  CENTER,
+  DIAL,
+  clockDial,
+  formatTimePart,
+} from "@material-expressive/core/time";
 
 interface ClockDialProps {
   field: "hour" | "minute";
@@ -38,38 +31,28 @@ export function ClockDial({
   value,
 }: ClockDialProps) {
   const hours = field === "hour";
-  const twoRings = hours && hourCycle === 24;
-  const min = hours && !twoRings ? 1 : 0;
-  const count = hours ? hourCycle : 60;
-  const angle = (n: number) => (hours ? (n % 12) * 30 : n * 6);
-  const position = (n: number) => point(angle(n), twoRings && n >= 12);
-  const handle = position(value);
+  const dial = clockDial(field, hourCycle);
+  const handle = dial.position(value);
 
   const updateFromPointer = (event: PointerEvent<HTMLDivElement>) => {
     const bounds = event.currentTarget.getBoundingClientRect();
     if (!bounds.width || !bounds.height) return;
-    const x = ((event.clientX - bounds.left) * DIAL) / bounds.width - CENTER;
-    const y = ((event.clientY - bounds.top) * DIAL) / bounds.height - CENTER;
-    const degrees = ((Math.atan2(y, x) * 180) / Math.PI + 450) % 360;
-    if (!hours) {
-      onChange(Math.round(degrees / 6) % 60);
-      return;
-    }
-    const hour = Math.round(degrees / 30) % 12;
-    const inner = Math.hypot(x, y) < (INNER_RADIUS + RADIUS) / 2;
-    onChange(twoRings ? hour + (inner ? 12 : 0) : hour || 12);
+    onChange(
+      dial.at(
+        ((event.clientX - bounds.left) * DIAL) / bounds.width,
+        ((event.clientY - bounds.top) * DIAL) / bounds.height,
+      ),
+    );
   };
 
   return (
     <div
       aria-label={label}
-      aria-valuemax={min + count - 1}
-      aria-valuemin={min}
+      aria-valuemax={dial.max}
+      aria-valuemin={dial.min}
       aria-valuenow={value}
       aria-valuetext={
-        hours && !twoRings
-          ? `${value} ${period}`
-          : String(value).padStart(2, "0")
+        hours && hourCycle === 12 ? `${value} ${period}` : formatTimePart(value)
       }
       className="relative mx-auto shrink-0 cursor-pointer touch-none rounded-full bg-surface-container-lowest outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-secondary"
       onKeyDown={(event) => {
@@ -80,7 +63,7 @@ export function ClockDial({
             event.key,
           )
         ) {
-          onChange(min + ((value - min + step + count) % count));
+          onChange(dial.step(value, step));
         } else if (event.key === "Enter" || event.key === " ") {
           onSelect();
         } else return;
@@ -130,9 +113,8 @@ export function ClockDial({
           r={24}
         />
       </svg>
-      {Array.from({length: twoRings ? 24 : 12}, (_, i) => {
-        const n = hours ? min + i : i * 5;
-        const p = position(n);
+      {dial.marks.map((n) => {
+        const p = dial.position(n);
         return (
           <span
             aria-hidden
@@ -142,7 +124,7 @@ export function ClockDial({
             )}
             key={n}
             style={{left: p.x, top: p.y}}>
-            {hours && n !== 0 ? n : String(n).padStart(2, "0")}
+            {hours && n !== 0 ? n : formatTimePart(n)}
           </span>
         );
       })}

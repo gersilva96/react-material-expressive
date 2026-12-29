@@ -1,4 +1,10 @@
 import {ReactNode, useId, useRef, useState} from "react";
+import {
+  displayHour,
+  hourOfDay,
+  timeValues,
+  formatTimePart as format,
+} from "@material-expressive/core/time";
 import {cn} from "../../utils/helpers";
 import {useControlled} from "../../utils/_useControlled";
 import {useIsomorphicLayoutEffect} from "../../utils/_useIsomorphicLayoutEffect";
@@ -82,11 +88,6 @@ const clockIcon = (
   </svg>
 );
 
-const HOURS_12 = Array.from({length: 12}, (_, i) => i + 1);
-const HOURS_24 = Array.from({length: 24}, (_, i) => i);
-const MINUTES = Array.from({length: 60}, (_, i) => i);
-const format = (n: number) => String(n).padStart(2, "0");
-
 function TimePicker({
   input,
   isVisible,
@@ -151,8 +152,7 @@ function Picker({
   const useDial = isModal && variant !== "scroll";
   const showDial = useDial && !input;
   const horizontal = showDial && orientation === "horizontal";
-  const pm = time.hours >= 12;
-  const hour = hourCycle === 24 ? time.hours : time.hours % 12 || 12;
+  const {hour, pm} = displayHour(time.hours, hourCycle);
   const invalid = hourError || minuteError;
 
   // The shared Dialog focus trap looks for [autofocus] before focusing its panel.
@@ -177,7 +177,7 @@ function Picker({
     onChange?.(next);
   };
   const setHour = (n: number) =>
-    update({...time, hours: hourCycle === 24 ? n : (n % 12) + (pm ? 12 : 0)});
+    update({...time, hours: hourOfDay(n, hourCycle, pm)});
   const setMinute = (n: number) => update({...time, minutes: n});
   const confirm = () => {
     if (!modal || invalid) return;
@@ -197,7 +197,7 @@ function Picker({
       label: l[type],
       onChange: isHour ? setHour : setMinute,
       value: isHour ? hour : time.minutes,
-      values: isHour ? (hourCycle === 12 ? HOURS_12 : HOURS_24) : MINUTES,
+      values: timeValues(type, hourCycle),
     };
     if (input)
       return (
@@ -323,7 +323,7 @@ function Picker({
                     onChange={() =>
                       update({
                         ...time,
-                        hours: (time.hours % 12) + (isPm ? 12 : 0),
+                        hours: hourOfDay(time.hours, 12, isPm),
                       })
                     }
                     type="radio"

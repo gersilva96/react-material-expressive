@@ -134,6 +134,8 @@ still come from `styles.css`).
   TimePicker share the wheel and direct-entry primitives in `scroll-field/_Field`.
   Use `core/scroll-field` for row movement and typed matching. Keep scroll
   events, timers, text selection and DOM updates in the adapter.
+  TimePicker maps pointer coordinates into the shared `core/time` dial and
+  keeps the public value in 24-hour time across display modes.
 - **Icons** are always `ReactNode` props; zero icon libraries. Item icons sit
   in a fixed 24×24 box.
 - **Images/links**: no Image/Link components. Media is injectable with
