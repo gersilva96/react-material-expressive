@@ -6,7 +6,11 @@ import {DateInput, calendarIcon, editIcon} from "./_DateInput";
 import {Dialog} from "../dialogs/Dialog";
 import {DialogContext} from "../dialogs/_context";
 import {Calendar, type CalendarLabels} from "./_Calendar";
-import {formatHeadline, isBefore} from "@material-expressive/core/dates";
+import {
+  formatHeadline,
+  isBefore,
+  selectRangeDay,
+} from "@material-expressive/core/dates";
 
 export type DateRange = [Date | null, Date | null];
 
@@ -110,19 +114,9 @@ function DateRangeBody({
   }, [setLabelled]);
 
   const select = (d: Date) => {
-    // No start, or a complete range exists → begin a new range.
-    if (!start || (start && end)) {
-      setStart(d);
-      setEnd(null);
-      return;
-    }
-    // Have a start, picking the end.
-    if (isBefore(d, start)) {
-      setStart(d);
-      setEnd(null);
-    } else {
-      setEnd(d);
-    }
+    const [nextStart, nextEnd] = selectRangeDay(start, end, d);
+    setStart(nextStart);
+    setEnd(nextEnd);
   };
 
   const headline =

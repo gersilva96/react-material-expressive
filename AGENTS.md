@@ -31,6 +31,9 @@ consumer entry points stable. Run npm scripts from the repository root.
   raw Tailwind theme and pure calculations for dates, carousel layout,
   navigation, sliders and progress geometry. Keep shared code independent
   of React, the DOM and other runtime packages. Test it in Node.
+- Use core dates for calendar navigation, range selection and cell limits.
+  Keep invalid text drafts and focus in the adapter. Pass plain dimensions to
+  core popover placement and render shared progress paths with adapter markup.
 - Keep slider geometry in logical percentages. Adapters apply native range
   inputs, orientation, touch feedback and CSS clipping to the shared layout.
 - Keep carousel snap positions and crop interpolation in the core. React

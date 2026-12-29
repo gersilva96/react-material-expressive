@@ -13,13 +13,15 @@ development. Applications install a framework package such as
 | [`styles.css`](src/styles.css)                  | Runtime tokens for light and dark themes, component styles, motion and reduced motion |
 | [`theme.css`](src/theme.css)                    | Tailwind v4 mappings from utility names to Material tokens                            |
 | [`carousel`](src/carousel.ts)                   | Tile geometry and interpolation during scrolling                                      |
-| [`dates`](src/dates.ts)                         | Calendar grids, date boundaries, localized formatting and parsing                     |
+| [`dates`](src/dates.ts)                         | Calendar grids, cursor movement, range transitions, boundaries and local formats      |
 | [`navigation`](src/navigation.ts)               | Active routes and explicit selection overrides                                        |
 | [`sliders`](src/sliders.ts)                     | Sizes, logical geometry, stop placement and range constraints                         |
 | [`shapes`](src/shapes.ts)                       | Radial outlines, SVG paths and perimeter calculations                                 |
 | [`options`](src/options.ts)                     | Enabled option lookup, initial highlight and wrapping movement                        |
 | [`scroll-field`](src/scroll-field.ts)           | Wheel positions, loop boundaries, row scaling and direct input matching               |
 | [`time`](src/time.ts)                           | Hour cycles, period conversion, dial geometry and keyboard steps                      |
+| [`popover`](src/popover.ts)                     | Overlay placement, size limits, alignment and flipping from measured rectangles       |
+| [`progress`](src/progress.ts)                   | Linear and circular progress geometry, gaps, wave paths and phases                    |
 | [`loading-indicator`](src/loading-indicator.ts) | Generated SVG keyframes and timing data                                               |
 
 ## Integrating a framework

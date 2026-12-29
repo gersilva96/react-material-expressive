@@ -2,10 +2,16 @@ import {KeyboardEvent, useMemo, useRef, useState} from "react";
 import {useIsomorphicLayoutEffect} from "../../utils/_useIsomorphicLayoutEffect";
 import {cn} from "../../utils/helpers";
 import {
-  addMonths,
-  buildMonthMatrix,
+  type CalendarView as View,
+  calendarColumns,
+  calendarCells,
+  calendarDisabled,
+  moveCalendar,
+  shiftMonth,
+  monthWindow,
+  monthGrids,
+  MONTH_BUFFER,
   clampDate,
-  daysInMonth,
   formatMonthYear,
   isSameDay,
   isWithin,
@@ -60,16 +66,6 @@ const chevron = (d: "left" | "right" | "down") => (
   </svg>
 );
 
-type View = "day" | "month" | "year";
-
-function shiftMonth(date: Date, count: number) {
-  const next = addMonths(date, count);
-  next.setDate(
-    Math.min(date.getDate(), daysInMonth(next.getFullYear(), next.getMonth())),
-  );
-  return next;
-}
-
 // The cursor drives the roving tab stop, independently of the committed selection.
 function Calendar({
   focusOnMount = false,
@@ -95,37 +91,15 @@ function Calendar({
   const active = clampDate(cursor, min, max);
   const month = active.getMonth(),
     year = active.getFullYear();
-  const firstYear = Math.floor(year / 24) * 24;
   const days = view === "day";
   const months = view === "month";
-  const columns = days ? 7 : 3;
+  const columns = calendarColumns(view);
   const scrolling = days && scrollMonths;
   const scrollFocus = useRef(false);
   const previousFirst = useRef<number | null>(null);
-  const monthIndex = (date: Date) => date.getFullYear() * 12 + date.getMonth();
-  const currentMonth = monthIndex(active);
-  const first = Math.max(currentMonth - 3, min ? monthIndex(min) : -Infinity);
-  const last = Math.min(currentMonth + 3, max ? monthIndex(max) : Infinity);
+  const {first, currentMonth, last} = monthWindow(active, min, max);
   const visibleMonths = useMemo(
-    () =>
-      Array.from(
-        {length: scrolling ? Math.max(0, last - first + 1) : 0},
-        (_, i) => {
-          const date = new Date(
-            Math.floor((first + i) / 12),
-            (first + i) % 12,
-            1,
-          );
-          return {
-            date,
-            cells: buildMonthMatrix(
-              date.getFullYear(),
-              date.getMonth(),
-              weekStartsOn,
-            ),
-          };
-        },
-      ),
+    () => (scrolling ? monthGrids(first, last, weekStartsOn) : []),
     [scrolling, first, last, weekStartsOn],
   );
   const dayFormat = useMemo(
@@ -141,15 +115,10 @@ function Calendar({
   );
   const monthLabel = labels?.selectMonth ?? "Select month";
   const yearLabel = labels?.selectYear ?? "Select year";
-  const fields = useMemo(() => {
-    if (scrolling) return [];
-    if (view === "day") return buildMonthMatrix(year, month, weekStartsOn);
-    return Array.from({length: view === "month" ? 12 : 24}, (_, i) =>
-      view === "month"
-        ? new Date(year, i, 1)
-        : new Date(firstYear + i, month, 1),
-    );
-  }, [view, year, month, weekStartsOn, firstYear, scrolling]);
+  const fields = useMemo(
+    () => (scrolling ? [] : calendarCells(view, year, month, weekStartsOn)),
+    [view, year, month, weekStartsOn, scrolling],
+  );
   const weekdays = weekdayLabels(weekStartsOn, locale);
   const monthFormat = new Intl.DateTimeFormat(locale, {
     month: "long",
@@ -168,7 +137,7 @@ function Calendar({
     if (scrolling && root) {
       const height = monthHeight();
       const before = previousFirst.current;
-      if (before === null || Math.abs(before - first) > 3) {
+      if (before === null || Math.abs(before - first) > MONTH_BUFFER) {
         root.scrollTop = (currentMonth - first) * height;
       } else if (before !== first) {
         root.scrollTop += (before - first) * height;
@@ -220,52 +189,11 @@ function Calendar({
       return;
     }
     if (!grid.current?.contains(event.target as Node)) return;
-    let delta: number;
-    const sign =
-      getComputedStyle(event.currentTarget).direction === "rtl" ? -1 : 1;
-    switch (event.key) {
-      case "ArrowRight":
-        delta = sign;
-        break;
-      case "ArrowLeft":
-        delta = -sign;
-        break;
-      case "ArrowUp":
-        delta = -columns;
-        break;
-      case "ArrowDown":
-        delta = columns;
-        break;
-      case "Home":
-        delta = days
-          ? 1 - active.getDate()
-          : months
-            ? -month
-            : firstYear - year;
-        break;
-      case "End":
-        delta = days
-          ? daysInMonth(year, month) - active.getDate()
-          : months
-            ? 11 - month
-            : firstYear + 23 - year;
-        break;
-      case "PageUp":
-      case "PageDown": {
-        const step = days ? (event.shiftKey ? 12 : 1) : months ? 12 : 24 * 12;
-        event.preventDefault();
-        navigate(shiftMonth(active, event.key === "PageDown" ? step : -step));
-        return;
-      }
-      default:
-        return;
-    }
+    const rtl = getComputedStyle(event.currentTarget).direction === "rtl";
+    const next = moveCalendar(active, view, event.key, event.shiftKey, rtl);
+    if (!next) return;
     event.preventDefault();
-    navigate(
-      days
-        ? new Date(year, month, active.getDate() + delta)
-        : shiftMonth(active, months ? delta : delta * 12),
-    );
+    navigate(next);
   };
   const toggle = (target: View) =>
     navigate(active, view === target ? "day" : target);
@@ -273,12 +201,7 @@ function Calendar({
     if (!d) return <div key={i} role="gridcell" className="h-12" />;
     const y = d.getFullYear(),
       m = d.getMonth();
-    const first = days ? d : new Date(y, months ? m : 0, 1);
-    const last = days ? d : new Date(y, months ? m + 1 : 12, 0);
-    const disabled = !!(
-      (minDay && last < minDay) ||
-      (maxDay && first > maxDay)
-    );
+    const disabled = calendarDisabled(d, view, minDay, maxDay);
     const current = days
       ? isSameDay(d, active)
       : months

@@ -9,6 +9,8 @@
     "./loading-indicator": "./src/loading-indicator.ts",
     "./navigation": "./src/navigation.ts",
     "./options": "./src/options.ts",
+    "./popover": "./src/popover.ts",
+    "./progress": "./src/progress.ts",
     "./scroll-field": "./src/scroll-field.ts",
     "./shapes": "./src/shapes.ts",
     "./sliders": "./src/sliders.ts",
