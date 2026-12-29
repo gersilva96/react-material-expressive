@@ -50,8 +50,13 @@ export interface SliderDualProps {
   value?: SliderDualValue;
 }
 
-// Round only the computed boundary. The other handle may have a finer
-// precision than the step, for example a 0.1 grid starting at 0.05.
+// Shift decimal exponents before doing arithmetic. Multiplying by a power
+// of ten can itself introduce rounding at fine step sizes.
+function shiftDecimal(value: number, places: number) {
+  const [coefficient, exponent = "0"] = String(value).split("e");
+  return Number(coefficient + "e" + (Number(exponent) + places));
+}
+
 function decimalPlaces(value: number) {
   const [coefficient, exponent = "0"] = String(value).split("e");
   return Math.max(
@@ -60,12 +65,26 @@ function decimalPlaces(value: number) {
   );
 }
 
-function stepFrom(value: number, delta: number) {
-  const precision = Math.max(decimalPlaces(value), decimalPlaces(delta));
-  const next = value + delta;
-  return precision > 0 && precision <= 100
-    ? Number(next.toFixed(precision))
-    : next;
+function stepFrom(value: number, delta: number, origin: number) {
+  if (Number.isInteger(delta) && Number.isInteger(value)) return value + delta;
+  let precision = Math.max(decimalPlaces(origin), decimalPlaces(delta));
+  let units = shiftDecimal(value, precision);
+  const rounded = Math.round(units);
+  // Ignore floating point noise on the grid, but retain genuinely finer
+  // precision on a controlled handle (including a non-aligned maximum).
+  if (Math.abs(units - rounded) <= Number.EPSILON * Math.abs(units))
+    units = rounded;
+  else {
+    precision = Math.max(precision, decimalPlaces(value));
+    units = shiftDecimal(value, precision);
+  }
+  const step = shiftDecimal(delta, precision);
+  const next = units + step;
+  return Number.isSafeInteger(units) &&
+    Number.isSafeInteger(step) &&
+    Number.isSafeInteger(next)
+    ? shiftDecimal(next, -precision)
+    : value + delta;
 }
 
 const rangeInput =
@@ -175,7 +194,7 @@ function SliderDual({
         onChange={(event) => {
           const next = Math.min(
             Number(event.target.value),
-            stepFrom(val.max, -stepSize),
+            stepFrom(val.max, -stepSize, min),
           );
           update({...val, min: next});
         }}
@@ -206,7 +225,7 @@ function SliderDual({
         onChange={(event) => {
           const next = Math.max(
             Number(event.target.value),
-            stepFrom(val.min, stepSize),
+            stepFrom(val.min, stepSize, min),
           );
           update({...val, max: next});
         }}
