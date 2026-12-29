@@ -10,6 +10,11 @@ what to adjust when upgrading.
 
 ## [Unreleased]
 
+### Added
+
+- Check the accessibility of every top-level React export in isolation and
+  exercise open menus, listboxes and search results in the test suite.
+
 ### Changed
 
 - Update repository links to [Material Expressive](https://github.com/gersilva96/material-expressive).
