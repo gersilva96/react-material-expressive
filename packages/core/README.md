@@ -19,6 +19,7 @@ development. Applications install a framework package such as
 | [`shapes`](src/shapes.ts)                       | Radial outlines, SVG paths and perimeter calculations                                 |
 | [`options`](src/options.ts)                     | Enabled option lookup, initial highlight and wrapping movement                        |
 | [`scroll-field`](src/scroll-field.ts)           | Wheel positions, loop boundaries, row scaling and direct input matching               |
+| [`time`](src/time.ts)                           | Hour cycles, period conversion, dial geometry and keyboard steps                      |
 | [`loading-indicator`](src/loading-indicator.ts) | Generated SVG keyframes and timing data                                               |
 
 ## Integrating a framework
