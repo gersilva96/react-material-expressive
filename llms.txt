@@ -1,26 +1,25 @@
-# react-material-expressive
+# Material Expressive
 
-> React component system implementing Material 3 Expressive. Framework-
-> agnostic (native <img>/<a> + media injection), precompiled CSS (no
-> Tailwind setup needed), runtime theming via official --md-sys-* tokens,
-> React >= 19 (ESM + CJS + types, "use client" embedded). Single root
-> export (react-material-expressive) plus the precompiled ./styles.css
-> and the raw ./theme.css Tailwind partial (only to extend with your own
-> Tailwind v4). Links below are relative to this file (the package bundles
-> `docs/` alongside it).
+> Community implementation of Material 3 Expressive for the web.
+> React is the available framework package. The shared core supplies
+> styles, motion and pure calculations. Applications install the React
+> package, which includes the core.
 
 ## Start here
 
-- [README](README.md) — install, quickstart, theming, icons, media/link
-  injection, i18n (per-component `labels` prop, English defaults only;
-  `locale` for Intl formatting), exports.
-- [FOUNDATIONS](https://github.com/gersilva96/react-material-expressive/blob/main/FOUNDATIONS.md) — authoritative M3 sources and the
-  cross-cutting foundations: tokens, state layers, motion, elevation, the type
-  scale, and the documented `--md-sys-z-*` overlay stacking scale.
-- [CHANGELOG](CHANGELOG.md) — per-release history; each breaking change carries
-  a migration note (SemVer: breaking → major, additive → minor, fix → patch).
+- [Project overview](https://github.com/gersilva96/react-material-expressive#readme) — packages and repository layout.
+- [React guide](https://github.com/gersilva96/react-material-expressive/blob/main/packages/react/README.md) — installation, examples, theming, localization and exports.
+- [Shared core](https://github.com/gersilva96/react-material-expressive/blob/main/packages/core/README.md) — internal modules, tokens and framework integration.
+- [Foundations](https://github.com/gersilva96/react-material-expressive/blob/main/FOUNDATIONS.md) — Material sources, tokens, motion, state layers and stacking order.
+- [React changelog](CHANGELOG.md) — releases and migration notes.
 
-## Component docs (API, props, variants, examples, gotchas)
+## React component docs
+
+Use `react-material-expressive` with React 19 or later. Import
+`react-material-expressive/styles.css` once. The package also exports
+`theme.css` for Tailwind v4 and this index as `react-material-expressive/llms.txt`.
+The installed package contains the React guide in `README.md`. The component
+links below resolve from both the repository root and the installed package.
 
 ### Actions
 - [Button](docs/components/Button.md) — M3 Expressive button; sizes xs–xl, variants, optional toggle.

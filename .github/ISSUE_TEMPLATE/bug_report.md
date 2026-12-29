@@ -24,9 +24,9 @@ Steps, a code snippet, or ideally a minimal sandbox:
 
 ## Environment
 
-- `react-material-expressive` version:
-- React version:
-- Framework (Next.js / Vite / …) and version:
+- Package and version (e.g. `react-material-expressive`):
+- Framework and version (e.g. React):
+- Application framework or build tool and version (e.g. Next.js or Vite):
 - Browser / OS:
 
 ## Accessibility (if relevant)
