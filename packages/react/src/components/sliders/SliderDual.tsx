@@ -50,6 +50,24 @@ export interface SliderDualProps {
   value?: SliderDualValue;
 }
 
+// Round only the computed boundary. The other handle may have a finer
+// precision than the step, for example a 0.1 grid starting at 0.05.
+function decimalPlaces(value: number) {
+  const [coefficient, exponent = "0"] = String(value).split("e");
+  return Math.max(
+    0,
+    (coefficient.split(".")[1]?.length ?? 0) - Number(exponent),
+  );
+}
+
+function stepFrom(value: number, delta: number) {
+  const precision = Math.max(decimalPlaces(value), decimalPlaces(delta));
+  const next = value + delta;
+  return precision > 0 && precision <= 100
+    ? Number(next.toFixed(precision))
+    : next;
+}
+
 const rangeInput =
   "absolute inset-0 size-full cursor-pointer appearance-none bg-transparent disabled:cursor-not-allowed " +
   "[&::-webkit-slider-thumb]:size-11 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full " +
@@ -155,7 +173,10 @@ function SliderDual({
         max={max}
         min={min}
         onChange={(event) => {
-          const next = Math.min(Number(event.target.value), val.max - stepSize);
+          const next = Math.min(
+            Number(event.target.value),
+            stepFrom(val.max, -stepSize),
+          );
           update({...val, min: next});
         }}
         step={step}
@@ -183,7 +204,10 @@ function SliderDual({
         max={max}
         min={min}
         onChange={(event) => {
-          const next = Math.max(Number(event.target.value), val.min + stepSize);
+          const next = Math.max(
+            Number(event.target.value),
+            stepFrom(val.min, stepSize),
+          );
           update({...val, max: next});
         }}
         step={step}

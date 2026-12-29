@@ -115,3 +115,62 @@ it("leaves the track tappable and splits the native ranges halfway between handl
   expect(upper.style.getPropertyValue("--slider-midpoint")).toBe("60%");
   expect(upper).toHaveClass("[clip-path:inset(0_0_var(--slider-midpoint)_0)]");
 });
+
+it.each([
+  {
+    index: 0,
+    min: 0,
+    low: 0.1,
+    high: 0.3,
+    step: 0.1,
+    request: 0.5,
+    expected: 0.2,
+  },
+  {
+    index: 1,
+    min: 0,
+    low: 0.2,
+    high: 0.6,
+    step: 0.1,
+    request: 0.1,
+    expected: 0.3,
+  },
+  {
+    index: 1,
+    min: -1.05,
+    low: -0.35,
+    high: 0.15,
+    step: 0.1,
+    request: -0.55,
+    expected: -0.25,
+  },
+  {
+    index: 0,
+    min: 0,
+    low: 1e-7,
+    high: 5e-7,
+    step: 1e-7,
+    request: 9e-7,
+    expected: 4e-7,
+  },
+])(
+  "keeps one decimal step between handles at $low and $high",
+  ({index, min, low, high, step, request, expected}) => {
+    const onChange = vi.fn();
+    render(
+      <SliderDual
+        min={min}
+        max={1}
+        step={step}
+        defaultValue={{min: low, max: high}}
+        onChange={onChange}
+      />,
+    );
+    const handle = screen.getAllByRole("slider")[index];
+    fireEvent.change(handle, {target: {value: String(request)}});
+    expect(onChange).toHaveBeenCalledWith(
+      index === 0 ? {min: expected, max: high} : {min: low, max: expected},
+    );
+    expect(handle).toHaveValue(String(expected));
+  },
+);

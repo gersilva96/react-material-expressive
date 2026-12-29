@@ -80,7 +80,8 @@ interface SliderDualLabels {
 ## Gotchas
 
 - `Slider.onChange` receives a plain number; `SliderDual.onChange` a
-  `{min, max}` pair (handles clamp to ±1 step of each other).
+  `{min, max}` pair (handles clamp to ±1 step of each other). Decimal steps preserve the precision
+  of the step and the opposite handle when clamping.
 - Touch shows the value for the active handle until release or cancellation.
   The bubble is decorative. The native range input exposes the current value
   even with `showLabel={false}`.
