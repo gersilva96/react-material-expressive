@@ -10,6 +10,8 @@ what to adjust when upgrading.
 
 ## [Unreleased]
 
+## [2.1.2] - 2026-12-29
+
 ### Fixed
 
 - Match carousel drag distance to tile spacing and keep content centered as tiles resize.
@@ -236,7 +238,8 @@ baseline).
 - React 19+, **ESM + CJS** builds and **TypeScript** types, plus
   machine-readable per-component docs and an LLM index.
 
-[Unreleased]: https://github.com/gersilva96/material-expressive/compare/v2.1.1...HEAD
+[Unreleased]: https://github.com/gersilva96/material-expressive/compare/v2.1.2...HEAD
+[2.1.2]: https://github.com/gersilva96/material-expressive/compare/v2.1.1...v2.1.2
 [2.1.1]: https://github.com/gersilva96/material-expressive/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/gersilva96/material-expressive/compare/v2.0.1...v2.1.0
 [2.0.1]: https://github.com/gersilva96/material-expressive/compare/v2.0.0...v2.0.1
