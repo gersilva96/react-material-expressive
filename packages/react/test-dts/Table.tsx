@@ -1,4 +1,11 @@
-import {Table, type TextContainerProps} from "react-material-expressive";
+import {
+  Table,
+  type TableLabels,
+  type TextContainerProps,
+} from "react-material-expressive";
+
+const labels: TableLabels = {scrollArea: "Scrollable projects"};
+export const table = <Table labels={labels} aria-label="Projects" />;
 
 const props: TextContainerProps = {data: "Pending", width: "w-64"};
 

@@ -129,6 +129,9 @@ Interactive components own their semantics — don't push this onto consumers:
   name (its content, a `labels` value, or a forwarded `aria-label`).
 - **Keyboard**: composite widgets (tabs, sliders, dial) are arrow-key
   operable; Escape dismisses overlays and tooltips.
+- **Tables**: only a wrapper with overflowing content gets a named, visible
+  keyboard focus stop. Observe both the wrapper and the native table for
+  size changes. Preserve the table ref, its name and native key handling.
 - **Motion**: decorative infinite animations are gated under
   `prefers-reduced-motion`; essential motion (loading) is exempt.
 
