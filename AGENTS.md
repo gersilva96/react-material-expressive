@@ -110,7 +110,8 @@ still come from `styles.css`).
   positioning for vertical scroll tracking where available. Keep
   `_usePopoverPosition` for flipping, sizing and fallback coordinates.
   Host fixed navigation belongs on the sticky layer. In full-screen search,
-  fit the dialog to the visual viewport while editing and scroll only results.
+  keep the dialog fixed to all four edges. Fit only its content to the visual
+  viewport while editing and scroll only results. Keep the input mounted.
   Back and selection return focus to the non-editable bar via the trap's
   optional return target. Escape restores the input.
 - **Shared fields**: filled and outlined text controls, Select and Combobox

@@ -253,7 +253,7 @@ it("links the portaled panel to its own field when CSS anchoring is available", 
   }
 });
 
-it("fits full-screen results above the keyboard and releases the viewport on close", async () => {
+it("keeps the dialog edge to edge while fitting its content above the keyboard", async () => {
   const viewport = Object.assign(new EventTarget(), {
     height: 650,
     offsetTop: 0,
@@ -270,9 +270,12 @@ it("fits full-screen results above the keyboard and releases the viewport on clo
     const input = screen.getByRole("searchbox");
     await user.click(input);
     const dialog = screen.getByRole("dialog");
-    expect(dialog.style.height).toBe("650px");
-    expect(dialog).toHaveClass("overflow-hidden");
     const results = screen.getByRole("group", {name: "Search results"});
+    const content = results.parentElement!;
+    expect(dialog).toHaveClass("fixed", "inset-0", "bg-surface-container-low");
+    expect(content).not.toBe(dialog);
+    expect(content).toContainElement(input);
+    expect(content.style.height).toBe("650px");
     expect(results).toHaveClass(
       "min-h-0",
       "overflow-y-auto",
@@ -283,17 +286,20 @@ it("fits full-screen results above the keyboard and releases the viewport on clo
     viewport.dispatchEvent(new Event("resize"));
     viewport.offsetTop = 40;
     viewport.dispatchEvent(new Event("scroll"));
-    expect(dialog.style.height).toBe("276px");
-    expect(dialog.style.top).toBe("40px");
+    expect(dialog.style.height).toBe("");
+    expect(dialog.style.top).toBe("");
+    expect(content.style.height).toBe("276px");
+    expect(content.style.top).toBe("40px");
     viewport.scale = 2;
     viewport.dispatchEvent(new Event("resize"));
-    expect(dialog.style.height).toBe("");
+    expect(content.style.height).toBe("");
+    expect(content.style.top).toBe("");
     viewport.scale = 1;
     viewport.dispatchEvent(new Event("resize"));
     await user.keyboard("{Escape}");
     viewport.dispatchEvent(new Event("resize"));
-    expect(dialog.style.height).toBe("");
-    expect(dialog.style.top).toBe("");
+    expect(content.style.height).toBe("");
+    expect(content.style.top).toBe("");
     expect(input).toHaveFocus();
   } finally {
     vi.unstubAllGlobals();

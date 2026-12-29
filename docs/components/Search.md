@@ -122,9 +122,10 @@ interface SearchItemProps {
   [Back action](https://m3.material.io/components/search/guidelines) and
   result selection return focus to the bar without reopening the keyboard.
   The input stays mounted. Tab enters it again.
-- In full-screen mode only the results scroll. The field stays above the
-  list when the virtual keyboard resizes or pans the visual viewport. Without
-  VisualViewport, the dialog uses the dynamic viewport height. Pinch zoom
-  remains under browser control.
+- The full-screen surface covers the entire layout viewport, including
+  while the on-screen keyboard opens or closes. Only the field and results
+  area follow the [visual viewport](https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport).
+  The field stays above the scrollable list. Without VisualViewport, the
+  content fills the dialog. The browser retains control of pinch zoom.
 - For local themes, style the portal host or override the results classes.
   The default portal host is the closest modal or the document body.

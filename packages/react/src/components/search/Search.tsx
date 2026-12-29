@@ -76,6 +76,7 @@ function Search({
   const [active, setActive] = useState(false);
   const wrapper = useRef<HTMLDivElement>(null);
   const view = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
   const results = useRef<HTMLDivElement>(null);
   const id = useId();
   const [compact, setCompact] = useState(false);
@@ -124,14 +125,15 @@ function Search({
   useScrollLock(fullScreen);
 
   useIsomorphicLayoutEffect(() => {
-    const node = view.current;
+    const node = content.current;
     if (!fullScreen || !node) return;
     returnTarget.current = null;
     const viewport = window.visualViewport;
     if (!viewport) return;
 
-    // A soft keyboard can shrink and pan the visual viewport without
-    // resizing the fixed containing block. Leave pinch zoom to the user.
+    // The keyboard can resize or pan the visual viewport independently
+    // of the layout viewport. Fit only the content so the fixed dialog
+    // always covers the underlying page, even between resize events.
     const reset = () => {
       node.style.removeProperty("top");
       node.style.removeProperty("height");
@@ -297,57 +299,66 @@ function Search({
         tabIndex={fullScreen ? -1 : undefined}
         className={
           fullScreen
-            ? "fixed inset-x-0 top-0 z-[var(--md-sys-z-modal)] flex h-dvh flex-col overflow-hidden bg-surface-container-low p-3"
+            ? "fixed inset-0 z-[var(--md-sys-z-modal)] overflow-clip bg-surface-container-low"
             : open && mounted
               ? "relative z-[var(--md-sys-z-dropdown)]"
               : undefined
         }>
         <div
-          className="flex h-14 w-full shrink-0 items-center rounded-[28px] bg-surface-container-high focus-within:outline-2 focus-within:outline-primary"
-          onFocus={(event) => {
-            if (event.target instanceof HTMLInputElement) setActive(true);
-          }}
-          onInput={() => setActive(true)}
-          onClick={(event) => {
-            if ((event.target as Element).closest("button,a")) return;
-            const field = input();
-            if (field?.disabled) return;
-            field?.focus();
-            setActive(true);
-          }}>
-          {fullScreen && (
-            <button
-              type="button"
-              aria-label={l.back}
-              onClick={() => close("back")}
-              className="state-layer ml-1 flex size-12 shrink-0 items-center justify-center rounded-full text-on-surface-variant">
-              <svg
-                aria-hidden
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2">
-                <path d="M20 12H4m8-8-8 8 8 8" />
-              </svg>
-            </button>
-          )}
-          <SearchContext.Provider
-            value={{resultsId: open ? id : undefined, fullScreen}}>
-            {children}
-          </SearchContext.Provider>
-        </div>
-        <span className="sr-only" role="status" aria-live="polite">
-          {open ? l.results : ""}
-        </span>
-        {fullScreen
-          ? open && panel
-          : mounted &&
-            createPortal(
-              panel,
-              wrapper.current?.closest('[aria-modal="true"]') ?? document.body,
+          ref={content}
+          className={
+            fullScreen
+              ? "absolute inset-x-0 top-0 flex h-full flex-col overflow-hidden p-3"
+              : "contents"
+          }>
+          <div
+            className="flex h-14 w-full shrink-0 items-center rounded-[28px] bg-surface-container-high focus-within:outline-2 focus-within:outline-primary"
+            onFocus={(event) => {
+              if (event.target instanceof HTMLInputElement) setActive(true);
+            }}
+            onInput={() => setActive(true)}
+            onClick={(event) => {
+              if ((event.target as Element).closest("button,a")) return;
+              const field = input();
+              if (field?.disabled) return;
+              field?.focus();
+              setActive(true);
+            }}>
+            {fullScreen && (
+              <button
+                type="button"
+                aria-label={l.back}
+                onClick={() => close("back")}
+                className="state-layer ml-1 flex size-12 shrink-0 items-center justify-center rounded-full text-on-surface-variant">
+                <svg
+                  aria-hidden
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2">
+                  <path d="M20 12H4m8-8-8 8 8 8" />
+                </svg>
+              </button>
             )}
+            <SearchContext.Provider
+              value={{resultsId: open ? id : undefined, fullScreen}}>
+              {children}
+            </SearchContext.Provider>
+          </div>
+          <span className="sr-only" role="status" aria-live="polite">
+            {open ? l.results : ""}
+          </span>
+          {fullScreen
+            ? open && panel
+            : mounted &&
+              createPortal(
+                panel,
+                wrapper.current?.closest('[aria-modal="true"]') ??
+                  document.body,
+              )}
+        </div>
       </div>
     </div>
   );

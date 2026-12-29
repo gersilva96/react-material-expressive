@@ -12,7 +12,8 @@ what to adjust when upgrading.
 
 ### Fixed
 
-- Fit full-screen search to the visible area above the keyboard and end editing on Back or selection.
+- Keep full-screen search edge to edge while its contents fit above the
+  keyboard. End editing on Back or selection.
 
 ## [2.1.0] - 2026-12-28
 
