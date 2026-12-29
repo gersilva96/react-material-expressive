@@ -42,7 +42,7 @@ jobs:
       - name: Verify and pack React
         if: steps.candidate.outputs.version != ''
         run: |
-          npm ci --engine-strict
+          npm ci --engine-strict --ignore-scripts
           npm run lint
           npm run typecheck
           npm test

@@ -72,5 +72,9 @@ test("staging compares numeric version components", () => {
 test("the release workflow stages once and never approves or publishes", () => {
   const workflow = readFileSync(".github/workflows/release.yml", "utf8");
   assert.equal(workflow.match(/npm stage publish\b/g)?.length, 1);
-  assert.doesNotMatch(workflow, /npm (?:publish|stage approve|dist-tag)\b/);
+  assert.match(workflow, /npm ci --engine-strict --ignore-scripts/);
+  assert.doesNotMatch(
+    workflow,
+    /\bnpm\s+(?:--\S+\s+)*(?:publish|stage\s+approve|dist-tag)\b/,
+  );
 });
