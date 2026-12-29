@@ -10,6 +10,10 @@ what to adjust when upgrading.
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep carousel media at a fixed size and synchronize its crop with native scrolling.
+
 ## [2.1.0] - 2026-12-28
 
 ### Added

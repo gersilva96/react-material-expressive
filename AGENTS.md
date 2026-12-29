@@ -30,6 +30,9 @@ consumer entry points stable. Run npm scripts from the repository root.
   raw Tailwind theme and pure calculations for dates, carousel layout,
   navigation, sliders and progress geometry. Keep shared code independent
   of React, the DOM and other runtime packages. Test it in Node.
+- Keep carousel snap positions and crop interpolation in the core. React
+  applies transforms and clip paths to fixed-size media. Use the same
+  geometry for native scroll timelines and the scroll-event fallback.
 - Declare explicit subpaths in `packages/core/package.json`. npm links
   `@material-expressive/core` locally. Adapters import individual subpaths,
   bundle the code and types, and compile the shared CSS with their own
