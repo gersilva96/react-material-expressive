@@ -10,6 +10,10 @@ what to adjust when upgrading.
 
 ## [Unreleased]
 
+### Fixed
+
+- Include the tab divider in the row height to prevent vertical scrolling.
+
 ## [2.1.0] - 2026-12-28
 
 ### Added

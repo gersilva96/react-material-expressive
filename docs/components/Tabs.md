@@ -62,6 +62,10 @@ interface TabsPrimaryProps {
 
 ## Gotchas
 
+- The 48dp and 64dp row minimums include the 1dp divider. Tabs stretch to
+  fit the row and the focus ring sits inside each button. Only the horizontal
+  axis scrolls when the tabs exceed the available width. See the
+  [Material measurements](https://m3.material.io/components/tabs/specs).
 - Omit `content` to use the tabs as pure navigation and render panels
   yourself (wire `onChange`).
 - Primary's indicator hugs the icon+label width per M3 (it sits inside the
