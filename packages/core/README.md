@@ -18,6 +18,7 @@ development. Applications install a framework package such as
 | [`sliders`](src/sliders.ts)                     | Sizes, logical geometry, stop placement and range constraints                         |
 | [`shapes`](src/shapes.ts)                       | Radial outlines, SVG paths and perimeter calculations                                 |
 | [`options`](src/options.ts)                     | Enabled option lookup, initial highlight and wrapping movement                        |
+| [`scroll-field`](src/scroll-field.ts)           | Wheel positions, loop boundaries, row scaling and direct input matching               |
 | [`loading-indicator`](src/loading-indicator.ts) | Generated SVG keyframes and timing data                                               |
 
 ## Integrating a framework

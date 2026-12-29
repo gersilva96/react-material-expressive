@@ -1,4 +1,13 @@
 import {useEffect, useId, useMemo, useRef, useState} from "react";
+import {
+  WHEEL_ROW as ROW,
+  wheelLayout,
+  wheelIndex,
+  wheelMotion,
+  wheelScale,
+  matchField,
+  completeField,
+} from "@material-expressive/core/scroll-field";
 import {cn} from "../../utils/helpers";
 import {useIsomorphicLayoutEffect} from "../../utils/_useIsomorphicLayoutEffect";
 import {IconButton} from "../button/IconButton";
@@ -51,10 +60,6 @@ interface FieldProps<T> {
   format: (value: T) => string;
 }
 
-const ROW = 64;
-// Even a short sequence (e.g. weekdays) needs room for a fast fling.
-// Buffer whole cycles so the logical index is always physicalRow % count.
-const BUFFER_ROWS = 60;
 const IDLE_MS = 160;
 
 // Only the text moves between the 45px and 57px type scales. The native
@@ -72,7 +77,7 @@ function paintRows(list: HTMLDivElement, position: number, previous: number) {
     const row = list.children[i]?.firstElementChild as HTMLElement | undefined;
     if (!row) continue;
     const distance = Math.abs(position - i);
-    row.style.setProperty("--wheel-scale", String(1 - (12 / 57) * distance));
+    row.style.setProperty("--wheel-scale", String(wheelScale(distance)));
     row.toggleAttribute("data-active", i === Math.round(position));
   }
 }
@@ -93,9 +98,8 @@ export function Wheel<T extends number | string>({
   const field = useRef<HTMLDivElement>(null);
   const [scrolling, setScrolling] = useState(false);
   const count = values.length;
-  const offset = loop && count > 1 ? Math.ceil(BUFFER_ROWS / count) * count : 0;
   const index = Math.max(0, values.indexOf(value));
-  const center = offset + index;
+  const {offset, center, rows: rowCount} = wheelLayout(count, index, loop);
   const list = useRef<HTMLDivElement>(null);
   const position = useRef(center);
   const idle = useRef<number | undefined>(undefined);
@@ -105,7 +109,7 @@ export function Wheel<T extends number | string>({
   const rows = useMemo(
     () => (
       <div ref={list} aria-hidden>
-        {Array.from({length: count + 2 * offset}, (_, i) => (
+        {Array.from({length: rowCount}, (_, i) => (
           <div
             key={i}
             data-option={i % count}
@@ -118,7 +122,7 @@ export function Wheel<T extends number | string>({
         ))}
       </div>
     ),
-    [count, offset, values, format],
+    [count, rowCount, values, format],
   );
 
   useIsomorphicLayoutEffect(() => {
@@ -137,7 +141,7 @@ export function Wheel<T extends number | string>({
 
   const select = (option: number) => {
     settle();
-    const next = values[loop ? (option + count) % count : option];
+    const next = values[wheelIndex(option, count, loop)];
     if (next !== undefined && next !== value) onChange(next);
   };
   const numeric =
@@ -199,23 +203,20 @@ export function Wheel<T extends number | string>({
           window.clearTimeout(idle.current);
           idle.current = window.setTimeout(settle, IDLE_MS);
         }
-        const last = count + 2 * offset - 1;
-        let next = Math.max(0, Math.min(root.scrollTop / ROW, last));
-        // An unusually long continuous scroll can consume even the buffer.
-        // At the physical endpoint there is no remaining momentum to cancel.
-        if (offset && (next === 0 || next === last)) {
-          next = offset + (next % count);
-          root.scrollTop = next * ROW;
-        }
         const before = position.current;
+        const {
+          position: next,
+          recenter,
+          changedIndex,
+        } = wheelMotion(root.scrollTop, before, count, offset);
+        if (recenter) root.scrollTop = next * ROW;
         if (next === before) return;
         paintRows(list.current, next, before);
         position.current = next;
         if (!scrolling) setScrolling(true);
-        const nearest = Math.round(next);
-        if (nearest === Math.round(before)) return;
+        if (changedIndex === null) return;
         // Commit immediately so OK always sees the last visible selection.
-        const nextValue = values[nearest % count];
+        const nextValue = values[changedIndex];
         if (nextValue !== value) onChange(nextValue);
       }}
       ref={field}
@@ -250,14 +251,7 @@ export function FieldInput<T extends number | string>({
   const input = useRef<HTMLInputElement>(null);
   const [draft, setDraft] = useState<string | null>(null);
   const numeric = typeof value === "number";
-  const find = (text: string) =>
-    values.find((option) =>
-      numeric
-        ? (digits
-            ? /^\d+$/.test(text) && text.length <= digits
-            : /^-?\d+(?:\.\d+)?$/.test(text)) && Number(text) === option
-        : String(option).toLowerCase() === text.toLowerCase(),
-    );
+  const find = (text: string) => matchField(values, text, digits);
   const invalid = draft !== null && find(draft) === undefined;
   const completion = useRef<number | null>(null);
   useIsomorphicLayoutEffect(() => {
@@ -287,16 +281,9 @@ export function FieldInput<T extends number | string>({
           if (!invalid) setDraft(null);
         }}
         onChange={(event) => {
-          let text = event.target.value;
-          if (!numeric && text.length === 1) {
-            const match = values.find((v) =>
-              String(v).toLowerCase().startsWith(text.toLowerCase()),
-            );
-            if (match !== undefined) {
-              completion.current = text.length;
-              text = String(match);
-            }
-          }
+          const typed = event.target.value;
+          const text = completeField(values, typed);
+          if (text.length > typed.length) completion.current = typed.length;
           setDraft(text);
           const next = find(text);
           onInvalidChange?.(next === undefined);
