@@ -188,7 +188,8 @@ export function useCombobox({
         }
         break;
       case "Enter":
-        if (isOpen && highlighted >= 0) {
+        if (isOpen) {
+          // Never submit the previous selection while results are changing.
           event.preventDefault();
           const option = options[highlighted];
           if (option && !option.disabled) commit(option.value);
