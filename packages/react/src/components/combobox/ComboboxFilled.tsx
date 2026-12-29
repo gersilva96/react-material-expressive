@@ -69,6 +69,7 @@ export function ComboboxControl({
   } = useCombobox({
     defaultValue,
     disabled,
+    loading,
     onChange,
     onInputChange,
     options,
@@ -98,7 +99,7 @@ export function ComboboxControl({
           <input
             {...inputProps}
             aria-activedescendant={
-              isOpen && hasOptions && highlighted >= 0
+              isOpen && mounted && highlighted >= 0
                 ? `${autoId}-opt-${highlighted}`
                 : undefined
             }
