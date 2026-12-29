@@ -117,7 +117,11 @@ still come from `styles.css`).
   fixed scrim before the field in the same stacking context. Use CSS anchor
   positioning for vertical scroll tracking where available. Keep
   `_usePopoverPosition` for flipping, sizing and fallback coordinates.
-  Host fixed navigation belongs on the sticky layer.
+  Host fixed navigation belongs on the sticky layer. In full-screen search,
+  keep the dialog fixed to all four edges. Fit only its content to the visual
+  viewport while editing and scroll only results. Keep the input mounted.
+  Back and selection return focus to the non-editable bar via the trap's
+  optional return target. Escape restores the input.
 - **Shared fields**: filled and outlined text controls, Select and Combobox
   use `_fieldShared.fieldSurface` for the Expressive container and in-field
   label. Keep variant wrappers thin. Internal controls stay off the barrel.

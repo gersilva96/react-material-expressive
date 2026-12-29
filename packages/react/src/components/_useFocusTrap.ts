@@ -22,6 +22,8 @@ export function useFocusTrap<T extends HTMLElement>(
   active: boolean,
   initialFocus = "[autofocus]",
   onEscape?: () => void,
+  // Some dismissal actions return to a non-editable part of the trigger.
+  returnTarget?: RefObject<HTMLElement | null>,
 ) {
   useEffect(() => {
     const node = panel.current;
@@ -36,10 +38,13 @@ export function useFocusTrap<T extends HTMLElement>(
       const index = stack.indexOf(entry);
       const next = stack[index + 1];
       stack.splice(index, 1);
-      if (!next) entry.restoreTo?.focus({preventScroll: true});
+      if (!next)
+        (returnTarget?.current ?? entry.restoreTo)?.focus({
+          preventScroll: true,
+        });
       else if (node.contains(next.restoreTo)) next.restoreTo = entry.restoreTo;
     };
-  }, [active, initialFocus, panel]);
+  }, [active, initialFocus, panel, returnTarget]);
 
   useEffect(() => {
     if (!active || !onEscape) return;

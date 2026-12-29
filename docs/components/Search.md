@@ -118,6 +118,14 @@ interface SearchItemProps {
   can contain multiple controls. An explicit trailing slot takes priority over Clear.
 - Arrow keys move between results and the field. Escape closes and refocuses
   the input. Activating an item dismisses the view unless its handler prevents
-  default. Full-screen search adds a back button, locks scrolling and traps Tab.
+  default. Full-screen search locks page scrolling and traps Tab. The
+  [Back action](https://m3.material.io/components/search/guidelines) and
+  result selection return focus to the bar without reopening the keyboard.
+  The input stays mounted. Tab enters it again.
+- The full-screen surface covers the entire layout viewport, including
+  while the on-screen keyboard opens or closes. Only the field and results
+  area follow the [visual viewport](https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport).
+  The field stays above the scrollable list. Without VisualViewport, the
+  content fills the dialog. The browser retains control of pinch zoom.
 - For local themes, style the portal host or override the results classes.
   The default portal host is the closest modal or the document body.

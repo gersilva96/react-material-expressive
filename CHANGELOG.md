@@ -26,6 +26,8 @@ what to adjust when upgrading.
 - Improve default text contrast for badges, links, scroll wheels and error
   labels. Use the Material error hover layer on all shared text controls.
 - Keep the inline time picker's mode switch inside a 320px viewport.
+- Keep full-screen search edge to edge while its contents fit above the
+  keyboard. End editing on Back or selection.
 
 ## [2.1.0] - 2026-12-28
 
