@@ -15,7 +15,7 @@ development. Applications install a framework package such as
 | [`carousel`](src/carousel.ts)                   | Tile geometry and interpolation during scrolling                                      |
 | [`dates`](src/dates.ts)                         | Calendar grids, date boundaries, localized formatting and parsing                     |
 | [`navigation`](src/navigation.ts)               | Active routes and explicit selection overrides                                        |
-| [`sliders`](src/sliders.ts)                     | Track dimensions, handles, corners and icons                                          |
+| [`sliders`](src/sliders.ts)                     | Sizes, logical geometry, stop placement and range constraints                         |
 | [`shapes`](src/shapes.ts)                       | Radial outlines, SVG paths and perimeter calculations                                 |
 | [`options`](src/options.ts)                     | Enabled option lookup, initial highlight and wrapping movement                        |
 | [`loading-indicator`](src/loading-indicator.ts) | Generated SVG keyframes and timing data                                               |

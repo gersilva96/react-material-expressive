@@ -1,9 +1,16 @@
 import {ReactNode} from "react";
 import {cn} from "../../utils/helpers";
-import {SLIDER_SIZES, SliderSize} from "@material-expressive/core/sliders";
+import {
+  SLIDER_SIZES,
+  SliderSize,
+  handleOffset,
+  sliderSegment,
+  sliderStops,
+} from "@material-expressive/core/sliders";
 
 // Keep the 4dp handle inside the outer edge at 0% and 100%.
-export const position = (pct: number) => `calc(${pct}% + ${2 - pct * 0.04}px)`;
+export const position = (pct: number) =>
+  `calc(${pct}% + ${handleOffset(pct)}px)`;
 export const axisClass = (vertical: boolean) =>
   vertical ? "h-64 [writing-mode:vertical-lr] [direction:rtl]" : "w-full";
 export const centerClass = (vertical: boolean) =>
@@ -58,11 +65,9 @@ export function SliderTrack({
   // Use opposing insets so even a collapsed interval never gets a negative
   // width. Handles leave a 6dp gap on each side of their 4dp body.
   const segment = (from: number, to: number, active: boolean) => {
-    if (from >= to) return null;
-    const leadingHandle = handles.includes(from);
-    const trailingHandle = handles.includes(to);
-    const first = from === 0 && !leadingHandle;
-    const last = to === 100 && !trailingHandle;
+    const bounds = sliderSegment(from, to, handles);
+    if (!bounds) return null;
+    const {first, last, leadingGap, trailingGap} = bounds;
     return (
       <div
         aria-hidden
@@ -80,10 +85,10 @@ export function SliderTrack({
           blockSize: track,
           insetInlineStart: first
             ? 0
-            : `calc(${position(from)} + ${leadingHandle ? 8 : 0}px)`,
+            : `calc(${position(from)} + ${leadingGap}px)`,
           insetInlineEnd: last
             ? 0
-            : `calc(${position(100 - to)} + ${trailingHandle ? 8 : 0}px)`,
+            : `calc(${position(100 - to)} + ${trailingGap}px)`,
           borderStartStartRadius: first ? outer : 2,
           borderEndStartRadius: first ? outer : 2,
           borderStartEndRadius: last ? outer : 2,
@@ -93,13 +98,7 @@ export function SliderTrack({
       </div>
     );
   };
-  // Fractional steps are supported. Suppress dense intermediate marks
-  // rather than allocating an unbounded number for tiny step values.
-  const count =
-    stopStep && stopStep > 0 ? Math.ceil(100 / stopStep - 1e-9) - 1 : 0;
-  const stop = (pct: number) => {
-    if (handles.some((h) => Math.abs(h - pct) < 1e-7)) return null;
-    const active = pct >= start && pct <= end;
+  const stop = ({pct, active}: {pct: number; active: boolean}) => {
     return (
       <span
         key={pct}
@@ -129,11 +128,7 @@ export function SliderTrack({
       {segment(end, 100, false)}
       {insetIcon(false)}
       {segment(start, end, true)}
-      {(start > 0 || stopStep) && !hasIcon ? stop(0) : null}
-      {count > 0 &&
-        count <= 200 &&
-        Array.from({length: count}, (_, i) => stop((i + 1) * stopStep!))}
-      {stop(100)}
+      {sliderStops(start, end, handles, stopStep, hasIcon).map(stop)}
     </>
   );
 }

@@ -3,7 +3,12 @@ import {cn} from "../../utils/helpers";
 import {useControlled} from "../../utils/_useControlled";
 import {useSliderTouch} from "./_useSliderTouch";
 import {SliderTrack, axisClass, centerClass, position} from "./_SliderTrack";
-import {SLIDER_SIZES, SliderSize} from "@material-expressive/core/sliders";
+import {
+  SLIDER_SIZES,
+  SliderSize,
+  sliderLayout,
+  moveHandle,
+} from "@material-expressive/core/sliders";
 
 export interface SliderDualValue {
   max: number;
@@ -50,24 +55,6 @@ export interface SliderDualProps {
   value?: SliderDualValue;
 }
 
-// Round only the computed boundary. The other handle may have a finer
-// precision than the step, for example a 0.1 grid starting at 0.05.
-function decimalPlaces(value: number) {
-  const [coefficient, exponent = "0"] = String(value).split("e");
-  return Math.max(
-    0,
-    (coefficient.split(".")[1]?.length ?? 0) - Number(exponent),
-  );
-}
-
-function stepFrom(value: number, delta: number) {
-  const precision = Math.max(decimalPlaces(value), decimalPlaces(delta));
-  const next = value + delta;
-  return precision > 0 && precision <= 100
-    ? Number(next.toFixed(precision))
-    : next;
-}
-
 const rangeInput =
   "absolute inset-0 size-full cursor-pointer appearance-none bg-transparent disabled:cursor-not-allowed " +
   "[&::-webkit-slider-thumb]:size-11 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full " +
@@ -101,10 +88,13 @@ function SliderDual({
   );
   const {active, touchProps} = useSliderTouch();
   const sz = SLIDER_SIZES[size];
-  const stepSize = step ?? 1;
-  const range = max > min ? max - min : 1;
-  const minPct = ((val.min - min) / range) * 100;
-  const maxPct = ((val.max - min) / range) * 100;
+  const {
+    start: minPct,
+    end: maxPct,
+    handles,
+    midpoint,
+    stopStep,
+  } = sliderLayout(min, max, val, stops ? (step ?? 1) : undefined);
   const update = (next: SliderDualValue) => {
     setVal(next);
     onChange?.(next);
@@ -157,8 +147,8 @@ function SliderDual({
         vertical={vertical}
         start={minPct}
         end={maxPct}
-        handles={[minPct, maxPct]}
-        stopStep={stops ? (stepSize / range) * 100 : undefined}
+        handles={handles}
+        stopStep={stopStep}
       />
       <input
         aria-orientation={vertical ? "vertical" : undefined}
@@ -173,11 +163,7 @@ function SliderDual({
         max={max}
         min={min}
         onChange={(event) => {
-          const next = Math.min(
-            Number(event.target.value),
-            stepFrom(val.max, -stepSize),
-          );
-          update({...val, min: next});
+          update(moveHandle(val, "min", Number(event.target.value), step));
         }}
         step={step}
         type="range"
@@ -197,18 +183,12 @@ function SliderDual({
             ? "[clip-path:inset(0_0_var(--slider-midpoint)_0)]"
             : "[clip-path:inset(0_0_0_var(--slider-midpoint))] rtl:[clip-path:inset(0_var(--slider-midpoint)_0_0)]",
         )}
-        style={
-          {"--slider-midpoint": (minPct + maxPct) / 2 + "%"} as CSSProperties
-        }
+        style={{"--slider-midpoint": midpoint + "%"} as CSSProperties}
         disabled={disabled}
         max={max}
         min={min}
         onChange={(event) => {
-          const next = Math.max(
-            Number(event.target.value),
-            stepFrom(val.min, stepSize),
-          );
-          update({...val, max: next});
+          update(moveHandle(val, "max", Number(event.target.value), step));
         }}
         step={step}
         type="range"
