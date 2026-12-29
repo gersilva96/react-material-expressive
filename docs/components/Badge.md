@@ -1,6 +1,8 @@
 # Badge / DotBadge / OnIconBadge
 
-M3 badges: full shape on the error container. `Badge` is the large badge
+[Material badges](https://m3.material.io/components/badges/specs) use
+`on-error` text on the `error` fill. When customizing the fill, check that
+the label still reaches 7:1 for enhanced contrast. `Badge` is the large badge
 (min 16px, `label-small` count), `DotBadge` the 6px small badge,
 `OnIconBadge` a count badge pre-positioned on an icon's top-right corner.
 

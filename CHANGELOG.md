@@ -23,6 +23,8 @@ what to adjust when upgrading.
 - Allow taps on the range track to adjust the nearer handle without dragging.
 - Include the tab divider in the row height to prevent vertical scrolling.
 - Keep carousel media at a fixed size and synchronize its crop with native scrolling.
+- Improve default text contrast for badges, links, scroll wheels and error
+  labels. Use the Material error hover layer on all shared text controls.
 
 ## [2.1.0] - 2026-12-28
 

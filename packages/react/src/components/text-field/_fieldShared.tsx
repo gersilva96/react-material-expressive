@@ -162,6 +162,20 @@ export function useFieldState(
   };
 }
 
+// md.comp.text-fields.error.state-layer.color uses on-error. It keeps
+// hover from reducing label contrast against the error container.
+export function FieldHover({error}: {error?: boolean}) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "ease-md-linear pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-[15ms] group-hover:opacity-8",
+        error ? "bg-on-error" : "bg-on-surface",
+      )}
+    />
+  );
+}
+
 export function labelColor(opts: {
   disabled?: boolean;
   error?: boolean;

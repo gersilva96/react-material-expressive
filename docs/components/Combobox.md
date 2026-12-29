@@ -121,4 +121,5 @@ label. Typing fires `onInputChange` and keeps the popover open.
 - `name` renders a hidden input so the value posts in native forms; native
   `required` validation is not wired — validate in `onSubmit`.
 
-Both surfaces share the [Expressive text field](TextField.md) shape, in-container label and focus ring.
+Both surfaces share the [Expressive text field](TextField.md) shape,
+in-container label, focus ring and error hover colors.

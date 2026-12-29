@@ -1,13 +1,10 @@
 # LinkBox / LinkContainer
 
-Native `<a>` links — no router coupling. `LinkBox` is a **text link** that
-reads as a link: primary color, **underlined at rest** (the underline is not
-color-only on purpose — an inline link must be distinguishable from body text
-without relying on color, WCAG 1.4.1, since `primary` vs text is only
-2.64:1 light / 1.31:1 dark). The current page (`active`) gets a heavier
-underline (no color change) + `aria-current="page"`. `LinkContainer` is a
-block-level link that wraps arbitrary content (cards, media) without adding
-text styling.
+`LinkBox` renders a native anchor with an underline at rest, so its
+meaning does not depend on color. The default `primary` text on `surface`
+meets 7:1 in both themes. Recheck contrast on custom backgrounds.
+The current page (`active`) gets a heavier underline and `aria-current="page"`.
+`LinkContainer` wraps cards or media without adding text styling.
 
 ## Import
 

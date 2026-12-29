@@ -72,7 +72,10 @@ declare module "react-material-expressive/styles.css";
 ## Theming
 
 The stylesheet defines a light color scheme on `:root` and a dark scheme
-under `.dark` or `[data-theme="dark"]`. Both use the same Material token names.
+under `.dark` or `[data-theme="dark"]`. Both use Material Theme Builder
+palettes with selected tones adjusted for enhanced text contrast. Check
+[text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html)
+again when replacing the default colors or changing the surfaces behind text.
 
 Use `ToggleTheme` or `ToggleThemeMenu` to change the theme. They set
 `data-theme` on `<html>` and save the choice in `localStorage` when available.
