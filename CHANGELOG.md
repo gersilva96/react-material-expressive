@@ -10,6 +10,11 @@ what to adjust when upgrading.
 
 ## [Unreleased]
 
+### Security
+
+- Update the lint, test and build tools to resolve npm advisories in the
+  development dependency tree. Runtime dependencies are unchanged.
+
 ### Fixed
 
 - Fix the circular `Table.TextContainer` declaration in the ESM and CommonJS

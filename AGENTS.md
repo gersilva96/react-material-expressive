@@ -146,7 +146,8 @@ Never land a behavior change leaving docs that say otherwise.
 
 Use Node.js 26 LTS for development and releases. The release workflow reads
 `.nvmrc`. Run `nvm install` from the library root if using nvm, then `npm ci`.
-CI verifies Node.js 20, 22, 24 and 26. Keep the development version in that
+CI installs with `npm ci --engine-strict` on Node.js 20, 22, 24 and 26.
+Keep the development version in that
 matrix and preserve the package's `engines.node` minimum of `>=20` unless a
 breaking change is planned.
 
@@ -166,6 +167,12 @@ breaking change is planned.
 | `npm run typecheck` / `lint` / `format` | `tsc --noEmit` / ESLint (`--max-warnings=0`) / Prettier           |
 
 ## Build & publish
+
+- The root pins esbuild for development and overrides only the copy requested
+  by tsup 8.5.1. Its original esbuild range stops before the security fix.
+  Keep the direct pin and the override together until tsup supports a patched
+  version on every Node version in CI. Verify changes with a clean `npm ci`,
+  `npm ls esbuild`, `npm audit` and the full package checks on the CI matrix.
 
 - The build compiles the CSS with the Tailwind CLI, then tsup emits
   ESM + CJS + dts for the single root entry; `scripts/copy-themes.mjs` copies
