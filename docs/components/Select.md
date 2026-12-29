@@ -64,6 +64,9 @@ arrows move the highlight (skipping disabled options, wrapping),
 `Home`/`End` jump, `Enter`/`Space` select, `Escape`/`Tab` close, typing
 highlights by prefix (200ms buffer).
 
+When options change, the highlight follows its value through reordering.
+Removing or disabling that value clears the highlight without changing the selection.
+
 ## Gotchas
 
 - Trigger is a `role="combobox"` button with `aria-activedescendant`

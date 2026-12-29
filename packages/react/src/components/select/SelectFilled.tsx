@@ -81,7 +81,7 @@ export function SelectControl({
           ) : null}
           <button
             aria-activedescendant={
-              isOpen && highlighted >= 0
+              isOpen && mounted && highlighted >= 0
                 ? `${autoId}-opt-${highlighted}`
                 : undefined
             }

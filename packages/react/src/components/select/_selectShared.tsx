@@ -2,6 +2,7 @@
 // from the public barrel.
 import {KeyboardEvent, ReactNode, useEffect, useRef, useState} from "react";
 import {cn} from "../../utils/helpers";
+import {useOptionHighlight} from "../_useOptionHighlight";
 import {useControlled} from "../../utils/_useControlled";
 import {useDismissable} from "../_useDismissable";
 import {useOutsideClose} from "../_useOutsideClose";
@@ -60,7 +61,7 @@ export function useSelect({
   const [value, setValue] = useControlled(valueProp, defaultValue ?? "");
   const [isOpen, setIsOpen] = useState(false);
   const [focused, setFocused] = useState(false);
-  const [highlighted, setHighlighted] = useState(-1);
+  const {highlighted, setHighlighted} = useOptionHighlight(options);
   const wrapper = useRef<HTMLDivElement>(null);
   const typeahead = useRef({buffer: "", time: 0});
   const {exiting, mounted} = useDismissable(isOpen, 150);
@@ -138,11 +139,11 @@ export function useSelect({
     switch (key) {
       case "ArrowDown":
         event.preventDefault();
-        setHighlighted((current) => move(current, 1));
+        setHighlighted(move(highlighted, 1));
         break;
       case "ArrowUp":
         event.preventDefault();
-        setHighlighted((current) => move(current, -1));
+        setHighlighted(move(highlighted, -1));
         break;
       case "Home":
         event.preventDefault();
@@ -223,7 +224,7 @@ export function SelectMenu({
     if (highlighted < 0) return;
     document
       .getElementById(`${baseId}-opt-${highlighted}`)
-      ?.scrollIntoView({block: "nearest"});
+      ?.scrollIntoView?.({block: "nearest"});
   }, [baseId, highlighted]);
 
   return (

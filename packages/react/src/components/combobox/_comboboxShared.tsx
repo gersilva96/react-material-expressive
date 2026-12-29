@@ -11,6 +11,7 @@ import {
 } from "react";
 import {createPortal} from "react-dom";
 import {cn} from "../../utils/helpers";
+import {useOptionHighlight} from "../_useOptionHighlight";
 import {useControlled} from "../../utils/_useControlled";
 import {usePopoverPosition} from "../_usePopoverPosition";
 import {useDismissable} from "../_useDismissable";
@@ -39,11 +40,10 @@ export const COMBOBOX_LABELS: Required<ComboboxLabels> = {
   loading: "Loading…",
 };
 
-export interface ComboboxBaseProps
-  extends Omit<
-    ComponentProps<"input">,
-    "defaultValue" | "onChange" | "size" | "value"
-  > {
+export interface ComboboxBaseProps extends Omit<
+  ComponentProps<"input">,
+  "defaultValue" | "onChange" | "size" | "value"
+> {
   /** Class for the wrapper. */
   className?: string;
   /** Show a trailing clear button when the input has text (default true). */
@@ -88,6 +88,7 @@ export interface ComboboxBaseProps
 export function useCombobox({
   defaultValue,
   disabled,
+  loading,
   onChange,
   onInputChange,
   options,
@@ -96,6 +97,7 @@ export function useCombobox({
   ComboboxBaseProps,
   | "defaultValue"
   | "disabled"
+  | "loading"
   | "onChange"
   | "onInputChange"
   | "options"
@@ -107,7 +109,9 @@ export function useCombobox({
   const [query, setQuery] = useState(() => (value ? labelFor(value) : ""));
   const [isOpen, setIsOpen] = useState(false);
   const [focused, setFocused] = useState(false);
-  const [highlighted, setHighlighted] = useState(-1);
+  const {highlighted, setHighlighted} = useOptionHighlight(
+    loading ? [] : options,
+  );
   const wrapper = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const {exiting, mounted} = useDismissable(isOpen, 150);
@@ -180,12 +184,12 @@ export function useCombobox({
     switch (event.key) {
       case "ArrowDown":
         event.preventDefault();
-        if (isOpen) setHighlighted((current) => move(current, 1));
+        if (isOpen) setHighlighted(move(highlighted, 1));
         else open();
         break;
       case "ArrowUp":
         event.preventDefault();
-        if (isOpen) setHighlighted((current) => move(current, -1));
+        if (isOpen) setHighlighted(move(highlighted, -1));
         else open();
         break;
       case "Home":
@@ -201,7 +205,8 @@ export function useCombobox({
         }
         break;
       case "Enter":
-        if (isOpen && highlighted >= 0) {
+        if (isOpen) {
+          // Never submit the previous selection while results are changing.
           event.preventDefault();
           const option = options[highlighted];
           if (option && !option.disabled) commit(option.value);
@@ -243,7 +248,12 @@ export function useCombobox({
 
 function CloseGlyph() {
   return (
-    <svg aria-hidden fill="currentColor" height={18} viewBox="0 0 24 24" width={18}>
+    <svg
+      aria-hidden
+      fill="currentColor"
+      height={18}
+      viewBox="0 0 24 24"
+      width={18}>
       <path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z" />
     </svg>
   );

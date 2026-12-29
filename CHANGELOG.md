@@ -10,6 +10,10 @@ what to adjust when upgrading.
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep the active option tied to its value when Select and Combobox results change.
+
 ## [2.1.1] - 2026-12-29
 
 ### Added

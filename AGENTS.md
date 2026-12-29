@@ -125,6 +125,8 @@ still come from `styles.css`).
 - **Shared fields**: filled and outlined text controls, Select and Combobox
   use `_fieldShared.fieldSurface` for the Expressive container and in-field
   label. Keep variant wrappers thin. Internal controls stay off the barrel.
+- **Active options**: Select and Combobox track highlights by value. Reconcile
+  against enabled options before rendering a mounted target's ID or committing.
 - **Selection**: lists and chip groups share roving focus. ScrollField and
   TimePicker share the wheel and direct-entry primitives in `scroll-field/_Field`.
 - **Icons** are always `ReactNode` props; zero icon libraries. Item icons sit
