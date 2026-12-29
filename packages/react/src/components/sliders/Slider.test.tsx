@@ -68,3 +68,33 @@ describe("Expressive sliders", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+it("keeps the value visible throughout a native touch drag without requiring focus", () => {
+  render(<Slider defaultValue={30} />);
+  const input = screen.getByRole("slider");
+  fireEvent.touchStart(input);
+  fireEvent.change(input, {target: {value: "42"}});
+  const label = screen.getByText("42").parentElement;
+  expect(label).toHaveClass("opacity-100");
+  expect(label).toHaveAttribute("aria-hidden", "true");
+  expect(input).toHaveValue("42");
+  fireEvent.touchEnd(input);
+  expect(label).toHaveClass("opacity-0");
+});
+
+it("shows only the touched range value and clears it on cancellation", () => {
+  render(<SliderDual vertical defaultValue={{min: 20, max: 80}} />);
+  const handles = screen.getAllByRole("slider");
+  const low = screen.getByText("20").parentElement;
+  const high = screen.getByText("80").parentElement;
+  fireEvent.touchStart(handles[0]);
+  expect(low).toHaveClass("opacity-100");
+  expect(high).toHaveClass("opacity-0");
+  fireEvent.touchCancel(handles[0]);
+  expect(low).toHaveClass("opacity-0");
+  fireEvent.touchStart(handles[1]);
+  expect(high).toHaveClass("opacity-100");
+  expect(low).toHaveClass("opacity-0");
+  fireEvent.touchEnd(handles[1]);
+  expect(high).toHaveClass("opacity-0");
+});
