@@ -104,6 +104,9 @@ interface TimePickerLabels {
   direct entry. Invalid input shows
   a field-specific error and disables **OK**. Switching back discards invalid
   text and keeps the last valid time.
+- The inline mode toggle reserves its full 48px target. In a 320px row
+  the 12-hour fields and toggle fit together. With less room the toggle
+  wraps below the fields, keeping both input modes available.
 - The horizontal dial wraps when space is limited. Use inline scroll or
   input when the available height cannot accommodate the clock, as described
   in the [adaptive guidance](https://m3.material.io/components/time-pickers/guidelines).
