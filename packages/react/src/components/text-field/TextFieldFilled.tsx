@@ -2,6 +2,7 @@ import {ChangeEvent, ComponentProps, ReactNode, useId} from "react";
 import {cn} from "../../utils/helpers";
 import {
   fieldSurface,
+  FieldHover,
   FieldIcon,
   FloatingLabel,
   labelColor,
@@ -120,12 +121,7 @@ export function TextFieldControl({
           />
           {(floating || !label) && suffixText && <span>{suffixText}</span>}
         </div>
-        {!disabled ? (
-          <span
-            aria-hidden
-            className="ease-md-linear pointer-events-none absolute inset-0 bg-on-surface opacity-0 transition-opacity duration-[15ms] group-hover:opacity-8"
-          />
-        ) : null}
+        {!disabled && <FieldHover error={error} />}
         {label ? (
           <FloatingLabel
             className={labelColor({disabled, error})}

@@ -253,3 +253,22 @@ describe("Expressive time picker", () => {
     expect(close).toHaveBeenCalledOnce();
   });
 });
+
+it.each(["scroll", "input"] as const)(
+  "reserves the full toggle target inside the inline %s row",
+  (variant) => {
+    render(<TimePicker.Inline variant={variant} hourCycle={12} />);
+    const toggle = screen.getByRole("button", {name: /Switch to/});
+    expect(toggle.parentElement).toHaveClass("size-12", "shrink-0");
+    expect(toggle.parentElement?.parentElement).toHaveClass(
+      "flex-wrap",
+      "gap-x-1",
+    );
+    fireEvent.click(toggle);
+    expect(
+      screen.getByRole(variant === "scroll" ? "textbox" : "spinbutton", {
+        name: "Hour",
+      }),
+    ).toHaveFocus();
+  },
+);

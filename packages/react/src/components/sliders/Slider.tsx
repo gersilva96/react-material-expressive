@@ -1,6 +1,7 @@
 import {ReactNode} from "react";
 import {cn} from "../../utils/helpers";
 import {useControlled} from "../../utils/_useControlled";
+import {useSliderTouch} from "./_useSliderTouch";
 import {SliderTrack, axisClass, centerClass, position} from "./_SliderTrack";
 import {SLIDER_SIZES, SliderSize} from "@material-expressive/core/sliders";
 
@@ -27,7 +28,7 @@ export interface SliderProps {
   min?: number;
   /** Fires with the next numeric value. */
   onChange?: (value: number) => void;
-  /** Show the value indicator on hover/drag. Default true. */
+  /** Show the value indicator on touch, hover and keyboard focus. Default true. */
   showLabel?: boolean;
   /** M3E track size: `xs` (default), `s`, `m`, `l`, `xl`. */
   size?: SliderSize;
@@ -44,7 +45,7 @@ export interface SliderProps {
 /**
  * M3 Expressive continuous slider: inset track with a 6px gap around the 4dp
  * handle, an on-secondary-container stop indicator on the inactive track and
- * a 44×48 inverse-surface value indicator on hover/drag. `size` selects the
+ * a 44×48 inverse-surface value indicator on touch, hover and keyboard focus. `size` selects the
  * track scale (xs–xl); the thick sizes (m/l/xl) host an optional inset
  * `icon`. Controllable via `value` + `onChange`.
  */
@@ -73,6 +74,7 @@ function Slider({
   );
   const pct = max > min ? ((value - min) / (max - min)) * 100 : 0;
   const origin = centered ? 50 : 0;
+  const {active, touchProps} = useSliderTouch();
   const sz = SLIDER_SIZES[size];
 
   return (
@@ -84,6 +86,7 @@ function Slider({
       )}
       style={{blockSize: sz.handle}}>
       <input
+        {...touchProps()}
         aria-orientation={vertical ? "vertical" : undefined}
         aria-label={l.label}
         className={cn(
@@ -120,6 +123,7 @@ function Slider({
         className={cn(
           "pointer-events-none absolute [inline-size:4px] rounded-full transition-[inline-size] duration-100 ease-emphasized peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-secondary peer-active:[inline-size:2px]",
           centerClass(vertical),
+          active && !disabled && "[inline-size:2px]",
           disabled ? "bg-on-surface/38" : "bg-primary",
         )}
         style={{insetInlineStart: position(pct), blockSize: sz.handle}}
@@ -130,7 +134,10 @@ function Slider({
         <span
           aria-hidden
           className={cn(
-            "bg-inverse-surface pointer-events-none absolute flex h-11 min-w-12 items-center justify-center rounded-full px-2 text-label-large text-inverse-on-surface opacity-0 transition-opacity peer-hover:opacity-100 peer-focus-visible:opacity-100 peer-active:opacity-100",
+            "bg-inverse-surface pointer-events-none absolute flex h-11 min-w-12 items-center justify-center rounded-full px-2 text-label-large text-inverse-on-surface transition-opacity",
+            active
+              ? "opacity-100"
+              : "opacity-0 peer-hover:opacity-100 peer-focus-visible:opacity-100 peer-active:opacity-100",
             centerClass(vertical),
             vertical ? "left-full ml-3" : "bottom-full mb-3",
           )}

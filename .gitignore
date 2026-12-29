@@ -6,7 +6,6 @@ dist
 
 # Generated from the canonical files at the repository root.
 /packages/react/docs/
-/packages/react/README.md
 /packages/react/LICENSE
 /packages/react/CHANGELOG.md
 /packages/react/llms.txt

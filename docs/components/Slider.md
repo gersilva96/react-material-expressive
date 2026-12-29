@@ -5,7 +5,7 @@ secondary-container inactive, full outer corners, 2px inner), 4×44 pill
 handle with a 6px gap on each side (narrows to 2px while pressed),
 `on-secondary-container` stop indicator dots (4dp, 6dp from the end) and a
 44×48 `inverse-surface` value indicator (`label-large`, 12dp above the
-handle) on hover/drag. `size` selects the M3E track scale — `xs` (16dp,
+handle) on touch, hover and keyboard focus. `size` selects the M3E track scale — `xs` (16dp,
 default), `s` (24), `m` (40), `l` (56), `xl` (96), with handle heights
 44/44/52/68/108 and corners 8/8/12/16/28; the thick sizes (`m`/`l`/`xl`)
 host an optional inset `icon` at the leading edge of the track, two-toned
@@ -81,8 +81,13 @@ interface SliderDualLabels {
 
 - `Slider.onChange` receives a plain number; `SliderDual.onChange` a
   `{min, max}` pair (handles clamp to ±1 step of each other).
-- Range click-to-jump works on `Slider`; on `SliderDual` only the handles
-  are draggable.
+- Touch shows the value for the active handle until release or cancellation.
+  The bubble is decorative. The native range input exposes the current value
+  even with `showLabel={false}`.
+- Both sliders accept taps and clicks on the track as an alternative to
+  dragging. On `SliderDual`, the midpoint between values splits the two
+  native hit areas so the nearer handle responds. This works in RTL and
+  bottom-to-top layouts. See [WCAG 2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html).
 - Sizes `xs`–`xl` are supported on both `Slider` and `SliderDual`; the
   inset `icon` is standard-`Slider` only (the range's active segment sits
   between the handles, so there's no fixed leading edge for it).

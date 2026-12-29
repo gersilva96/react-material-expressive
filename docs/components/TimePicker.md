@@ -3,6 +3,8 @@
 Choose a time to the nearest minute. [M3 Expressive](https://m3.material.io/components/time-pickers/specs)
 supports scroll and keyboard input both inline and in dialogs. The clock dial
 is modal only. All three variants support 12-hour and 24-hour display.
+The scroll variant uses the same [wheel colors and contrast requirements](ScrollField.md#behavior-and-accessibility)
+as `ScrollField`.
 
 | Placement           | Initial mode                        | Input toggle                   | Commit                                                              |
 | ------------------- | ----------------------------------- | ------------------------------ | ------------------------------------------------------------------- |
@@ -102,6 +104,9 @@ interface TimePickerLabels {
   direct entry. Invalid input shows
   a field-specific error and disables **OK**. Switching back discards invalid
   text and keeps the last valid time.
+- The inline mode toggle reserves its full 48px target. In a 320px row
+  the 12-hour fields and toggle fit together. With less room the toggle
+  wraps below the fields, keeping both input modes available.
 - The horizontal dial wraps when space is limited. Use inline scroll or
   input when the available height cannot accommodate the clock, as described
   in the [adaptive guidance](https://m3.material.io/components/time-pickers/guidelines).

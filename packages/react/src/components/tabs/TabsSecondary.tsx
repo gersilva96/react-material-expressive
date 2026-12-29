@@ -48,7 +48,7 @@ function TabsSecondary({
   return (
     <div className={cn("flex w-full flex-col", className)}>
       <div
-        className="flex h-12 flex-row overflow-x-auto border-b border-outline-variant"
+        className="flex min-h-12 items-stretch overflow-x-auto overflow-y-hidden border-b border-outline-variant"
         onKeyDown={(event) => onTabListKeyDown(event, tabs, selected, select)}
         role="tablist">
         {tabs.map((tab, index) => {
@@ -62,7 +62,7 @@ function TabsSecondary({
               }
               aria-selected={isSelected}
               className={cn(
-                "state-layer relative flex h-12 w-full min-w-[100px] flex-auto items-center justify-center gap-2 px-4 text-center text-title-small transition-colors duration-200 disabled:cursor-not-allowed disabled:text-on-surface/38 sm:min-w-max",
+                "state-layer relative flex w-full min-w-[100px] flex-auto items-center justify-center gap-2 px-4 text-center text-title-small transition-colors duration-200 focus-visible:-outline-offset-3 disabled:cursor-not-allowed disabled:text-on-surface/38 sm:min-w-max",
                 scrollable && "w-auto flex-none",
                 isSelected
                   ? "text-on-surface"

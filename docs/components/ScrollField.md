@@ -70,6 +70,9 @@ shrink to 120px. Give longer strings more room with `className`.
 
 ## Behavior and accessibility
 
+- Unselected wheel values use `outline` on `surface-container-lowest`
+  [as specified by Material](https://m3.material.io/components/scroll-fields/specs).
+  Keep at least 4.5:1 contrast for these large values when theming the wheel.
 - Supply a short list of unique numbers or strings in display order.
   An empty list renders nothing. If the selection disappears, the first
   remaining option is displayed.

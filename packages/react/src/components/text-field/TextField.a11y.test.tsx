@@ -104,3 +104,14 @@ describe("TextField a11y", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+it("uses the error state layer only over the error container", () => {
+  const {container, rerender} = render(<InputFilled label="Name" />);
+  const layer = () =>
+    container.querySelector('[class~="group-hover:opacity-8"]');
+  expect(layer()).toHaveClass("bg-on-surface");
+  rerender(<InputFilled label="Name" error />);
+  expect(layer()).toHaveClass("bg-on-error");
+  rerender(<InputFilled label="Name" error disabled />);
+  expect(layer()).toBeNull();
+});

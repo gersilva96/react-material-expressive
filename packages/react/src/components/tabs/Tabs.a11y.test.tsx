@@ -1,7 +1,8 @@
 import {fireEvent, render, screen} from "@testing-library/react";
 import {axe} from "jest-axe";
-import {describe, expect, it} from "vitest";
+import {describe, expect, it, vi} from "vitest";
 import {TabsPrimary} from "./TabsPrimary";
+import {TabsSecondary} from "./TabsSecondary";
 
 const tabs = [
   {header: "A", id: "a"},
@@ -64,4 +65,34 @@ describe("TabsPrimary a11y", () => {
     const {container} = render(<TabsPrimary defaultSelected="a" tabs={tabs} />);
     expect(await axe(container)).toHaveNoViolations();
   });
+});
+
+it.each([TabsPrimary, TabsSecondary])(
+  "includes the divider in the tab row and scrolls only horizontally in %s",
+  (Tabs) => {
+    render(<Tabs tabs={tabs} scrollable />);
+    const row = screen.getByRole("tablist");
+    expect(row).toHaveClass(
+      "min-h-12",
+      "overflow-x-auto",
+      "overflow-y-hidden",
+      "border-b",
+    );
+    const last = screen.getAllByRole("tab")[2];
+    expect(last).not.toHaveClass("h-12");
+    last.scrollIntoView = vi.fn();
+    fireEvent.keyDown(row, {key: "End"});
+    expect(last).toHaveFocus();
+    expect(last.scrollIntoView).toHaveBeenCalledWith({
+      block: "nearest",
+      inline: "nearest",
+    });
+    expect(last).toHaveAttribute("aria-selected", "true");
+    expect(last).toHaveClass("focus-visible:-outline-offset-3");
+  },
+);
+
+it("keeps the taller primary row for stacked icons", () => {
+  render(<TabsPrimary tabs={[{...tabs[0], icon: "A"}]} />);
+  expect(screen.getByRole("tablist")).toHaveClass("min-h-16");
 });

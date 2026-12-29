@@ -79,11 +79,7 @@ function CarouselItem({
       className,
     ),
     onClick,
-    children: (
-      <span className="relative block h-full w-[var(--carousel-media,100%)] [inset-inline-start:var(--carousel-crop,0px)]">
-        {children}
-      </span>
-    ),
+    children: <span className="relative block size-full">{children}</span>,
   };
   if (href) return <a {...props} href={href} />;
   if (onClick) return <button {...props} type="button" />;
@@ -129,39 +125,84 @@ function Carousel({
     const list = track.current;
     if (!list || !masked || !count) return;
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    const tiles = Array.from(list.children) as HTMLElement[];
-    let grid: ReturnType<typeof carouselGrid> | undefined;
-    const paint = () => {
-      if (!grid) return;
-      const tileAt = grid.frame(list.scrollLeft);
-      tiles.forEach((tile, i) => {
-        const {offset, size, crop} = tileAt(i);
-        // Avoid rewriting off-screen media on every scroll event.
-        if (!size && tile.style.getPropertyValue("--carousel-mask") === "0px")
-          return;
-        tile.style.setProperty("--carousel-offset", offset + "px");
-        tile.style.setProperty("--carousel-mask", size + "px");
-        tile.style.setProperty("--carousel-crop", crop + "px");
-      });
-    };
+    const masks = Array.from(
+      list.children,
+      (tile) => tile.firstElementChild as HTMLElement,
+    );
+    let animations: Animation[] = [];
+    let paint: (() => void) | undefined;
     const reset = () => {
-      grid = undefined;
+      for (const animation of animations) animation.cancel();
+      animations = [];
+      if (paint) {
+        list.removeEventListener("scroll", paint);
+        paint = undefined;
+        for (const mask of masks) {
+          mask.style.removeProperty("transform");
+          mask.style.removeProperty("clip-path");
+        }
+      }
       list.style.removeProperty("--carousel-media");
       list.style.removeProperty("--carousel-stride");
-      for (const tile of tiles) {
-        tile.style.removeProperty("--carousel-offset");
-        tile.style.removeProperty("--carousel-mask");
-        tile.style.removeProperty("--carousel-crop");
-      }
     };
     const measure = () => {
-      reset();
       const width = list.clientWidth;
+      const rtl = getComputedStyle(list).direction === "rtl";
+      reset();
       if (reduced?.matches || width < 200) return;
-      grid = carouselGrid(layout, count, width, maxWidth);
+      const grid = carouselGrid(layout, count, width, maxWidth);
       list.style.setProperty("--carousel-stride", grid.stride + "px");
       list.style.setProperty("--carousel-media", grid.large + "px");
+      // Move fixed-size media and clip both edges. Changing the item's
+      // layout width during a drag can force the scroller to re-snap.
+      const style = ({
+        size,
+        offset,
+        crop,
+      }: {
+        size: number;
+        offset: number;
+        crop: number;
+      }) => {
+        const start = -crop,
+          end = grid.large - size + crop;
+        const left = rtl ? end : start,
+          right = rtl ? start : end;
+        return {
+          transform: `translateX(${(rtl ? -1 : 1) * (offset + crop)}px)`,
+          clipPath: `inset(0 ${right}px 0 ${left}px round var(--md-sys-shape-corner-extra-large))`,
+        };
+      };
+      if (
+        grid.distance &&
+        typeof ScrollTimeline !== "undefined" &&
+        typeof list.animate === "function"
+      ) {
+        const timeline = new ScrollTimeline({source: list, axis: "inline"});
+        animations = masks.map((mask, i) =>
+          mask.animate(
+            grid
+              .stops(i)
+              .map((tile) => ({offset: tile.progress, ...style(tile)})),
+            {timeline, fill: "both"},
+          ),
+        );
+        return;
+      }
+      // Browsers without scroll timelines use the same mask geometry.
+      const hidden = new Set<HTMLElement>();
+      paint = () => {
+        const tileAt = grid.frame(list.scrollLeft);
+        masks.forEach((mask, i) => {
+          const tile = tileAt(i);
+          if (!tile.size && hidden.has(mask)) return;
+          if (tile.size) hidden.delete(mask);
+          else hidden.add(mask);
+          Object.assign(mask.style, style(tile));
+        });
+      };
       paint();
+      list.addEventListener("scroll", paint, {passive: true});
     };
     measure();
     const observer =
@@ -170,11 +211,9 @@ function Carousel({
         : null;
     observer?.observe(list);
     reduced?.addEventListener("change", measure);
-    list.addEventListener("scroll", paint);
     return () => {
       observer?.disconnect();
       reduced?.removeEventListener("change", measure);
-      list.removeEventListener("scroll", paint);
       reset();
     };
   }, [masked, layout, count, maxWidth, children]);
@@ -227,9 +266,18 @@ function Carousel({
         return;
     }
     event.preventDefault();
-    list.children[next]
-      ?.querySelector<HTMLElement>("a,button,[tabindex]")
-      ?.focus();
+    const slot = list.children[next];
+    // A hidden mask can be several slots away from its snap position.
+    // Reveal the actual slot before the browser tries to scroll to the mask.
+    if (masked)
+      slot?.scrollIntoView?.({
+        block: "nearest",
+        inline: "nearest",
+        behavior: "instant",
+      });
+    slot?.querySelector<HTMLElement>("a,button,[tabindex]")?.focus({
+      preventScroll: masked,
+    });
   }
 
   return (
@@ -289,7 +337,7 @@ function Carousel({
                   inline: "nearest",
                 });
             }}>
-            <div className="relative h-full w-[var(--carousel-mask,100%)] [inset-inline-start:var(--carousel-offset,0px)]">
+            <div className="relative h-full w-[var(--carousel-media,100%)]">
               <SlideContext.Provider
                 value={{position: ` (${i + 1}/${count})`, full}}>
                 {slide}
