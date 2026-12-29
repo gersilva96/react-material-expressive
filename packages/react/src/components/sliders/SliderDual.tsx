@@ -50,6 +50,43 @@ export interface SliderDualProps {
   value?: SliderDualValue;
 }
 
+// Shift decimal exponents before doing arithmetic. Multiplying by a power
+// of ten can itself introduce rounding at fine step sizes.
+function shiftDecimal(value: number, places: number) {
+  const [coefficient, exponent = "0"] = String(value).split("e");
+  return Number(coefficient + "e" + (Number(exponent) + places));
+}
+
+function decimalPlaces(value: number) {
+  const [coefficient, exponent = "0"] = String(value).split("e");
+  return Math.max(
+    0,
+    (coefficient.split(".")[1]?.length ?? 0) - Number(exponent),
+  );
+}
+
+function stepFrom(value: number, delta: number, origin: number) {
+  if (Number.isInteger(delta) && Number.isInteger(value)) return value + delta;
+  let precision = Math.max(decimalPlaces(origin), decimalPlaces(delta));
+  let units = shiftDecimal(value, precision);
+  const rounded = Math.round(units);
+  // Ignore floating point noise on the grid, but retain genuinely finer
+  // precision on a controlled handle (including a non-aligned maximum).
+  if (Math.abs(units - rounded) <= Number.EPSILON * Math.abs(units))
+    units = rounded;
+  else {
+    precision = Math.max(precision, decimalPlaces(value));
+    units = shiftDecimal(value, precision);
+  }
+  const step = shiftDecimal(delta, precision);
+  const next = units + step;
+  return Number.isSafeInteger(units) &&
+    Number.isSafeInteger(step) &&
+    Number.isSafeInteger(next)
+    ? shiftDecimal(next, -precision)
+    : value + delta;
+}
+
 const rangeInput =
   "absolute inset-0 size-full cursor-pointer appearance-none bg-transparent disabled:cursor-not-allowed " +
   "[&::-webkit-slider-thumb]:size-11 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full " +
@@ -155,7 +192,10 @@ function SliderDual({
         max={max}
         min={min}
         onChange={(event) => {
-          const next = Math.min(Number(event.target.value), val.max - stepSize);
+          const next = Math.min(
+            Number(event.target.value),
+            stepFrom(val.max, -stepSize, min),
+          );
           update({...val, min: next});
         }}
         step={step}
@@ -183,7 +223,10 @@ function SliderDual({
         max={max}
         min={min}
         onChange={(event) => {
-          const next = Math.max(Number(event.target.value), val.min + stepSize);
+          const next = Math.max(
+            Number(event.target.value),
+            stepFrom(val.min, stepSize, min),
+          );
           update({...val, max: next});
         }}
         step={step}

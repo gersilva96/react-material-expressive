@@ -14,6 +14,7 @@ what to adjust when upgrading.
 
 - Keep the active option tied to its value when Select and Combobox results change.
 - Start upward keyboard navigation at the last enabled combobox result after typing.
+- Preserve decimal step precision when the range slider handles meet.
 
 ## [2.1.1] - 2026-12-29
 
