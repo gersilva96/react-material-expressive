@@ -10,6 +10,10 @@ what to adjust when upgrading.
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep the inline time picker's mode switch inside a 320px viewport.
+
 ## [2.1.0] - 2026-12-28
 
 ### Added
