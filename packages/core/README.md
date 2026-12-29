@@ -17,6 +17,7 @@ development. Applications install a framework package such as
 | [`navigation`](src/navigation.ts)               | Active routes and explicit selection overrides                                        |
 | [`sliders`](src/sliders.ts)                     | Track dimensions, handles, corners and icons                                          |
 | [`shapes`](src/shapes.ts)                       | Radial outlines, SVG paths and perimeter calculations                                 |
+| [`options`](src/options.ts)                     | Enabled option lookup, initial highlight and wrapping movement                        |
 | [`loading-indicator`](src/loading-indicator.ts) | Generated SVG keyframes and timing data                                               |
 
 ## Integrating a framework

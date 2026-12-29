@@ -61,7 +61,8 @@ export function useSelect({
   const [value, setValue] = useControlled(valueProp, defaultValue ?? "");
   const [isOpen, setIsOpen] = useState(false);
   const [focused, setFocused] = useState(false);
-  const {highlighted, setHighlighted} = useOptionHighlight(options);
+  const {highlighted, setHighlighted, highlightInitial, move, moveToEdge} =
+    useOptionHighlight(options);
   const wrapper = useRef<HTMLDivElement>(null);
   const typeahead = useRef({buffer: "", time: 0});
   const {exiting, mounted} = useDismissable(isOpen, 150);
@@ -70,23 +71,9 @@ export function useSelect({
 
   const selectedIndex = options.findIndex((option) => option.value === value);
 
-  /** Next enabled index from `start` in `delta` direction (wraps). */
-  const move = (start: number, delta: number) => {
-    for (let step = 1; step <= options.length; step += 1) {
-      const index =
-        (start + delta * step + options.length * step) % options.length;
-      if (!options[index]?.disabled) return index;
-    }
-    return -1;
-  };
-
   const openMenu = () => {
     if (disabled) return;
-    setHighlighted(
-      selectedIndex >= 0 && !options[selectedIndex]?.disabled
-        ? selectedIndex
-        : move(-1, 1),
-    );
+    highlightInitial(value);
     setIsOpen(true);
   };
 
@@ -139,19 +126,19 @@ export function useSelect({
     switch (key) {
       case "ArrowDown":
         event.preventDefault();
-        setHighlighted(move(highlighted, 1));
+        move(1);
         break;
       case "ArrowUp":
         event.preventDefault();
-        setHighlighted(move(highlighted, -1));
+        move(-1);
         break;
       case "Home":
         event.preventDefault();
-        setHighlighted(move(-1, 1));
+        moveToEdge("first");
         break;
       case "End":
         event.preventDefault();
-        setHighlighted(move(options.length, -1));
+        moveToEdge("last");
         break;
       case "Enter":
       case " ": {
