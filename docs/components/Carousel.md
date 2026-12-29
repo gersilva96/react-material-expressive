@@ -65,8 +65,9 @@ interface CarouselItemProps {
 - Give each collection a distinct accessible name. Items with `href` render as links, those with only `onClick` as buttons, and static items as focusable groups. Avoid nested interactive controls in links and buttons.
 - Tab, arrow keys and Home/End move between items. Down moves to **Show all** in a horizontal carousel. This control switches the same items to a vertical list inline, so they can be viewed without horizontal scrolling. Full-screen carousels scroll vertically already. See [accessibility](https://m3.material.io/components/carousel/accessibility).
 - Multi-browse and hero layouts interpolate masks over fixed-size media as the scroll position changes. Keep important imagery near the middle. The item count adjusts to the available width in multi-browse and start-aligned hero. The preferred width is a sizing hint, with a 120px minimum hint. Centered hero always reserves one large slot.
-- The three masked layouts use a native scroll timeline when available.
-  Other browsers apply the same transforms and rounded clips on scroll.
+- Each step in the three masked layouts spans a large tile and the gap beside it.
+  The media stays centered and unscaled between two moving rounded edges.
+  Native scroll timelines and the scroll-event fallback use the same positions.
   Keyboard navigation reveals the fixed snap slot before focusing the item,
   even when its current crop is completely hidden.
 - Reduced motion disables parallax and changing widths in masked layouts. A track narrower than 200px also falls back to uniform widths. The two uncontained layouts preserve their item proportions.

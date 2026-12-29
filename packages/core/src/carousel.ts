@@ -28,6 +28,18 @@ export function carouselMask(
   };
 }
 
+/** Nested translations for the left clip, right clip and unscaled media.
+ * The two clips intersect at the visible tile. Their translations cancel
+ * inside the media layer except for the intended pan. */
+export function carouselTranslations(
+  tile: CarouselTile,
+  large: number,
+  rtl: boolean,
+) {
+  const {left, right, translateX} = carouselMask(tile, large, rtl);
+  return [translateX + left, -left - right, right] as const;
+}
+
 export function carouselGrid(
   layout: MaskedLayout,
   count: number,
@@ -53,7 +65,10 @@ export function carouselGrid(
   const large =
     (available - GAP * (columns - 1 + Number(medium))) /
     (columns + (medium ? 0.5 : 0));
-  const stride = width / columns;
+  // Match the distance between full-size tile centers. Previews occupy
+  // space at the end of the track, not an extra stretch on every swipe.
+  const stride = Math.min(width / columns, large + GAP);
+  const trailingSpace = Math.max(0, width - columns * stride);
   const last = count - columns;
 
   function page(index: number) {
@@ -77,13 +92,12 @@ export function carouselGrid(
       return tile;
     });
     return (i: number) =>
-      tiles[i - first] ?? {x: i < first ? 0 : width, size: 0};
+      tiles[i - first] ?? {x: i < first ? -GAP : width + GAP, size: 0};
   }
 
-  // Interpolate the crop between snap points, just like the mask edges.
-  // The native scroll timeline and the JS fallback share the same path.
-  const crop = ({x, size}: {x: number; size: number}) =>
-    (size - large) * (0.25 + (0.5 * (x + size / 2)) / width);
+  // The media center follows the mask center. The two edges move at
+  // different speeds while the media itself stays at its original scale.
+  const crop = (size: number) => (size - large) / 2;
 
   function frame(scroll: number) {
     const progress = Math.max(0, Math.min(last, Math.abs(scroll) / stride));
@@ -101,7 +115,7 @@ export function carouselGrid(
         // Offset relative to the fixed slot. Keep the media at its large
         // width, shifting its crop as it enters and leaves the viewport.
         offset: x + (progress - i) * stride,
-        crop: crop(start) + (crop(end) - crop(start)) * fraction,
+        crop: crop(size),
       };
     };
   }
@@ -117,12 +131,12 @@ export function carouselGrid(
         progress: last ? index / last : 0,
         size: tile.size,
         offset: tile.x + (index - i) * stride,
-        crop: crop(tile),
+        crop: crop(tile.size),
       });
     }
     if (first > 0) points.unshift({...points[0], progress: 0});
     if (end < last) points.push({...points[points.length - 1], progress: 1});
     return points;
   }
-  return {frame, large, stride, stops, distance: last * stride};
+  return {frame, large, stride, trailingSpace, stops, distance: last * stride};
 }

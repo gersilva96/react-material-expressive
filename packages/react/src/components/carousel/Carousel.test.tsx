@@ -59,19 +59,23 @@ describe("Carousel", () => {
       const track = screen.getByRole("list");
       const [first, second] = screen.getAllByRole("listitem");
       const mask = (item: HTMLElement) =>
-        (item.firstElementChild as HTMLElement).style.clipPath;
+        (item.firstElementChild!.firstElementChild as HTMLElement).style
+          .transform;
       const large = mask(first);
       const small = mask(second);
-      expect(large).toContain("inset(");
+      expect(large).toBe("translateX(0px)");
+      expect(track.style.getPropertyValue("--carousel-stride")).toBe("352px");
+      expect(track.style.getPropertyValue("--carousel-tail")).toBe("48px");
       expect(small).not.toBe(large);
       expect(track.style.getPropertyValue("--carousel-media")).toBe("344px");
-      fireEvent.scroll(track, {target: {scrollLeft: 400}});
+      fireEvent.scroll(track, {target: {scrollLeft: 352}});
       expect(mask(first)).not.toBe(large);
       expect(mask(second)).toBe(large);
       expect(track.style.getPropertyValue("--carousel-media")).toBe("344px");
       media.matches = true;
       media.dispatchEvent(new Event("change"));
       expect(mask(first)).toBe("");
+      expect(track.style.getPropertyValue("--carousel-tail")).toBe("");
       expect(track.style.getPropertyValue("--carousel-media")).toBe("");
       unmount();
       media.matches = false;
@@ -104,7 +108,7 @@ it("links fixed-size masks to native scrolling and cancels them on reduced motio
   const timeline = vi.fn(class {});
   vi.stubGlobal("ScrollTimeline", timeline);
   const cancel = vi.fn();
-  const animate = vi.fn(() => ({cancel}));
+  const animate = vi.fn((frames: Keyframe[]) => ({cancel, frames}));
   const previous = Element.prototype.animate;
   Object.defineProperty(Element.prototype, "animate", {
     value: animate,
@@ -117,21 +121,27 @@ it("links fixed-size masks to native scrolling and cancels them on reduced motio
     render(<Carousel layout="centered-hero">{slides}</Carousel>);
     const track = screen.getByRole("list");
     expect(timeline).toHaveBeenCalledWith({source: track, axis: "inline"});
-    expect(animate).toHaveBeenCalledTimes(3);
+    expect(animate).toHaveBeenCalledTimes(9);
     expect(animate).toHaveBeenCalledWith(
       expect.arrayContaining([
         expect.objectContaining({
           transform: expect.stringContaining("translateX"),
-          clipPath: expect.stringContaining("inset"),
+          offset: expect.any(Number),
         }),
       ]),
       expect.objectContaining({timeline: expect.anything()}),
     );
+    for (const [frames] of animate.mock.calls) {
+      for (const frame of frames)
+        expect(Object.keys(frame).sort()).toEqual(["offset", "transform"]);
+    }
+    expect(track.style.getPropertyValue("--carousel-stride")).toBe("296px");
+    expect(track.style.getPropertyValue("--carousel-tail")).toBe("104px");
     fireEvent.scroll(track, {target: {scrollLeft: 100}});
     expect(track.querySelector("li > div")).not.toHaveAttribute("style");
     media.matches = true;
     media.dispatchEvent(new Event("change"));
-    expect(cancel).toHaveBeenCalledTimes(3);
+    expect(cancel).toHaveBeenCalledTimes(9);
     expect(track.style.getPropertyValue("--carousel-media")).toBe("");
   } finally {
     width.mockRestore();
