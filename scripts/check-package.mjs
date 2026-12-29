@@ -15,7 +15,7 @@ const files = pack.files.map(({path}) => path);
 const docs = readdirSync("docs/components")
   .filter((name) => name.endsWith(".md"))
   .map((name) => "docs/components/" + name);
-const copies = ["README.md", "LICENSE", "CHANGELOG.md", "llms.txt", ...docs];
+const copies = ["LICENSE", "CHANGELOG.md", "llms.txt", ...docs];
 const dist = [
   "index.js",
   "index.js.map",
@@ -27,7 +27,28 @@ const dist = [
   "theme.css",
 ].map((file) => "dist/" + file);
 
-assert.deepEqual(files.sort(), ["package.json", ...copies, ...dist].sort());
+assert.deepEqual(
+  files.sort(),
+  ["package.json", "README.md", ...copies, ...dist].sort(),
+);
+
+// The React README is tracked in the workspace and must survive clean builds.
+const readme = readFileSync(join(workspace, "README.md"), "utf8");
+assert.notEqual(
+  readme,
+  readFileSync("README.md", "utf8"),
+  "Root README shipped",
+);
+assert.match(readme, /npm install react-material-expressive\b/);
+assert.match(readme, /import "react-material-expressive\/styles\.css"/);
+const index = readFileSync(join(workspace, "llms.txt"), "utf8");
+for (const file of docs) {
+  assert.ok(
+    readme.includes(`/${file})`),
+    `Missing React catalog link to ${file}`,
+  );
+  assert.ok(index.includes(`](${file})`), `Missing llms.txt link to ${file}`);
+}
 for (const file of copies) {
   assert.ok(
     readFileSync(file).equals(readFileSync(join(workspace, file))),

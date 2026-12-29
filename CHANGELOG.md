@@ -10,8 +10,18 @@ what to adjust when upgrading.
 
 ## [Unreleased]
 
+### Changed
+
+- Update repository links to [Material Expressive](https://github.com/gersilva96/material-expressive).
+  The npm package name and imports remain `react-material-expressive`.
+- Separate the Material Expressive overview, React package guide and
+  shared core documentation. The React package now owns its npm README.
+
 ### Fixed
 
+- Show slider values during native touch drags, including both range handles.
+- Allow taps on the range track to adjust the nearer handle without dragging.
+- Include the tab divider in the row height to prevent vertical scrolling.
 - Keep carousel media at a fixed size and synchronize its crop with native scrolling.
 
 ## [2.1.0] - 2026-12-28
@@ -49,7 +59,7 @@ what to adjust when upgrading.
 
 - `DatePicker.Docked` now blocks native form submission while typed text is
   invalid, preventing a previously selected date from being saved by mistake
-  ([#18](https://github.com/gersilva96/react-material-expressive/issues/18)).
+  ([#18](https://github.com/gersilva96/material-expressive/issues/18)).
 
 ## [2.0.0] - 2026-12-22
 
@@ -198,11 +208,11 @@ baseline).
 - React 19+, **ESM + CJS** builds and **TypeScript** types, plus
   machine-readable per-component docs and an LLM index.
 
-[Unreleased]: https://github.com/gersilva96/react-material-expressive/compare/v2.1.0...HEAD
-[2.1.0]: https://github.com/gersilva96/react-material-expressive/compare/v2.0.1...v2.1.0
-[2.0.1]: https://github.com/gersilva96/react-material-expressive/compare/v2.0.0...v2.0.1
-[2.0.0]: https://github.com/gersilva96/react-material-expressive/compare/v1.1.2...v2.0.0
-[1.1.2]: https://github.com/gersilva96/react-material-expressive/compare/v1.1.1...v1.1.2
-[1.1.1]: https://github.com/gersilva96/react-material-expressive/compare/v1.1.0...v1.1.1
-[1.1.0]: https://github.com/gersilva96/react-material-expressive/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/gersilva96/react-material-expressive/releases/tag/v1.0.0
+[Unreleased]: https://github.com/gersilva96/material-expressive/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/gersilva96/material-expressive/compare/v2.0.1...v2.1.0
+[2.0.1]: https://github.com/gersilva96/material-expressive/compare/v2.0.0...v2.0.1
+[2.0.0]: https://github.com/gersilva96/material-expressive/compare/v1.1.2...v2.0.0
+[1.1.2]: https://github.com/gersilva96/material-expressive/compare/v1.1.1...v1.1.2
+[1.1.1]: https://github.com/gersilva96/material-expressive/compare/v1.1.0...v1.1.1
+[1.1.0]: https://github.com/gersilva96/material-expressive/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/gersilva96/material-expressive/releases/tag/v1.0.0

@@ -1,5 +1,5 @@
-// npm packages cannot include files from outside the workspace. Stage the
-// public documentation beside package.json, keeping the root URLs stable.
+// Copy shared files from the repository root into the npm package.
+// The workspace owns its README and keeps it across builds.
 import {copyFileSync, mkdirSync, readdirSync} from "node:fs";
 import {join} from "node:path";
 
@@ -7,7 +7,7 @@ function copy(file) {
   copyFileSync(join("../..", file), file);
 }
 
-for (const file of ["README.md", "LICENSE", "CHANGELOG.md", "llms.txt"]) {
+for (const file of ["LICENSE", "CHANGELOG.md", "llms.txt"]) {
   copy(file);
 }
 

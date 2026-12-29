@@ -13,5 +13,6 @@
 @source "./components";
 @source "./elements";
 @source "./layers";
-/* Type-only consumer fixtures must not add utilities to the public CSS. */
+/* Keep examples and type fixtures out of the compiled utilities. */
+@source not "../README.md";
 @source not "../test-dts";
