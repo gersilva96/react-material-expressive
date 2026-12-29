@@ -16,24 +16,30 @@ cd react-material-expressive
 npm ci
 ```
 
+Run commands from the repository root. The React workspace owns its source,
+build and tests. Keep the single `package-lock.json` and editable docs at the
+root. The root package is private.
+
 Useful scripts:
 
 | Command             | What it does                                     |
 | ------------------- | ------------------------------------------------ |
-| `npm run build`     | Build `dist/` (CSS + ESM + CJS + types + themes) |
-| `npm test`          | Run the Vitest suite (render + a11y assertions)  |
+| `npm run build`     | Build `packages/react/dist/` and stage package docs |
+| `npm test`          | Run release checks and React tests  |
 | `npm run typecheck` | `tsc --noEmit`                                   |
 | `npm run lint`      | ESLint (`--max-warnings=0`)                      |
+| `npm run test:package` | Verify package files after the build |
+| `npm run pack:dry` | Preview the React tarball |
 | `npm run format`    | Prettier write                                   |
 
-The interactive component workbench (Storybook) and the documentation site
-live in separate repositories; this repo is the library itself.
+The React demo and Storybook live together in a separate showcase repository.
+All commands above work from this public checkout alone.
 
 ## Project conventions
 
 - **React 19**, TypeScript, no runtime framework dependencies. Components are
   presentational and controllable — no business logic or data fetching.
-- **Precompiled CSS** built from `src/styles.css` with the official
+- **Precompiled CSS** built from `packages/react/src/styles.css` with the official
   `--md-sys-*` design tokens. Use full Tailwind class literals (the compiler
   scans for them); never concatenate partial class names.
 - **Accessibility is a requirement, not an extra.** Interactive components own
@@ -50,8 +56,8 @@ values behind each component.
 1. Fork and branch from `main`.
 2. Keep changes focused; update the relevant `docs/components/*.md` and add or
    update tests.
-3. Make sure `npm run lint`, `npm run typecheck`, `npm test` and
-   `npm run build` all pass.
+3. Make sure `npm run lint`, `npm run typecheck`, `npm test`,
+   `npm run build` and `npm run test:package` all pass.
 4. Note any breaking change in the PR description so it can be captured in the
    [CHANGELOG](CHANGELOG.md) with a migration note.
 

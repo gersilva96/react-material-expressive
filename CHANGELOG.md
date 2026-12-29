@@ -12,6 +12,8 @@ what to adjust when upgrading.
 
 ### Changed
 
+- Move the React package to `packages/react` in an npm workspace. The npm
+  name, imports, runtime dependencies and styles stay the same.
 - Use Node.js 26 LTS for development and releases. CI now tests Node.js 24
   and 26 alongside 20 and 22. The package still supports Node.js `>=20`.
 

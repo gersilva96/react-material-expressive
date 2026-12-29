@@ -20,7 +20,7 @@
   "include": [
     "src",
     "tsup.config.ts",
-    "eslint.config.ts",
+    "../../eslint.config.ts",
     "vitest.config.ts",
     "vitest.setup.ts"
   ],

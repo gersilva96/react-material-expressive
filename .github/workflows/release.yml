@@ -1,19 +1,14 @@
 name: Release
 
-# Cuts a release when a vX.Y.Z tag is pushed to main (see AGENTS.md → Cutting a
-# release). Publishes to npm via OIDC trusted publishing — no NPM_TOKEN is
-# stored. The trusted publisher must be registered once on npmjs.com for this
-# package (repo gersilva96/react-material-expressive, this workflow filename,
-# action "npm publish").
-
+# Keep this filename and repository URL in sync with the React trusted publisher.
 on:
   push:
     tags:
-      - "v*"
+      - "v[0-9]+.[0-9]+.[0-9]+"
 
 permissions:
-  contents: write # create the GitHub Release
-  id-token: write # OIDC auth to npm (trusted publishing) + provenance
+  contents: write
+  id-token: write
 
 concurrency:
   group: release-${{ github.ref }}
@@ -24,28 +19,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           registry-url: "https://registry.npmjs.org"
+      - name: Check main ancestry, React version and release notes
+        run: |
+          git merge-base --is-ancestor HEAD refs/remotes/origin/main
+          node scripts/react-release.mjs "$GITHUB_REF_NAME" > "$RUNNER_TEMP/release-notes.md"
+          test -s "$RUNNER_TEMP/release-notes.md"
       - name: Update npm (trusted publishing needs >= 11.5.1)
         run: npm install -g npm@latest
       - run: npm ci
-      # No token: OIDC via id-token. The gate (lint+typecheck+test) runs through
-      # prepublishOnly, the build through prepack, provenance via publishConfig.
-      - name: Publish to npm (OIDC trusted publishing + provenance)
-        run: npm publish
-      - name: Create GitHub Release from the matching CHANGELOG section
+      - run: npm run test:release
+      # The React workspace runs prepublishOnly and prepack. npm uses OIDC.
+      - name: Publish React to npm with provenance
+        run: npm publish --workspace=react-material-expressive
+      - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version="${GITHUB_REF_NAME#v}"
-          awk -v ver="$version" '
-            /^## \[/ { if (p) exit; if (index($0, "[" ver "]")) { p=1; next } }
-            /^\[[^][]+\]:/ { if (p) exit }
-            p { print }
-          ' CHANGELOG.md > release-notes.md
           gh release create "$GITHUB_REF_NAME" \
             --title "$GITHUB_REF_NAME" \
-            --notes-file release-notes.md \
+            --notes-file "$RUNNER_TEMP/release-notes.md" \
             --verify-tag

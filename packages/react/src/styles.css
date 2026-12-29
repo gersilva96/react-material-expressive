@@ -14,6 +14,10 @@
 @source "./elements";
 @source "./layers";
 
+/* Public utilities previously detected only in examples and contributor
+ * docs at the repository root. Preserve them independently of those files. */
+@source inline("aspect-video bg-primary/15 bg-tertiary/15 blur italic left-1/4 max-w-sm mx-0 my-2 overline pl-12 pl-13 text-tertiary top-10 w-1/2 z-40");
+
 /* Safelist the token-backed core scales so consumers WITHOUT Tailwind can
  * use the full M3 type ramp, shape scale and elevation utilities even when
  * no component referenced them. */

@@ -2,6 +2,6 @@ node_modules
 dist
 storybook-static
 package-lock.json
-# Generated 1:1 by scripts/gen-loading-indicator.mjs — the generator is the
+# Generated 1:1 by packages/react/scripts/gen-loading-indicator.mjs — the generator is the
 # single source of truth (re-running it must leave git clean).
-src/components/progress-bar/_loadingIndicatorShapes.ts
+packages/react/src/components/progress-bar/_loadingIndicatorShapes.ts

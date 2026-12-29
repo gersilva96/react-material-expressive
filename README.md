@@ -21,8 +21,8 @@ variables.
 - Pure UI kit: presentational, controllable components. No business logic,
   no data fetching, no app state.
 - Machine-readable docs per component in [`docs/components/`](https://github.com/gersilva96/react-material-expressive/tree/main/docs/components).
-- **Live demo**: [react-material-expressive.vercel.app](https://react-material-expressive.vercel.app)
-  (the Storybook, redeployed on every push).
+- [Live demo](https://react-material-expressive.vercel.app) and
+  [Storybook](https://react-material-expressive-storybook.vercel.app).
 
 ## Installation
 
@@ -275,12 +275,15 @@ when upgrading.
 ## Development (this repo)
 
 Development and releases use Node.js 26 LTS. With nvm, run `nvm install`
-from the repository root to use the version in `.nvmrc`.
+from the repository root to use the version in `.nvmrc`. This repository
+uses npm workspaces. The private root manages development commands and the
+React package lives in `packages/react/`. Installation and imports stay the same.
 
 ```bash
 npm ci
-npm run build            # dist/: css + esm + cjs + dts + themes
+npm run build            # packages/react/dist/ and package documentation
 npm run typecheck && npm run lint && npm test
+npm run test:package     # verify the files npm would include
 ```
 
 See [AGENTS.md](https://github.com/gersilva96/react-material-expressive/blob/main/AGENTS.md) for architecture and conventions, and
