@@ -10,6 +10,11 @@ what to adjust when upgrading.
 
 ## [Unreleased]
 
+### Added
+
+- Check the accessibility of every top-level React export in isolation and
+  exercise open menus, listboxes and search results in the test suite.
+
 ## [2.1.0] - 2026-12-28
 
 ### Added

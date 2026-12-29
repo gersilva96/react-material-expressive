@@ -156,7 +156,17 @@ Interactive components own their semantics — don't push this onto consumers:
   `prefers-reduced-motion`; essential motion (loading) is exempt.
 
 Cover a11y-relevant behavior with tests (`*.test.tsx`, Vitest + Testing
-Library + jest-axe; jsdom can't check contrast — that's verified visually).
+Library + jest-axe). Add a representative example for each public React
+export in `packages/react/src/__tests__/publicExamples.tsx`. The typed
+registry is checked by `npm run typecheck`. The regular `npm test` job
+mounts each example in isolation, including portals, and checks open menus,
+listboxes and search results. Run just those checks with
+`npm test -w react-material-expressive -- publicAccessibility`.
+
+Use the compiled package and its default themes for browser checks. Test
+reflow, contrast, hit targets and focus in a browser because jsdom cannot
+measure them. Verify representative flows with assistive technology and
+on touch devices. Automated checks alone cannot establish WCAG conformance.
 
 ## Documentation alongside changes
 
