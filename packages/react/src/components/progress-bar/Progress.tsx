@@ -1,5 +1,6 @@
 import {CSSProperties, useRef, useState} from "react";
 import {useIsomorphicLayoutEffect} from "../../utils/_useIsomorphicLayoutEffect";
+import {linearProgress, linearWave} from "@material-expressive/core/progress";
 import {cn} from "../../utils/helpers";
 
 export interface ProgressLabels {
@@ -23,8 +24,6 @@ export interface ProgressProps {
   /** M3 Expressive: the active indicator ripples as a sine wave. */
   wavy?: boolean;
 }
-
-const WAVELENGTH = 40;
 
 /** One SVG dash per moving segment. Clipping a longer stroke cuts through
  * the wave and discards its round caps. Resize only the underlying geometry
@@ -54,13 +53,10 @@ function LinearWave({
     return () => observer.disconnect();
   }, []);
 
-  const height = thickness + 6;
-  // An extra cycle lets the wave translate left by a whole wavelength.
-  // pathLength normalizes arc distance to horizontal units per cycle.
-  const cycles = Math.ceil(width / WAVELENGTH) + 1;
+  const {height, d, pathLength} = linearWave(width, thickness);
   const path = {
-    d: `M0 ${height / 2}` + "q10 -6 20 0q10 6 20 0".repeat(cycles),
-    pathLength: cycles * WAVELENGTH,
+    d,
+    pathLength,
     stroke: "currentColor",
     strokeLinecap: "round" as const,
     strokeWidth: thickness,
@@ -109,8 +105,11 @@ function Progress({
   wavy,
 }: ProgressProps) {
   const l = {...PROGRESS_LABELS, ...labels};
-  const clamped = Math.min(100, Math.max(0, value));
-  const height = wavy ? thickness + 6 : thickness;
+  const {clamped, height, gap, remaining, stopInset} = linearProgress(
+    value,
+    thickness,
+    wavy,
+  );
 
   return (
     <div
@@ -164,14 +163,14 @@ function Progress({
             )}
             style={{
               height: wavy ? thickness : undefined,
-              width: `max(calc(${100 - clamped}% - ${clamped > 0 ? 4 : 0}px), 0px)`,
+              width: `max(calc(${remaining}% - ${gap}px), 0px)`,
             }}
           />
           {/* stop indicator (always 4; thick variants inset it
            * by the 2px trailing space of the spec sample) */}
           <span
             className="absolute top-1/2 size-1 -translate-y-1/2 rounded-full bg-primary"
-            style={{right: thickness > 4 ? 2 : 0}}
+            style={{right: stopInset}}
           />
         </>
       )}

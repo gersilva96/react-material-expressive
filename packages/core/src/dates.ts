@@ -157,3 +157,143 @@ export function parseDate(
     return;
   return date;
 }
+
+export type CalendarView = "day" | "month" | "year";
+export const MONTH_BUFFER = 3;
+const yearPageStart = (year: number) => Math.floor(year / 24) * 24;
+export const calendarColumns = (view: CalendarView) =>
+  view === "day" ? DAYS_IN_WEEK : 3;
+
+export function shiftMonth(date: Date, count: number) {
+  const next = addMonths(date, count);
+  next.setDate(
+    Math.min(date.getDate(), daysInMonth(next.getFullYear(), next.getMonth())),
+  );
+  return next;
+}
+
+export function monthWindow(
+  active: Date,
+  min?: Date | null,
+  max?: Date | null,
+) {
+  const monthIndex = (date: Date) => date.getFullYear() * 12 + date.getMonth();
+  const currentMonth = monthIndex(active);
+  const first = Math.max(
+    currentMonth - MONTH_BUFFER,
+    min ? monthIndex(min) : -Infinity,
+  );
+  const last = Math.min(
+    currentMonth + MONTH_BUFFER,
+    max ? monthIndex(max) : Infinity,
+  );
+  return {first, currentMonth, last};
+}
+
+export function monthGrids(first: number, last: number, weekStartsOn: number) {
+  return Array.from({length: Math.max(0, last - first + 1)}, (_, i) => {
+    const date = new Date(Math.floor((first + i) / 12), (first + i) % 12, 1);
+    return {
+      date,
+      cells: buildMonthMatrix(
+        date.getFullYear(),
+        date.getMonth(),
+        weekStartsOn,
+      ),
+    };
+  });
+}
+
+export function calendarCells(
+  view: CalendarView,
+  year: number,
+  month: number,
+  weekStartsOn: number,
+) {
+  if (view === "day") return buildMonthMatrix(year, month, weekStartsOn);
+  const firstYear = yearPageStart(year);
+  return Array.from({length: view === "month" ? 12 : 24}, (_, i) =>
+    view === "month" ? new Date(year, i, 1) : new Date(firstYear + i, month, 1),
+  );
+}
+
+/** Unrecognized keys leave the adapter's normal keyboard handling intact. */
+export function moveCalendar(
+  active: Date,
+  view: CalendarView,
+  key: string,
+  shift = false,
+  rtl = false,
+): Date | null {
+  const days = view === "day",
+    months = view === "month";
+  const year = active.getFullYear(),
+    month = active.getMonth(),
+    firstYear = yearPageStart(year);
+  const columns = calendarColumns(view);
+  const sign = rtl ? -1 : 1;
+  let delta: number;
+  switch (key) {
+    case "ArrowRight":
+      delta = sign;
+      break;
+    case "ArrowLeft":
+      delta = -sign;
+      break;
+    case "ArrowUp":
+      delta = -columns;
+      break;
+    case "ArrowDown":
+      delta = columns;
+      break;
+    case "Home":
+      delta = days ? 1 - active.getDate() : months ? -month : firstYear - year;
+      break;
+    case "End":
+      delta = days
+        ? daysInMonth(year, month) - active.getDate()
+        : months
+          ? 11 - month
+          : firstYear + 23 - year;
+      break;
+    case "PageUp":
+    case "PageDown": {
+      const step = days ? (shift ? 12 : 1) : months ? 12 : 24 * 12;
+
+      return shiftMonth(active, key === "PageDown" ? step : -step);
+    }
+    default:
+      return null;
+  }
+
+  return days
+    ? new Date(year, month, active.getDate() + delta)
+    : shiftMonth(active, months ? delta : delta * 12);
+}
+
+/** Keep any period that intersects the allowed days selectable. */
+export function calendarDisabled(
+  date: Date,
+  view: CalendarView,
+  minDay: Date | null,
+  maxDay: Date | null,
+) {
+  const year = date.getFullYear(),
+    month = date.getMonth();
+  const first =
+    view === "day" ? date : new Date(year, view === "month" ? month : 0, 1);
+  const last =
+    view === "day"
+      ? date
+      : new Date(year, view === "month" ? month + 1 : 12, 0);
+  return !!((minDay && last < minDay) || (maxDay && first > maxDay));
+}
+
+/** A calendar pick earlier than the start begins a new range. */
+export function selectRangeDay(
+  start: Date | null,
+  end: Date | null,
+  day: Date,
+): [Date, Date | null] {
+  return !start || end || isBefore(day, start) ? [day, null] : [start, day];
+}
