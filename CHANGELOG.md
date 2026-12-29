@@ -25,6 +25,9 @@ what to adjust when upgrading.
 
 ### Changed
 
+- Share Material styles and framework-independent calculations through an
+  internal workspace. The React package includes the implementation and types.
+  Existing imports and installation instructions still apply.
 - Move the React package to `packages/react` in an npm workspace. The npm
   name, imports, runtime dependencies and styles stay the same.
 - Use Node.js 26 LTS for development and releases. CI now tests Node.js 24

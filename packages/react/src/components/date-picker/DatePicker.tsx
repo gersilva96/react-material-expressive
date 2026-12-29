@@ -8,7 +8,7 @@ import {DateInput, calendarIcon, editIcon} from "./_DateInput";
 import {useControlled} from "../../utils/_useControlled";
 import {useOutsideClose} from "../_useOutsideClose";
 import {Calendar, type CalendarLabels} from "./_Calendar";
-import {formatHeadline} from "./_dateUtils";
+import {formatHeadline} from "@material-expressive/core/dates";
 
 export interface DatePickerLabels extends CalendarLabels {
   /** Cancel action. Default "Cancel". */

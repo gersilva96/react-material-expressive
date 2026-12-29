@@ -2,7 +2,7 @@ import {MouseEventHandler, ReactNode, useContext} from "react";
 import {Icon} from "../../elements/common/Icon";
 import {cn} from "../../utils/helpers";
 import {useRipple} from "../../utils/_ripple";
-import {resolveActive} from "../../utils/navigation";
+import {resolveActive} from "@material-expressive/core/navigation";
 import {DotBadge} from "../badge/DotBadge";
 import {OnIconBadge} from "../badge/OnIconBadge";
 import {NavBarContext} from "./_context";

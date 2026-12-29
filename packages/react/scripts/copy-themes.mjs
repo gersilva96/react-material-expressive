@@ -1,5 +1,5 @@
 // Post-build assets step:
-// 1. Copies src/theme.css RAW to dist/theme.css — a Tailwind v4 partial
+// 1. Copies the shared theme RAW to dist/theme.css — a Tailwind v4 partial
 //    (@theme) published for consumers running their own Tailwind v4.
 // 2. Stamps the "use client" directive on the package entry. tsup's banner
 //    option does not survive esbuild in this setup, so the directive is added
@@ -10,7 +10,10 @@ import {join} from "node:path";
 const DIST = "dist";
 const ENTRIES = ["index"];
 
-copyFileSync("src/theme.css", join(DIST, "theme.css"));
+copyFileSync(
+  new URL(import.meta.resolve("@material-expressive/core/theme.css")),
+  join(DIST, "theme.css"),
+);
 
 const DIRECTIVE = '"use client";';
 let stamped = 0;

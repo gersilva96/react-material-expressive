@@ -16,16 +16,23 @@ cd react-material-expressive
 npm ci
 ```
 
-Run commands from the repository root. The React workspace owns its source,
-build and tests. Keep the single `package-lock.json` and editable docs at the
-root. The root package is private.
+Run commands from the repository root. Keep the single `package-lock.json`
+and editable docs there. npm links both workspaces during installation.
+
+- `packages/core` holds the shared styles, tokens and framework-independent
+  TypeScript modules. It is open source under MIT and private to npm. Test
+  pure logic here without a DOM.
+- `packages/react` owns components, hooks, keyboard interactions and its
+  build. Import shared modules via `@material-expressive/core/<subpath>`.
+  Keep the React package usable on its own, including its TypeScript types.
 
 Useful scripts:
 
 | Command             | What it does                                     |
 | ------------------- | ------------------------------------------------ |
 | `npm run build`     | Build `packages/react/dist/` and stage package docs |
-| `npm test`          | Run release checks and React tests  |
+| `npm test`          | Run release checks, core tests and React tests |
+| `npm run test:core` | Run core tests in Node |
 | `npm run typecheck` | `tsc --noEmit`                                   |
 | `npm run lint`      | ESLint (`--max-warnings=0`)                      |
 | `npm run test:package` | Verify package files after the build |
@@ -39,8 +46,9 @@ All commands above work from this public checkout alone.
 
 - **React 19**, TypeScript, no runtime framework dependencies. Components are
   presentational and controllable — no business logic or data fetching.
-- **Precompiled CSS** built from `packages/react/src/styles.css` with the official
-  `--md-sys-*` design tokens. Use full Tailwind class literals (the compiler
+- **Precompiled CSS** built from `packages/react/src/styles.css`. Edit shared
+  tokens and classes in `packages/core/src/styles.css` and the Tailwind
+  mappings in `packages/core/src/theme.css`. Use full Tailwind class literals (the compiler
   scans for them); never concatenate partial class names.
 - **Accessibility is a requirement, not an extra.** Interactive components own
   their focus management, ARIA roles/names/states and keyboard support. Add

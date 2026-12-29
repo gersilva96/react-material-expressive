@@ -6,7 +6,7 @@ import {DateInput, calendarIcon, editIcon} from "./_DateInput";
 import {Dialog} from "../dialogs/Dialog";
 import {DialogContext} from "../dialogs/_context";
 import {Calendar, type CalendarLabels} from "./_Calendar";
-import {formatHeadline, isBefore} from "./_dateUtils";
+import {formatHeadline, isBefore} from "@material-expressive/core/dates";
 
 export type DateRange = [Date | null, Date | null];
 

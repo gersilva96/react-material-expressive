@@ -17,6 +17,23 @@ export default tseslint.config(
     },
   },
   {
+    files: ["packages/core/src/**/*.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              regex: "^(?!\\.\\.?/)",
+              message:
+                "Core modules must stay independent of runtime packages.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ["**/scripts/**/*.mjs"],
     languageOptions: {
       globals: {

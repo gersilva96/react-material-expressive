@@ -1,6 +1,6 @@
 import {ComponentProps} from "react";
 import {cn} from "../../utils/helpers";
-import {isActivePath} from "../../utils/navigation";
+import {isActivePath} from "@material-expressive/core/navigation";
 
 export interface LinkBoxProps extends ComponentProps<"a"> {
   /** Explicit current-page state (heavier underline + aria-current);

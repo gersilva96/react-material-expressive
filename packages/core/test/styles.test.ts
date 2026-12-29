@@ -1,9 +1,7 @@
 import {readFileSync} from "node:fs";
-import {join} from "node:path";
 import {describe, expect, it} from "vitest";
 
-// Vitest runs from the package root; read the source stylesheet directly.
-const css = readFileSync(join(process.cwd(), "src/styles.css"), "utf8");
+const css = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
 
 // The overlay stacking scale, in ascending paint order. Guards against an
 // accidental reorder or a missing token (jsdom can't verify z-index visually).

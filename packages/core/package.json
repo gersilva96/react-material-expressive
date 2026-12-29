@@ -1,0 +1,25 @@
+{
+  "name": "@material-expressive/core",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./carousel": "./src/carousel.ts",
+    "./dates": "./src/dates.ts",
+    "./loading-indicator": "./src/loading-indicator.ts",
+    "./navigation": "./src/navigation.ts",
+    "./shapes": "./src/shapes.ts",
+    "./sliders": "./src/sliders.ts",
+    "./styles.css": "./src/styles.css",
+    "./theme.css": "./src/theme.css"
+  },
+  "scripts": {
+    "generate:indicator": "node scripts/gen-loading-indicator.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "vitest": "4.1.12"
+  }
+}

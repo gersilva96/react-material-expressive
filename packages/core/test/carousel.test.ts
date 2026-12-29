@@ -1,5 +1,5 @@
 import {describe, expect, it} from "vitest";
-import {carouselGrid} from "./_layout";
+import {carouselGrid} from "@material-expressive/core/carousel";
 
 describe("Carousel snap geometry", () => {
   it("fits large, medium and small slots at compact widths", () => {

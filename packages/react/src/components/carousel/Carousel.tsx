@@ -15,7 +15,7 @@ import {cn} from "../../utils/helpers";
 import {useRipple} from "../../utils/_ripple";
 import {useIsomorphicLayoutEffect} from "../../utils/_useIsomorphicLayoutEffect";
 import {Button} from "../button/Button";
-import {carouselGrid, MaskedLayout} from "./_layout";
+import {carouselGrid, MaskedLayout} from "@material-expressive/core/carousel";
 
 export type CarouselLayout =
   | MaskedLayout

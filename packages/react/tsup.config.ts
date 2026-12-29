@@ -5,7 +5,15 @@ export default defineConfig({
     index: "src/index.ts",
   },
   format: ["esm", "cjs"],
-  dts: true,
+  // Framework packages ship independently of the internal source workspace.
+  noExternal: [/^@material-expressive\/core\//],
+  // tsup's declaration resolver leaves workspace subpaths external unless
+  // TypeScript resolves them to source files during declaration bundling.
+  dts: {
+    compilerOptions: {
+      paths: {"@material-expressive/core/*": ["../core/src/*"]},
+    },
+  },
   sourcemap: true,
   splitting: false,
   treeshake: true,

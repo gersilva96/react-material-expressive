@@ -66,7 +66,10 @@ describe("Wavy linear progress caps", () => {
   });
 
   it("animates the dash endpoints instead of cutting the path with a rectangle", () => {
-    const css = readFileSync("src/styles.css", "utf8");
+    const css = readFileSync(
+      new URL(import.meta.resolve("@material-expressive/core/styles.css")),
+      "utf8",
+    );
     const wave = css.match(/\.waveSeg\s*\{([^}]+)\}/)?.[1];
     expect(wave).toContain("stroke-dasharray");
     expect(wave).toContain("stroke-dashoffset");

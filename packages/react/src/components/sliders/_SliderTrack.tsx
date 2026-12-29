@@ -1,6 +1,6 @@
 import {ReactNode} from "react";
 import {cn} from "../../utils/helpers";
-import {SLIDER_SIZES, SliderSize} from "./_sliderSizes";
+import {SLIDER_SIZES, SliderSize} from "@material-expressive/core/sliders";
 
 // Keep the 4dp handle inside the outer edge at 0% and 100%.
 export const position = (pct: number) => `calc(${pct}% + ${2 - pct * 0.04}px)`;
