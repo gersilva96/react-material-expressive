@@ -1,4 +1,4 @@
-import {ReactNode} from "react";
+import {CSSProperties, ReactNode} from "react";
 import {cn} from "../../utils/helpers";
 import {useControlled} from "../../utils/_useControlled";
 import {useSliderTouch} from "./_useSliderTouch";
@@ -50,10 +50,10 @@ export interface SliderDualProps {
   value?: SliderDualValue;
 }
 
-const thumbInteractive =
-  "pointer-events-none absolute inset-0 size-full appearance-none bg-transparent " +
-  "[&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:size-11 [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full " +
-  "[&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-11 [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-transparent";
+const rangeInput =
+  "absolute inset-0 size-full cursor-pointer appearance-none bg-transparent disabled:cursor-not-allowed " +
+  "[&::-webkit-slider-thumb]:size-11 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full " +
+  "[&::-moz-range-thumb]:size-11 [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-transparent";
 
 /**
  * M3 Expressive range slider: 16px inset track, two 4x44 handles with 6px
@@ -149,7 +149,7 @@ function SliderDual({
         className={cn(
           vertical && "[writing-mode:vertical-lr] [direction:rtl]",
           "peer/min z-10 opacity-0",
-          thumbInteractive,
+          rangeInput,
         )}
         disabled={disabled}
         max={max}
@@ -162,6 +162,8 @@ function SliderDual({
         type="range"
         value={val.min}
       />
+      {/* Keep both native tracks full-length. Only the upper input's hit
+          area is clipped, so taps reach the closer handle without dragging. */}
       <input
         aria-orientation={vertical ? "vertical" : undefined}
         {...touchProps("max")}
@@ -169,8 +171,14 @@ function SliderDual({
         className={cn(
           vertical && "[writing-mode:vertical-lr] [direction:rtl]",
           "peer/max z-10 opacity-0",
-          thumbInteractive,
+          rangeInput,
+          vertical
+            ? "[clip-path:inset(0_0_var(--slider-midpoint)_0)]"
+            : "[clip-path:inset(0_0_0_var(--slider-midpoint))] rtl:[clip-path:inset(0_var(--slider-midpoint)_0_0)]",
         )}
+        style={
+          {"--slider-midpoint": (minPct + maxPct) / 2 + "%"} as CSSProperties
+        }
         disabled={disabled}
         max={max}
         min={min}

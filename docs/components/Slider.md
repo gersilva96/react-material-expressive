@@ -84,8 +84,10 @@ interface SliderDualLabels {
 - Touch shows the value for the active handle until release or cancellation.
   The bubble is decorative. The native range input exposes the current value
   even with `showLabel={false}`.
-- Range click-to-jump works on `Slider`; on `SliderDual` only the handles
-  are draggable.
+- Both sliders accept taps and clicks on the track as an alternative to
+  dragging. On `SliderDual`, the midpoint between values splits the two
+  native hit areas so the nearer handle responds. This works in RTL and
+  bottom-to-top layouts. See [WCAG 2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html).
 - Sizes `xs`–`xl` are supported on both `Slider` and `SliderDual`; the
   inset `icon` is standard-`Slider` only (the range's active segment sits
   between the handles, so there's no fixed leading edge for it).

@@ -13,6 +13,7 @@ what to adjust when upgrading.
 ### Fixed
 
 - Show slider values during native touch drags, including both range handles.
+- Allow taps on the range track to adjust the nearer handle without dragging.
 
 ## [2.1.0] - 2026-12-28
 

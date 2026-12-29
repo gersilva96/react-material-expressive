@@ -98,3 +98,20 @@ it("shows only the touched range value and clears it on cancellation", () => {
   fireEvent.touchEnd(handles[1]);
   expect(high).toHaveClass("opacity-0");
 });
+
+it("leaves the track tappable and splits the native ranges halfway between handles", () => {
+  const {rerender} = render(
+    <SliderDual min={-10} max={10} value={{min: -8, max: 0}} />,
+  );
+  const [lower, upper] = screen.getAllByRole("slider");
+  expect(lower).not.toHaveClass("pointer-events-none");
+  expect(upper).not.toHaveClass("pointer-events-none");
+  expect(upper.style.getPropertyValue("--slider-midpoint")).toBe("30%");
+  expect(upper).toHaveClass(
+    "[clip-path:inset(0_0_0_var(--slider-midpoint))]",
+    "rtl:[clip-path:inset(0_var(--slider-midpoint)_0_0)]",
+  );
+  rerender(<SliderDual vertical value={{min: 30, max: 90}} />);
+  expect(upper.style.getPropertyValue("--slider-midpoint")).toBe("60%");
+  expect(upper).toHaveClass("[clip-path:inset(0_0_var(--slider-midpoint)_0)]");
+});
