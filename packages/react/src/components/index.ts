@@ -83,7 +83,7 @@ export type {
 export {ComboboxOutlined} from "./combobox/ComboboxOutlined";
 export type {ComboboxOutlinedProps} from "./combobox/ComboboxOutlined";
 export {Table} from "./data-table/Table";
-export type {TableProps} from "./data-table/Table";
+export type {TableLabels, TableProps} from "./data-table/Table";
 export type {TableBodyProps} from "./data-table/TableBody";
 export type {TableCellProps} from "./data-table/TableCell";
 export type {TableHeadProps} from "./data-table/TableHead";

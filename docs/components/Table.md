@@ -20,7 +20,11 @@ import {Table} from "react-material-expressive";
 ## API
 
 ```ts
+interface TableLabels {
+  scrollArea?: string; // default "Scrollable table"
+}
 interface TableProps extends ComponentProps<"table"> {
+  labels?: TableLabels;
   wrapperClassName?: string; // scroll wrapper
 }
 // Head/Body/Row: native thead/tbody/tr props
@@ -58,6 +62,24 @@ interface TextContainerProps {
       </Table.Row>
     ))}
   </Table.Body>
+</Table>
+```
+
+## Keyboard access
+
+When the table overflows its wrapper, Tab focuses the scroll area and shows
+an inset focus outline. Use the arrow keys to scroll. Tab and Shift+Tab
+continue through the normal focus order, including links and form controls
+inside cells. When the table fits, the wrapper adds no tab stop.
+
+Use a caption, `aria-label` or `aria-labelledby` to identify the native table.
+The `ref` prop still points to that table. Set `labels.scrollArea` to translate
+the surrounding group's name or distinguish multiple scrollable tables.
+The `TableLabels` type is exported from `react-material-expressive`.
+
+```tsx
+<Table aria-label="Proyectos" labels={{scrollArea: "Desplazar proyectos"}}>
+  {/* Table content */}
 </Table>
 ```
 

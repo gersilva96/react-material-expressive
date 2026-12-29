@@ -17,6 +17,9 @@ what to adjust when upgrading.
 
 ### Fixed
 
+- Let keyboard users focus and scroll overflowing tables. The wrapper leaves
+  the tab order when the table fits. Use `labels.scrollArea` to translate its
+  accessible name.
 - Fix the circular `Table.TextContainer` declaration in the ESM and CommonJS
   types so consumers can type-check the package with `skipLibCheck` disabled.
 
