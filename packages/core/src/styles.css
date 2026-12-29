@@ -15,11 +15,11 @@
 @source inline("font-{sans,brand}");
 
 /* ------------------------------------------------------------------ */
-/* M3 design tokens — light scheme (Material Theme Builder export).     */
-/* A new Theme Builder export can replace each color block 1:1.         */
+/* Material Theme Builder base with enhanced contrast for selected roles.
+ * See FOUNDATIONS.md before replacing either scheme. */
 /* ------------------------------------------------------------------ */
 :root {
-  --md-sys-color-primary: rgb(86 89 146);
+  --md-sys-color-primary: rgb(75 78 134);
   --md-sys-color-surface-tint: rgb(86 89 146);
   --md-sys-color-on-primary: rgb(255 255 255);
   --md-sys-color-primary-container: rgb(224 224 255);
@@ -32,7 +32,7 @@
   --md-sys-color-on-tertiary: rgb(255 255 255);
   --md-sys-color-tertiary-container: rgb(169 242 204);
   --md-sys-color-on-tertiary-container: rgb(0 82 55);
-  --md-sys-color-error: rgb(186 26 26);
+  --md-sys-color-error: rgb(144 0 9);
   --md-sys-color-on-error: rgb(255 255 255);
   --md-sys-color-error-container: rgb(255 218 214);
   --md-sys-color-on-error-container: rgb(147 0 10);
@@ -42,7 +42,7 @@
   --md-sys-color-on-surface: rgb(27 27 33);
   --md-sys-color-surface-variant: rgb(228 225 236);
   --md-sys-color-on-surface-variant: rgb(70 70 79);
-  --md-sys-color-outline: rgb(119 118 128);
+  --md-sys-color-outline: rgb(118 117 126);
   --md-sys-color-outline-variant: rgb(199 197 208);
   --md-sys-color-shadow: rgb(0 0 0);
   --md-sys-color-scrim: rgb(0 0 0);
@@ -200,7 +200,7 @@
   --md-sys-z-nav-indicator: -3;
 }
 
-/* M3 design tokens — dark scheme (same Theme Builder export) */
+/* Dark scheme with enhanced error contrast. */
 .dark,
 [data-theme="dark"] {
   --md-sys-color-primary: rgb(191 194 255);
@@ -216,7 +216,7 @@
   --md-sys-color-on-tertiary: rgb(0 56 36);
   --md-sys-color-tertiary-container: rgb(0 82 55);
   --md-sys-color-on-tertiary-container: rgb(169 242 204);
-  --md-sys-color-error: rgb(255 180 171);
+  --md-sys-color-error: rgb(255 215 210);
   --md-sys-color-on-error: rgb(105 0 5);
   --md-sys-color-error-container: rgb(147 0 10);
   --md-sys-color-on-error-container: rgb(255 218 214);

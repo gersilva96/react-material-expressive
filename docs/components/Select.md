@@ -75,4 +75,5 @@ highlights by prefix (200ms buffer).
   tween between two label copies (@material/web technique) — font-size
   never interpolates.
 
-Both surfaces share the [Expressive text field](TextField.md) shape, in-container label and focus ring.
+Both surfaces share the [Expressive text field](TextField.md) shape,
+in-container label, focus ring and error hover colors.

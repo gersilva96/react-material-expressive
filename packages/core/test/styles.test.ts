@@ -51,3 +51,44 @@ describe("NavigationRail items scroll region", () => {
     expect(apply![0]).toContain("overflow-y-auto");
   });
 });
+
+// WCAG 2.2 SC 1.4.6. Test the shipped sRGB tokens without rounding
+// intermediate values. Component state and layout still need browser checks.
+function luminance(block: string, role: string) {
+  const value = block.match(
+    new RegExp(`--md-sys-color-${role}:\\s*rgb\\((\\d+) (\\d+) (\\d+)\\)`),
+  );
+  if (!value) throw new Error(`Missing sRGB role: ${role}`);
+  const [r, g, b] = value.slice(1).map((part) => {
+    const channel = Number(part) / 255;
+    return channel <= 0.04045
+      ? channel / 12.92
+      : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+describe.each([
+  ["light", /:root\s*\{([^}]+)\}/],
+  ["dark", /\[data-theme="dark"\]\s*\{([^}]+)\}/],
+] as const)("%s theme enhanced text contrast", (_, selector) => {
+  const block = css.match(selector)![1];
+  it.each([
+    ["badge", "on-error", "error", 7],
+    ["link", "primary", "surface", 7],
+    ["filled primary action", "on-primary", "primary", 7],
+    ["error label", "error", "error-container", 7],
+    ["error message", "error", "surface", 7],
+    ["unselected wheel value", "outline", "surface-container-lowest", 4.5],
+    ["selected wheel value", "on-surface", "surface-container-lowest", 4.5],
+    ["focused wheel value", "primary", "surface-container-lowest", 4.5],
+  ] as const)(
+    "%s meets its threshold",
+    (_, foreground, background, minimum) => {
+      const a = luminance(block, foreground);
+      const b = luminance(block, background);
+      const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      expect(ratio).toBeGreaterThanOrEqual(minimum);
+    },
+  );
+});

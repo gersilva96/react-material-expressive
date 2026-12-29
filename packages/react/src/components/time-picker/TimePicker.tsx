@@ -278,7 +278,8 @@ function Picker({
       )}
       <div
         className={cn(
-          "flex items-center gap-3",
+          "flex items-center gap-y-3",
+          !horizontal && (modal ? "gap-x-3" : "gap-x-1"),
           horizontal
             ? "flex-wrap justify-center gap-x-13"
             : showDial
@@ -357,7 +358,13 @@ function Picker({
             value={field === "hour" ? hour : time.minutes}
           />
         ) : null}
-        {!modal && modeToggle}
+        {!modal && (
+          // Reserve the 48px hit target around the 40px icon button so
+          // its edges stay inside the row, including when it wraps.
+          <div className="flex size-12 shrink-0 items-center justify-center">
+            {modeToggle}
+          </div>
+        )}
       </div>
       {modal && (
         <div className="flex items-center justify-between">

@@ -2,6 +2,7 @@ import {useId} from "react";
 import {cn} from "../../utils/helpers";
 import {
   fieldSurface,
+  FieldHover,
   FieldIcon,
   FloatingLabel,
   labelColor,
@@ -106,13 +107,7 @@ export function SelectControl({
               {selected ? (selected.label ?? selected.value) : " "}
             </span>
           </button>
-          {/* hover state layer */}
-          {!disabled ? (
-            <span
-              aria-hidden
-              className="ease-md-linear pointer-events-none absolute inset-0 bg-on-surface opacity-0 transition-opacity duration-[15ms] group-hover:opacity-8"
-            />
-          ) : null}
+          {!disabled && <FieldHover error={error} />}
           {label ? (
             <FloatingLabel
               className={labelColor({

@@ -13,10 +13,9 @@ export interface LinkBoxProps extends ComponentProps<"a"> {
 /**
  * Text link that reads as a link: primary color, underlined at rest. Native
  * <a>; client-side routing via onClick or a wrapper. The underline is always
- * present (not color-only) so an inline link is distinguishable from body
- * text without relying on color — WCAG 1.4.1 (M3 publishes no link spec; the
- * primary-vs-text contrast is only 2.64:1 light / 1.31:1 dark). The current
- * page (active) gets a heavier underline, no color change.
+ * present so an inline link remains distinguishable from body text
+ * without relying on color (WCAG 1.4.1). The current page (active)
+ * gets a heavier underline without changing the color.
  */
 function LinkBox({
   active,

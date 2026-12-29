@@ -1,17 +1,17 @@
 {
   "name": "react-material-expressive",
   "version": "2.1.0",
-  "description": "Material 3 Expressive React component library. Framework-agnostic, precompiled CSS, official M3 design tokens.",
+  "description": "Material 3 Expressive components for React with TypeScript, precompiled CSS and customizable design tokens.",
   "author": "Ger Silva",
-  "homepage": "https://github.com/gersilva96/react-material-expressive#readme",
+  "homepage": "https://github.com/gersilva96/material-expressive/tree/main/packages/react#readme",
   "llmsTxt": "./llms.txt",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gersilva96/react-material-expressive.git",
+    "url": "git+https://github.com/gersilva96/material-expressive.git",
     "directory": "packages/react"
   },
   "bugs": {
-    "url": "https://github.com/gersilva96/react-material-expressive/issues"
+    "url": "https://github.com/gersilva96/material-expressive/issues"
   },
   "keywords": [
     "react",
@@ -52,7 +52,7 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "clean": "rimraf dist docs README.md LICENSE CHANGELOG.md llms.txt",
+    "clean": "rimraf dist docs LICENSE CHANGELOG.md llms.txt",
     "build:css": "tailwindcss -i src/styles.css -o dist/styles.css --minify",
     "build:lib": "tsup",
     "copy:themes": "node scripts/copy-themes.mjs",
