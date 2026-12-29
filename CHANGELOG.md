@@ -16,6 +16,11 @@ what to adjust when upgrading.
 - Separate the Material Expressive overview, React package guide and
   shared core documentation. The React package now owns its npm README.
 
+### Fixed
+
+- Show slider values during native touch drags, including both range handles.
+- Allow taps on the range track to adjust the nearer handle without dragging.
+
 ## [2.1.0] - 2026-12-28
 
 ### Added
