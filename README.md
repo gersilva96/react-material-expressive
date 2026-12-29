@@ -1,6 +1,6 @@
 # Material Expressive
 
-[![CI](https://github.com/gersilva96/react-material-expressive/actions/workflows/ci.yml/badge.svg)](https://github.com/gersilva96/react-material-expressive/actions/workflows/ci.yml)
+[![CI](https://github.com/gersilva96/material-expressive/actions/workflows/ci.yml/badge.svg)](https://github.com/gersilva96/material-expressive/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Material Expressive is a community implementation of **Material 3 Expressive
