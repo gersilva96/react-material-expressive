@@ -13,6 +13,8 @@
 @source "./components";
 @source "./elements";
 @source "./layers";
+/* Type-only consumer fixtures must not add utilities to the public CSS. */
+@source not "../test-dts";
 
 /* Public utilities previously detected only in examples and contributor
  * docs at the repository root. Preserve them independently of those files. */

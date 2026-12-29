@@ -23,7 +23,7 @@
     "lint": "eslint . --max-warnings=0",
     "format": "prettier --write .",
     "pack:dry": "npm pack --workspace=react-material-expressive --dry-run",
-    "test:package": "npm pack --workspace=react-material-expressive --dry-run --ignore-scripts --json | node scripts/check-package.mjs"
+    "test:package": "npm pack --workspace=react-material-expressive --dry-run --ignore-scripts --json | node scripts/check-package.mjs && npm run test:types -w react-material-expressive"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

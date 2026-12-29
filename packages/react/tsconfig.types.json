@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "skipLibCheck": false,
+    "types": ["react", "react-dom"]
+  },
+  "include": ["test-dts/**/*.tsx", "dist/index.d.ts", "dist/index.d.cts"],
+  "exclude": ["node_modules"]
+}
