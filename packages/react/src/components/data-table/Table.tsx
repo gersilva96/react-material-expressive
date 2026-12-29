@@ -1,4 +1,4 @@
-import {ComponentProps, useRef, useState} from "react";
+import {ComponentProps, useCallback, useRef, useState} from "react";
 import {useIsomorphicLayoutEffect} from "../../utils/_useIsomorphicLayoutEffect";
 import {cn} from "../../utils/helpers";
 import {TableBody} from "./TableBody";
@@ -38,26 +38,35 @@ function Table({
   const wrapper = useRef<HTMLDivElement>(null);
   const [scrollable, setScrollable] = useState(false);
 
+  const measure = useCallback(() => {
+    const area = wrapper.current;
+    if (!area) return;
+    setScrollable(
+      area.scrollWidth > area.clientWidth ||
+        area.scrollHeight > area.clientHeight,
+    );
+  }, []);
+
+  // Without an observer, data can change between window resize events.
+  useIsomorphicLayoutEffect(() => {
+    if (typeof ResizeObserver === "undefined") measure();
+  });
+
   useIsomorphicLayoutEffect(() => {
     const area = wrapper.current;
     if (!area) return;
-    const measure = () =>
-      setScrollable(
-        area.scrollWidth > area.clientWidth ||
-          area.scrollHeight > area.clientHeight,
-      );
-    measure();
     if (typeof ResizeObserver === "undefined") {
       window.addEventListener("resize", measure);
       return () => window.removeEventListener("resize", measure);
     }
 
     // New rows or wider cells can resize the table without resizing its wrapper.
+    measure();
     const observer = new ResizeObserver(measure);
     observer.observe(area);
     if (area.firstElementChild) observer.observe(area.firstElementChild);
     return () => observer.disconnect();
-  }, []);
+  }, [measure]);
 
   return (
     <div

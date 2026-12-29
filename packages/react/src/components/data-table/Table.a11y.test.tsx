@@ -76,6 +76,37 @@ describe("Table keyboard scrolling", () => {
     expect(disconnect).toHaveBeenCalled();
   });
 
+  it("updates the tab stop for static cell content without ResizeObserver", async () => {
+    vi.stubGlobal("ResizeObserver", undefined);
+    const projects = (text: string) => (
+      <Table>
+        <Table.Body>
+          <Table.Row>
+            <Table.Cell>{text}</Table.Cell>
+          </Table.Row>
+        </Table.Body>
+      </Table>
+    );
+    const {container, rerender} = render(projects("Short"));
+    const area = screen.getByRole("table").parentElement!;
+    // jsdom does not lay out cells or load the precompiled stylesheet.
+    area.style.overflowX = "auto";
+    Object.defineProperties(area, {
+      clientWidth: {value: 390},
+      scrollWidth: {get: () => (area.textContent === "Short" ? 390 : 600)},
+    });
+    rerender(projects("A project with a very long title"));
+    expect(area).toHaveAttribute("tabindex", "0");
+    const results = await axe(container);
+    expect(results.passes.map((rule) => rule.id)).toContain(
+      "scrollable-region-focusable",
+    );
+    expect(results).toHaveNoViolations();
+
+    rerender(projects("Short"));
+    expect(area).not.toHaveAttribute("tabindex");
+  });
+
   it("supports localized names and vertical scrolling without ResizeObserver", () => {
     vi.stubGlobal("ResizeObserver", undefined);
     render(
