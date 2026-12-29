@@ -132,6 +132,8 @@ still come from `styles.css`).
   against enabled options before rendering a mounted target's ID or committing.
 - **Selection**: lists and chip groups share roving focus. ScrollField and
   TimePicker share the wheel and direct-entry primitives in `scroll-field/_Field`.
+  Use `core/scroll-field` for row movement and typed matching. Keep scroll
+  events, timers, text selection and DOM updates in the adapter.
 - **Icons** are always `ReactNode` props; zero icon libraries. Item icons sit
   in a fixed 24×24 box.
 - **Images/links**: no Image/Link components. Media is injectable with
