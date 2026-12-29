@@ -153,14 +153,42 @@ it.each([
     request: 9e-7,
     expected: 4e-7,
   },
+  {
+    index: 0,
+    min: 4,
+    max: 4.00000000000001,
+    low: 4,
+    high: 4.000000000000004,
+    step: 1e-15,
+    request: 4.00000000000001,
+    expected: 4.000000000000003,
+  },
+  {
+    index: 0,
+    min: 0,
+    low: 0.1,
+    high: 0.1 + 0.2,
+    step: 0.1,
+    request: 0.5,
+    expected: 0.2,
+  },
+  {
+    index: 0,
+    min: 0,
+    low: 0.1,
+    high: 0.35,
+    step: 0.1,
+    request: 0.5,
+    expected: 0.25,
+  },
 ])(
   "keeps one decimal step between handles at $low and $high",
-  ({index, min, low, high, step, request, expected}) => {
+  ({index, min, max = 1, low, high, step, request, expected}) => {
     const onChange = vi.fn();
     render(
       <SliderDual
         min={min}
-        max={1}
+        max={max}
         step={step}
         defaultValue={{min: low, max: high}}
         onChange={onChange}
