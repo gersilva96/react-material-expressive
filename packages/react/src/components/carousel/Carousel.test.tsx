@@ -141,3 +141,19 @@ it("links fixed-size masks to native scrolling and cancels them on reduced motio
     vi.unstubAllGlobals();
   }
 });
+
+it("reveals the fixed slot instead of scrolling to an offscreen transformed mask", () => {
+  render(<Carousel layout="hero">{slides}</Carousel>);
+  const links = screen.getAllByRole("link");
+  const last = screen.getAllByRole("listitem").at(-1)!;
+  last.scrollIntoView = vi.fn();
+  const focus = vi.spyOn(links[2], "focus");
+  fireEvent.keyDown(links[0], {key: "End"});
+  expect(last.scrollIntoView).toHaveBeenCalledWith({
+    block: "nearest",
+    inline: "nearest",
+    behavior: "instant",
+  });
+  expect(focus).toHaveBeenCalledWith({preventScroll: true});
+  expect(links[2]).toHaveFocus();
+});

@@ -266,9 +266,18 @@ function Carousel({
         return;
     }
     event.preventDefault();
-    list.children[next]
-      ?.querySelector<HTMLElement>("a,button,[tabindex]")
-      ?.focus();
+    const slot = list.children[next];
+    // A hidden mask can be several slots away from its snap position.
+    // Reveal the actual slot before the browser tries to scroll to the mask.
+    if (masked)
+      slot?.scrollIntoView?.({
+        block: "nearest",
+        inline: "nearest",
+        behavior: "instant",
+      });
+    slot?.querySelector<HTMLElement>("a,button,[tabindex]")?.focus({
+      preventScroll: masked,
+    });
   }
 
   return (

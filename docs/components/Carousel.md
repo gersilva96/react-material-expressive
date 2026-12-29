@@ -67,6 +67,7 @@ interface CarouselItemProps {
 - Multi-browse and hero layouts interpolate masks over fixed-size media as the scroll position changes. Keep important imagery near the middle. The item count adjusts to the available width in multi-browse and start-aligned hero. The preferred width is a sizing hint, with a 120px minimum hint. Centered hero always reserves one large slot.
 - The three masked layouts use a native scroll timeline when available.
   Other browsers apply the same transforms and rounded clips on scroll.
-  The snap slots, media and hit targets move without stretching the content.
+  Keyboard navigation reveals the fixed snap slot before focusing the item,
+  even when its current crop is completely hidden.
 - Reduced motion disables parallax and changing widths in masked layouts. A track narrower than 200px also falls back to uniform widths. The two uncontained layouts preserve their item proportions.
 - Use `trackClassName` to override the default 208px horizontal track height, which includes 8px above and below. The consumer chooses when to switch layouts, particularly when leaving a portrait orientation. See [guidelines](https://m3.material.io/components/carousel/guidelines) and [measurements](https://m3.material.io/components/carousel/specs).
