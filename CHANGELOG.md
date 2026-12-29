@@ -10,6 +10,10 @@ what to adjust when upgrading.
 
 ## [Unreleased]
 
+### Fixed
+
+- Fit full-screen search to the visible area above the keyboard and end editing on Back or selection.
+
 ## [2.1.0] - 2026-12-28
 
 ### Added

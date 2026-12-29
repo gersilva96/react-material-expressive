@@ -119,8 +119,37 @@ function Search({
     active && !fullScreen,
     results,
   );
-  const trap = useFocusTrap(view, fullScreen, "input");
+  const returnTarget = useRef<HTMLElement | null>(null);
+  const trap = useFocusTrap(view, fullScreen, "input", undefined, returnTarget);
   useScrollLock(fullScreen);
+
+  useIsomorphicLayoutEffect(() => {
+    const node = view.current;
+    if (!fullScreen || !node) return;
+    returnTarget.current = null;
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+
+    // A soft keyboard can shrink and pan the visual viewport without
+    // resizing the fixed containing block. Leave pinch zoom to the user.
+    const reset = () => {
+      node.style.removeProperty("top");
+      node.style.removeProperty("height");
+    };
+    const fit = () => {
+      if (viewport.scale > 1) return reset();
+      node.style.top = viewport.offsetTop + "px";
+      node.style.height = viewport.height + "px";
+    };
+    fit();
+    viewport.addEventListener("resize", fit);
+    viewport.addEventListener("scroll", fit);
+    return () => {
+      viewport.removeEventListener("resize", fit);
+      viewport.removeEventListener("scroll", fit);
+      reset();
+    };
+  }, [fullScreen]);
 
   useEffect(() => {
     if (
@@ -138,15 +167,19 @@ function Search({
   }, [open, fullScreen]);
 
   const input = () => wrapper.current?.querySelector("input");
-  const close = () => {
-    input()?.focus({preventScroll: true});
+  const close = (reason: "back" | "result" | "escape") => {
+    // Back and selection end editing. Let the trap restore focus once
+    // instead of briefly waking the on-screen keyboard on dismissal.
+    if (fullScreen && reason !== "escape")
+      returnTarget.current = wrapper.current;
+    else input()?.focus({preventScroll: true});
     setActive(false);
   };
   const handleKey = (event: KeyboardEvent) => {
     if (event.key === "Escape" && active) {
       event.preventDefault();
       event.stopPropagation();
-      close();
+      close("escape");
       return;
     }
     if (fullScreen) trap(event);
@@ -182,7 +215,7 @@ function Search({
       className={cn(
         "flex flex-col overflow-y-auto py-2",
         fullScreen
-          ? "min-h-0 flex-1"
+          ? "min-h-0 min-w-0 flex-1 overflow-x-hidden overscroll-contain"
           : "fixed z-[var(--md-sys-z-dropdown)] rounded-medium bg-surface-container-high shadow-mm-3 [--menu-clip-bleed:-24px]",
         !fullScreen &&
           (exiting
@@ -220,7 +253,7 @@ function Search({
           (event.target as Element).closest("[data-search-item]") &&
           !event.defaultPrevented
         )
-          close();
+          close("result");
       }}>
       {result}
     </div>
@@ -229,9 +262,11 @@ function Search({
     <div
       ref={wrapper}
       role="search"
+      aria-label={l.search}
+      tabIndex={-1}
       style={anchorName ? {anchorName} : undefined}
       className={cn(
-        "relative h-14 w-full min-w-0 max-w-[720px] text-on-surface",
+        "relative h-14 w-full min-w-0 max-w-[720px] rounded-[28px] text-on-surface focus-visible:outline-3 focus-visible:outline-secondary",
         className,
       )}
       onKeyDown={handleKey}
@@ -262,7 +297,7 @@ function Search({
         tabIndex={fullScreen ? -1 : undefined}
         className={
           fullScreen
-            ? "fixed inset-0 z-[var(--md-sys-z-modal)] flex flex-col bg-surface-container-low p-3"
+            ? "fixed inset-x-0 top-0 z-[var(--md-sys-z-modal)] flex h-dvh flex-col overflow-hidden bg-surface-container-low p-3"
             : open && mounted
               ? "relative z-[var(--md-sys-z-dropdown)]"
               : undefined
@@ -284,7 +319,7 @@ function Search({
             <button
               type="button"
               aria-label={l.back}
-              onClick={close}
+              onClick={() => close("back")}
               className="state-layer ml-1 flex size-12 shrink-0 items-center justify-center rounded-full text-on-surface-variant">
               <svg
                 aria-hidden

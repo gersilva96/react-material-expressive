@@ -97,7 +97,7 @@ describe("Search", () => {
     expect(pick).toHaveBeenCalledOnce();
   });
 
-  it("retains the same input, query and focus when leaving full-screen search", async () => {
+  it("returns from full-screen search to the bar without refocusing the editable field", async () => {
     const user = userEvent.setup();
     const ref = createRef<HTMLInputElement>();
     render(
@@ -115,11 +115,21 @@ describe("Search", () => {
     expect(input).toHaveFocus();
     await user.click(screen.getByRole("button", {name: "Volver"}));
     expect(screen.queryByRole("dialog")).toBeNull();
-    expect(input).toHaveFocus();
+    expect(screen.getByRole("search")).toHaveFocus();
+    expect(input).not.toHaveFocus();
+    expect(ref.current).toBe(input);
     expect(input).toHaveValue("abc");
     expect(document.body.style.overflow).toBe("");
-    fireEvent.input(input, {target: {value: "abcd"}});
+    await user.tab();
+    expect(input).toHaveFocus();
     expect(screen.getByRole("dialog")).toBeInTheDocument();
+    await user.keyboard("{ArrowDown}{Escape}");
+    expect(input).toHaveFocus();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    await user.type(input, "d");
+    await user.click(screen.getByText("One"));
+    expect(screen.getByRole("search")).toHaveFocus();
+    expect(input).toHaveValue("abcd");
   });
 });
 
@@ -238,6 +248,53 @@ it("links the portaled panel to its own field when CSS anchoring is available", 
       second.closest<HTMLElement>('[role="search"]')!.style.anchorName;
     expect(secondId).not.toBe(firstId);
     expect(secondPanel.style.positionAnchor).toBe(secondId);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
+it("fits full-screen results above the keyboard and releases the viewport on close", async () => {
+  const viewport = Object.assign(new EventTarget(), {
+    height: 650,
+    offsetTop: 0,
+    scale: 1,
+  });
+  vi.stubGlobal("visualViewport", viewport);
+  try {
+    const user = userEvent.setup();
+    render(
+      <Search layout="full-screen" result={<Search.Item label="Recent" />}>
+        <Search.Input />
+      </Search>,
+    );
+    const input = screen.getByRole("searchbox");
+    await user.click(input);
+    const dialog = screen.getByRole("dialog");
+    expect(dialog.style.height).toBe("650px");
+    expect(dialog).toHaveClass("overflow-hidden");
+    const results = screen.getByRole("group", {name: "Search results"});
+    expect(results).toHaveClass(
+      "min-h-0",
+      "overflow-y-auto",
+      "overflow-x-hidden",
+    );
+    expect(results).not.toContainElement(input);
+    viewport.height = 276;
+    viewport.dispatchEvent(new Event("resize"));
+    viewport.offsetTop = 40;
+    viewport.dispatchEvent(new Event("scroll"));
+    expect(dialog.style.height).toBe("276px");
+    expect(dialog.style.top).toBe("40px");
+    viewport.scale = 2;
+    viewport.dispatchEvent(new Event("resize"));
+    expect(dialog.style.height).toBe("");
+    viewport.scale = 1;
+    viewport.dispatchEvent(new Event("resize"));
+    await user.keyboard("{Escape}");
+    viewport.dispatchEvent(new Event("resize"));
+    expect(dialog.style.height).toBe("");
+    expect(dialog.style.top).toBe("");
+    expect(input).toHaveFocus();
   } finally {
     vi.unstubAllGlobals();
   }
