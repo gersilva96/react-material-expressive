@@ -3,40 +3,85 @@ name: Release
 # Keep this filename and repository URL in sync with the React trusted publisher.
 on:
   push:
+    branches: [main]
+    paths: [packages/react/package.json]
     tags:
       - "v[0-9]+.[0-9]+.[0-9]+"
 
 permissions:
-  contents: write
-  id-token: write
+  contents: read
 
 concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  release:
+  stage:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           registry-url: "https://registry.npmjs.org"
-      - name: Check main ancestry, React version and release notes
+      - name: Select a stable React version bump with release notes
+        id: candidate
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git show "$BEFORE:packages/react/package.json" > "$RUNNER_TEMP/previous.json"
+          version=$(node scripts/react-release.mjs --stage "$RUNNER_TEMP/previous.json")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Verify and pack React
+        if: steps.candidate.outputs.version != ''
+        run: |
+          npm ci --engine-strict
+          npm run lint
+          npm run typecheck
+          npm test
+          npm run build
+          npm run test:package
+          npm pack --workspace=react-material-expressive --ignore-scripts --pack-destination "$RUNNER_TEMP"
+      - name: Submit the verified tarball for manual npm approval
+        if: steps.candidate.outputs.version != ''
+        env:
+          VERSION: ${{ steps.candidate.outputs.version }}
+        run: |
+          file="$RUNNER_TEMP/react-material-expressive-$VERSION.tgz"
+          sha512sum "$file"
+          npm stage publish "$file" --provenance --access public --registry=https://registry.npmjs.org/
+
+  github-release:
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Verify the tag and the package already approved on npm
         run: |
           git merge-base --is-ancestor HEAD refs/remotes/origin/main
           node scripts/react-release.mjs "$GITHUB_REF_NAME" > "$RUNNER_TEMP/release-notes.md"
-          test -s "$RUNNER_TEMP/release-notes.md"
-      - name: Update npm (trusted publishing needs >= 11.5.1)
-        run: npm install -g npm@latest
-      - run: npm ci
-      - run: npm run test:release
-      # The React workspace runs prepublishOnly and prepack. npm uses OIDC.
-      - name: Publish React to npm with provenance
-        run: npm publish --workspace=react-material-expressive
+          version="${GITHUB_REF_NAME#v}"
+          published=$(npm view "react-material-expressive@$version" dist.integrity --registry=https://registry.npmjs.org/ --prefer-online)
+          npm ci --engine-strict
+          npm run test:release
+          npm pack --workspace=react-material-expressive --pack-destination "$RUNNER_TEMP"
+          file="$RUNNER_TEMP/react-material-expressive-$version.tgz"
+          test "$published" = "sha512-$(openssl dgst -sha512 -binary "$file" | openssl base64 -A)"
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
