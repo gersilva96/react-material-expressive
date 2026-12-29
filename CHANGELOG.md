@@ -13,6 +13,7 @@ what to adjust when upgrading.
 ### Fixed
 
 - Keep the active option tied to its value when Select and Combobox results change.
+- Start upward keyboard navigation at the last enabled combobox result after typing.
 
 ## [2.1.1] - 2026-12-29
 

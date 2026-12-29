@@ -100,7 +100,9 @@ function CountryPicker() {
 `ArrowDown`/`ArrowUp` open the popover (then move the active option, skipping
 disabled, wrapping); `Home`/`End` jump; `Enter` commits the active option;
 `Escape` and `Tab` close and revert the input text to the selected option's
-label. Typing fires `onInputChange` and keeps the popover open.
+label. Typing fires `onInputChange` and keeps the popover open. With no active
+option after typing, `ArrowUp` highlights the last enabled result and
+`ArrowDown` highlights the first.
 
 The active option follows its value when results reorder. Removing or disabling it,
 or showing the loading row, clears the highlight without committing a selection.
