@@ -68,3 +68,17 @@ it("keeps handles inside the track and gaps beside them", () => {
     trailingGap: 8,
   });
 });
+
+it("retains distinct steps at fine precision and ignores grid noise", () => {
+  const precise = moveHandle(
+    {min: 4, max: 4.000000000000004},
+    "min",
+    4.00000000000001,
+    1e-15,
+    4,
+  );
+  expect(precise.min).toBe(4.000000000000003);
+  expect(precise.min).toBeLessThan(precise.max);
+  expect(moveHandle({min: 0, max: 0.1 + 0.2}, "min", 0.5, 0.1).min).toBe(0.2);
+  expect(moveHandle({min: 0, max: 0.35}, "min", 0.5, 0.1).min).toBe(0.25);
+});
