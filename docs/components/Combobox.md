@@ -106,6 +106,8 @@ option after typing, `ArrowUp` highlights the last enabled result and
 
 The active option follows its value when results reorder. Removing or disabling it,
 or showing the loading row, clears the highlight without committing a selection.
+While results are open, `Enter` only accepts an active option. Close the
+popover before pressing `Enter` to submit the surrounding form.
 
 ## Gotchas
 

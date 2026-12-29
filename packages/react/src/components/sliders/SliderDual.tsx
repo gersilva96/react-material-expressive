@@ -163,7 +163,7 @@ function SliderDual({
         max={max}
         min={min}
         onChange={(event) => {
-          update(moveHandle(val, "min", Number(event.target.value), step));
+          update(moveHandle(val, "min", Number(event.target.value), step, min));
         }}
         step={step}
         type="range"
@@ -188,7 +188,7 @@ function SliderDual({
         max={max}
         min={min}
         onChange={(event) => {
-          update(moveHandle(val, "max", Number(event.target.value), step));
+          update(moveHandle(val, "max", Number(event.target.value), step, min));
         }}
         step={step}
         type="range"
