@@ -1,6 +1,7 @@
 import {fireEvent, render, screen} from "@testing-library/react";
 import {axe} from "jest-axe";
 import {describe, expect, it, vi} from "vitest";
+import {ComboboxFilled} from "./ComboboxFilled";
 import {ComboboxOutlined} from "./ComboboxOutlined";
 
 const options = [
@@ -57,7 +58,11 @@ describe("Combobox a11y", () => {
 
   it("links supporting text and error via aria-describedby / aria-invalid", () => {
     const {rerender} = render(
-      <ComboboxOutlined label="Fruit" options={options} supportingText="Hint" />,
+      <ComboboxOutlined
+        label="Fruit"
+        options={options}
+        supportingText="Hint"
+      />,
     );
     let combobox = screen.getByRole("combobox");
     const describedBy = combobox.getAttribute("aria-describedby");
@@ -65,7 +70,12 @@ describe("Combobox a11y", () => {
     expect(document.getElementById(describedBy!)).toHaveTextContent("Hint");
 
     rerender(
-      <ComboboxOutlined error errorText="Required" label="Fruit" options={options} />,
+      <ComboboxOutlined
+        error
+        errorText="Required"
+        label="Fruit"
+        options={options}
+      />,
     );
     combobox = screen.getByRole("combobox");
     expect(combobox).toHaveAttribute("aria-invalid", "true");
@@ -109,7 +119,9 @@ describe("Combobox a11y", () => {
 
   it("moves the active option with the arrows and commits on Enter", () => {
     const onChange = vi.fn();
-    render(<ComboboxOutlined label="Fruit" onChange={onChange} options={options} />);
+    render(
+      <ComboboxOutlined label="Fruit" onChange={onChange} options={options} />,
+    );
     const combobox = screen.getByRole("combobox");
     fireEvent.keyDown(combobox, {key: "ArrowDown"}); // open, highlight Apple
     fireEvent.keyDown(combobox, {key: "ArrowDown"}); // -> Banana
@@ -119,7 +131,9 @@ describe("Combobox a11y", () => {
   });
 
   it("reverts the input text to the selected label on Escape", () => {
-    render(<ComboboxOutlined defaultValue="apple" label="Fruit" options={options} />);
+    render(
+      <ComboboxOutlined defaultValue="apple" label="Fruit" options={options} />,
+    );
     const combobox = screen.getByRole("combobox");
     expect(combobox).toHaveValue("Apple");
     fireEvent.change(combobox, {target: {value: "xyz"}});
@@ -160,7 +174,11 @@ describe("Combobox a11y", () => {
 
   it("has no accessibility violations, closed and open", async () => {
     const {container} = render(
-      <ComboboxOutlined label="Fruit" options={options} supportingText="Hint" />,
+      <ComboboxOutlined
+        label="Fruit"
+        options={options}
+        supportingText="Hint"
+      />,
     );
     const rules = {"color-contrast": {enabled: false}};
     expect(await axe(container, {rules})).toHaveNoViolations();
@@ -170,5 +188,30 @@ describe("Combobox a11y", () => {
     expect(
       await axe(document.body, {rules: {...rules, region: {enabled: false}}}),
     ).toHaveNoViolations();
+  });
+});
+
+describe.each([
+  ["filled", ComboboxFilled],
+  ["outlined", ComboboxOutlined],
+] as const)("%s combobox result entry", (_, Control) => {
+  it.each([
+    ["ArrowUp", "D"],
+    ["ArrowDown", "A"],
+  ])("enters at the enabled edge on %s after typing", (key, expected) => {
+    const onChange = vi.fn();
+    const choices = [{value: "A"}, {value: "B"}, {value: "C"}, {value: "D"}];
+    render(<Control options={choices} onChange={onChange} />);
+    const input = screen.getByRole("combobox");
+    fireEvent.change(input, {target: {value: "x"}});
+    expect(input).not.toHaveAttribute("aria-activedescendant");
+    fireEvent.keyDown(input, {key});
+    expect(input).toHaveAttribute(
+      "aria-activedescendant",
+      screen.getByRole("option", {name: expected}).id,
+    );
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.keyDown(input, {key: "Enter"});
+    expect(onChange).toHaveBeenCalledWith(expected);
   });
 });

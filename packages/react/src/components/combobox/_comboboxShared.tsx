@@ -189,7 +189,10 @@ export function useCombobox({
         break;
       case "ArrowUp":
         event.preventDefault();
-        if (isOpen) setHighlighted(move(highlighted, -1));
+        if (isOpen)
+          setHighlighted(
+            move(highlighted < 0 ? options.length : highlighted, -1),
+          );
         else open();
         break;
       case "Home":
