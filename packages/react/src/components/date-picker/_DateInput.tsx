@@ -1,7 +1,11 @@
 import {ReactNode, useEffect, useRef, useState} from "react";
 import {useIsomorphicLayoutEffect} from "../../utils/_useIsomorphicLayoutEffect";
 import {InputOutlined} from "../text-field/InputOutlined";
-import {formatShort, parseDate, dateHint} from "./_dateUtils";
+import {
+  formatShort,
+  parseDate,
+  dateHint,
+} from "@material-expressive/core/dates";
 
 export const calendarIcon = (
   <svg aria-hidden className="h-6 w-6 fill-current" viewBox="0 0 24 24">

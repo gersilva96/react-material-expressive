@@ -11,7 +11,7 @@ import {
   isWithin,
   startOfDay,
   weekdayLabels,
-} from "./_dateUtils";
+} from "@material-expressive/core/dates";
 
 export interface CalendarLabels {
   /** aria-label for the next-month button. Default "Next month". */

@@ -18,19 +18,39 @@ precompiled CSS and runtime token theming. `CLAUDE.md` is just a pointer
 
 ## Architecture
 
-This public repository uses npm workspaces. The root package is marked
-`private: true` to prevent accidental publication. It manages shared tooling,
-CI, documentation and the single lockfile. Only `packages/react/`
-produces the public `react-material-expressive` package. Keep the repository
-URL and consumer entry points stable. Use root npm scripts unless working
-on a workspace-specific task. Source and build paths below are relative to
-`packages/react/` unless otherwise noted.
+This public MIT repository uses npm workspaces. The root owns shared tooling,
+CI, documentation and the single lockfile. Both the root and `packages/core`
+set `private: true` to prevent npm publication. Only `packages/react` produces
+a consumer package, `react-material-expressive`. Keep its repository URL and
+consumer entry points stable. Run npm scripts from the repository root.
+
+### Shared core
+
+- `packages/core/src` owns the design tokens, shared component CSS, motion,
+  raw Tailwind theme and pure calculations for dates, carousel layout,
+  navigation, sliders and progress geometry. Keep shared code independent
+  of React, the DOM and other runtime packages. Test it in Node.
+- Declare explicit subpaths in `packages/core/package.json`. npm links
+  `@material-expressive/core` locally. Adapters import individual subpaths,
+  bundle the code and types, and compile the shared CSS with their own
+  source paths. Never require a separate core install or re-export its
+  internal modules through a consumer barrel.
+- Every framework owns its rendering, hooks or reactive state, event
+  handling, focus management and accessible markup. Reuse the shared
+  tokens and algorithms. Keep regressions for shared behavior in
+  `packages/core/test` and interaction tests with each adapter.
+- Regenerate `packages/core/src/loading-indicator.ts` from its script. Never
+  hand-edit it. The generator also writes previews to a temporary directory.
+
+### React workspace
+
+Paths in the following sections are relative to `packages/react/` unless
+otherwise noted.
 
 ```
 packages/react/src/
 ├── index.ts                  # root barrel ("use client") → re-exports components, elements, layers
-├── styles.css                # precompiled-CSS source (tokens + utilities + classes)
-├── theme.css                 # Tailwind v4 partial (@theme inline) — also published raw for extension
+├── styles.css                # Tailwind entry, shared styles import and React source paths
 ├── components/<folder>/      # one folder per component; sub-parts co-located
 │   ├── _useDismissable.ts    # internal: overlays with exit animation
 │   ├── _useOutsideClose.ts   # internal: close on outside click
@@ -41,7 +61,7 @@ packages/react/src/
 ├── elements/common/          # primitives (Amount, Checkbox, Switch, Img…)
 │   └── _media.tsx            # internal: media-injection contract + native <img>
 ├── layers/                   # Container, Section
-└── utils/                    # internal only (not exported): cn, getSrc, theme, navigation, _useControlled, _ripple
+└── utils/                    # internal only (not exported): cn, getSrc, theme, _useControlled, _ripple
 ```
 
 Single root export (one tsup entry): `.` (all components, elements and
@@ -81,7 +101,7 @@ still come from `styles.css`).
 - **Overlay z-index via tokens**: every overlay layer goes through the
   `--md-sys-z-*` scale as a full literal (`z-[var(--md-sys-z-menu)]`), never a
   hard-coded `z-40`/`z-index`. The scale (base→raised→sticky→dropdown→menu→
-  tooltip→modal→snackbar) is defined in `styles.css` `:root` and documented in
+  tooltip→modal→snackbar) is defined in `packages/core/src/styles.css` `:root` and documented in
   FOUNDATIONS.md → Stacking & z-index. Intra-component stacking (sliders,
   avatars, the icon-over-fill) stays a local literal — only overlays tokenize.
 - **Search layering**: leave the resting input in normal flow. Reveal obscured fields
@@ -161,8 +181,10 @@ breaking change is planned.
 | `npm run build:css`                     | compile `packages/react/src/styles.css` → `packages/react/dist/styles.css`           |
 | `npm run build:lib`                     | tsup: ESM (.js) + CJS (.cjs) + dts for the root entry             |
 | `npm run copy:themes`                   | copy raw `theme.css`, stamp `"use client"` on the entry           |
-| `npm test` | React release guard tests and Vitest (render + a11y assertions) |
-| `npm run test:watch` | Run Vitest in watch mode |
+| `npm test` | React release guards, core tests in Node and React tests in jsdom |
+| `npm run test:core` | Test shared logic and styles without React or a browser |
+| `npm run generate:indicator -w @material-expressive/core` | Regenerate the shared loading indicator paths |
+| `npm run test:watch` | Run the React tests in watch mode |
 | `npm run test:release` | Check stable React tag and changelog handling without a publication |
 | `npm run test:package` | Check package files, CSS, client directives and both declaration formats after a build |
 | `npm run test:types -w react-material-expressive` | Check the built ESM and CommonJS declarations and consumer examples with strict TypeScript |
@@ -177,10 +199,12 @@ breaking change is planned.
   version on every Node version in CI. Verify changes with a clean `npm ci`,
   `npm ls esbuild`, `npm audit` and the full package checks on the CI matrix.
 
-- The build compiles the CSS with the Tailwind CLI, then tsup emits
-  ESM + CJS + dts for the single root entry; `scripts/copy-themes.mjs` copies
-  `theme.css` raw and stamps `"use client"` at byte 0 of the entry (tsup's
-  banner doesn't survive esbuild) — this is what makes the package RSC/SSR-safe.
+- The React build compiles shared CSS with the Tailwind CLI. tsup bundles
+  the core into ESM and CJS. Its declaration build maps the same subpaths
+  to the shared sources to inline types. Keep both formats self-contained
+  and run `npm run test:package` after every build. `scripts/copy-themes.mjs`
+  copies the shared raw `theme.css` and stamps `"use client"` at byte 0 of
+  both JavaScript entries.
 - Keep `README.md`, `LICENSE`, `CHANGELOG.md`, `llms.txt` and `docs/components/*.md`
   at the repository root. The build copies them into the workspace using
   `packages/react/scripts/copy-docs.mjs`. Those copies are ignored and cleaned

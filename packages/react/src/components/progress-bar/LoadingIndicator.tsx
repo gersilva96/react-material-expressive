@@ -3,14 +3,14 @@ import {
   MORPH_SPLINES,
   MORPH_TIMES,
   MORPH_VALUES,
-} from "./_loadingIndicatorShapes";
+} from "@material-expressive/core/loading-indicator";
 
 /* The M3 active indicator is the EXACT MaterialShapes morph
  * (SoftBurst → Cookie9 → Pentagon → Pill → Sunny → Cookie4 → Oval): the
- * keyframe paths in `_loadingIndicatorShapes` are generated 1:1 from the
- * androidx.graphics.shapes geometry (RoundedPolygon corner-rounding + Morph)
- * by scripts/gen-loading-indicator.mjs. The svg is the 48dp container (the
- * Compose draw surface), NOT the 38dp active size: the shapes scale to the
+ * shared generator in packages/core/scripts/gen-loading-indicator.mjs
+ * produces keyframe paths from the androidx.graphics.shapes geometry
+ * (RoundedPolygon corner-rounding + Morph). The SVG uses the 48dp
+ * Compose draw surface. The shapes scale to the
  * 38dp nominal but the spring overshoot pulses them larger, and a 38px svg
  * would clip the pulse peak (svg defaults to overflow:hidden). Paths are
  * centered at the origin (a translate(24 24) group positions them in the 48px

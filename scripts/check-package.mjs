@@ -9,6 +9,8 @@ assert.equal(packs.length, 1);
 const [pack] = packs;
 assert.equal(pack.name, "react-material-expressive");
 const workspace = "packages/react";
+const core = JSON.parse(readFileSync("packages/core/package.json", "utf8"));
+assert.equal(core.private, true, "The shared core must stay unpublished");
 const files = pack.files.map(({path}) => path);
 const docs = readdirSync("docs/components")
   .filter((name) => name.endsWith(".md"))
@@ -38,6 +40,25 @@ for (const entry of ["dist/index.js", "dist/index.cjs"]) {
     /^["']use client["'];/,
   );
 }
+// Workspace links can hide missing types or runtime code in local tests.
+// Source maps can name the original files, but shipped imports must stand alone.
+for (const file of [
+  "package.json",
+  ...dist.filter((f) => !f.endsWith(".map")),
+]) {
+  const content = readFileSync(join(workspace, file), "utf8");
+  assert.doesNotMatch(
+    content,
+    /["'](?:@material-expressive\/core(?:\/|["'])|(?:\.\.\/)+core\/)/,
+    `Unexpected internal workspace reference in ${file}`,
+  );
+}
+assert.ok(
+  readFileSync(join(workspace, "dist/theme.css")).equals(
+    readFileSync("packages/core/src/theme.css"),
+  ),
+  "The raw theme must match the shared source",
+);
 // These selectors used to come from examples outside the workspace.
 const css = readFileSync(join(workspace, "dist/styles.css"), "utf8");
 for (const name of [

@@ -2,7 +2,7 @@ import {ReactNode} from "react";
 import {cn} from "../../utils/helpers";
 import {useControlled} from "../../utils/_useControlled";
 import {SliderTrack, axisClass, centerClass, position} from "./_SliderTrack";
-import {SLIDER_SIZES, SliderSize} from "./_sliderSizes";
+import {SLIDER_SIZES, SliderSize} from "@material-expressive/core/sliders";
 
 export interface SliderLabels {
   /** Accessible name (aria-label) for the range input. Default "Slider". */

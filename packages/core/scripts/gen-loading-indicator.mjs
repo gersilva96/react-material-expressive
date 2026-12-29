@@ -30,11 +30,16 @@
  * of this file asserts that property (no intermediate extent < 85% of the
  * smaller endpoint's extent).
  *
- * Run: `node scripts/gen-loading-indicator.mjs`
- * Writes: /tmp/loader-out.json and /tmp/shape-<name>.svg (sanity renders).
+ * Run: `npm run generate:indicator -w @material-expressive/core` from the root
+ * Writes the data module and temporary JSON/SVG previews for inspection.
  */
 
-import {writeFileSync} from "node:fs";
+import {mkdtempSync, writeFileSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+
+const previews = mkdtempSync(join(tmpdir(), "material-indicator-"));
+console.log("Indicator previews", previews);
 
 /* =========================================================================
  * Point.kt + Utils.kt  (a Point is a plain [x, y] tuple here)
@@ -2473,7 +2478,7 @@ assert(
   `splines (${splineList.length}) must equal keyframes-1 (${valueList.length - 1})`,
 );
 
-// 2) Sanity-render each base shape into /tmp/shape-<name>.svg + report bbox,
+// 2) Sanity-render each base shape into a temporary SVG + report bbox,
 //    cubic count and lobe count (local maxima of radius about the centroid).
 function svgForShape(polygon) {
   // place the normalized [0,1] shape into a 0..38 box (scale by 38).
@@ -2632,7 +2637,7 @@ const expectedLobes = {
 
 const shapeReport = {};
 for (const [name, poly] of Object.entries(baseShapes)) {
-  writeFileSync(`/tmp/shape-${name}.svg`, svgForShape(poly));
+  writeFileSync(join(previews, `shape-${name}.svg`), svgForShape(poly));
   const b = poly.calculateBounds(new Float64Array(4), false);
   const peaks = countDistinctPeaks(poly);
   shapeReport[name] = {
@@ -2772,12 +2777,12 @@ const out = {
   errors,
 };
 
-writeFileSync("/tmp/loader-out.json", JSON.stringify(out, null, 2));
+writeFileSync(join(previews, "loader-out.json"), JSON.stringify(out, null, 2));
 
 // Emit the component data module (the only thing that ships — this script is
 // dev-only). LoadingIndicator imports these three constants.
 const dataFile = new URL(
-  "../src/components/progress-bar/_loadingIndicatorShapes.ts",
+  "../src/loading-indicator.ts",
   import.meta.url,
 );
 writeFileSync(

@@ -1,7 +1,11 @@
 import {ReactNode} from "react";
 import {cn} from "../../utils/helpers";
 import {Spinner} from "../../elements/common/_Spinner";
-import {outlineLength, sampleProfile, toPath} from "./_shapes";
+import {
+  outlineLength,
+  sampleProfile,
+  toPath,
+} from "@material-expressive/core/shapes";
 
 /* Wavy ring (M3 Expressive circular tokens): amplitude 1.6dp, wavelength
  * 15dp, baseline size 48. The wave travels one wavelength per second
