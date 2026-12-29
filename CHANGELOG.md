@@ -12,6 +12,7 @@ what to adjust when upgrading.
 
 ### Fixed
 
+- Match carousel drag distance to tile spacing and keep content centered as tiles resize.
 - Keep the active option tied to its value when Select and Combobox results change.
 - Start upward keyboard navigation at the last enabled combobox result after typing.
 - Preserve decimal step precision when the range slider handles meet.

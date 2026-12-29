@@ -2,6 +2,7 @@ import {describe, expect, it} from "vitest";
 import {
   carouselGrid,
   carouselMask,
+  carouselTranslations,
   carouselAspectRatio,
   carouselMaxWidth,
 } from "@material-expressive/core/carousel";
@@ -91,6 +92,21 @@ it.each(["multi-browse", "hero", "centered-hero"] as const)(
         const tile = frame(i);
         const ltr = carouselMask(tile, grid.large, false);
         const rtl = carouselMask(tile, grid.large, true);
+        for (const rtl of [true, false]) {
+          const [leftClip, rightClip, media] = carouselTranslations(
+            tile,
+            grid.large,
+            rtl,
+          );
+          const slot = rtl
+            ? -tile.offset - tile.size + grid.large
+            : tile.offset;
+          expect(leftClip).toBeCloseTo(slot);
+          expect(grid.large + rightClip).toBeCloseTo(tile.size);
+          expect(leftClip + rightClip + media + grid.large / 2).toBeCloseTo(
+            slot + tile.size / 2,
+          );
+        }
         expect(grid.large - ltr.left - ltr.right).toBeCloseTo(tile.size);
         expect(rtl.left).toBeCloseTo(ltr.right);
         expect(rtl.translateX).toBeCloseTo(-ltr.translateX);
@@ -105,4 +121,53 @@ it("clamps the preferred width and the uncontained tile ratio", () => {
   expect(carouselAspectRatio(1.5)).toBe(1.5);
   expect(carouselMaxWidth(64)).toBe(120);
   expect(carouselMaxWidth(400)).toBe(400);
+});
+
+describe.each(["multi-browse", "hero", "centered-hero"] as const)(
+  "%s drag",
+  (layout) => {
+    it.each([280, 360, 850, 1200])(
+      "uses the large tile pitch and fixed gaps at %ipx",
+      (width) => {
+        const count = 8;
+        const grid = carouselGrid(layout, count, width, 400);
+        expect(grid.stride).toBeCloseTo(grid.large + 8);
+        expect(count * grid.stride + grid.trailingSpace - width).toBeCloseTo(
+          grid.distance,
+        );
+        for (let sample = 0; sample <= 64; sample++) {
+          const scroll = (grid.distance * sample) / 64;
+          const frame = grid.frame(scroll);
+          let previousEnd;
+          for (let i = 0; i < count; i++) {
+            const tile = frame(i);
+            if (tile.size < 0.01) continue;
+            const left = i * grid.stride - scroll + tile.offset;
+            expect(tile.crop + grid.large / 2).toBeCloseTo(tile.size / 2);
+            if (previousEnd !== undefined)
+              expect(left - previousEnd).toBeCloseTo(8);
+            previousEnd = left + tile.size;
+          }
+        }
+      },
+    );
+
+    it("keeps the next item moving through a slow drag", () => {
+      const grid = carouselGrid(layout, 6, 360, 400);
+      const center = (scroll: number) => {
+        const tile = grid.frame(scroll)(1);
+        return grid.stride - scroll + tile.offset + tile.crop + grid.large / 2;
+      };
+      for (const x of [0, 20, 50, 100]) {
+        expect(center(x) - center(x + 10)).toBeGreaterThan(5);
+      }
+    });
+  },
+);
+
+it("leaves one slide entirely visible without any scroll range", () => {
+  const grid = carouselGrid("hero", 1, 320, 400);
+  expect(grid.distance).toBe(0);
+  expect(grid.trailingSpace).toBe(0);
+  expect(grid.stride).toBe(320);
 });

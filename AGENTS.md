@@ -37,9 +37,10 @@ consumer entry points stable. Run npm scripts from the repository root.
 - Keep slider geometry in logical percentages. Adapters apply native range
   inputs, orientation, touch feedback and CSS clipping to the shared layout.
 - Keep carousel snap positions, sizing bounds, crop interpolation and RTL
-  mask geometry in the core. React applies transforms and clip paths to
-  fixed-size media. Use the same geometry for native scroll timelines and
-  the scroll-event fallback.
+  mask geometry in the core. A snap advances one large tile plus its gap.
+  Reserve preview space at the end of the track. React translates two fixed
+  rounded clips and an unscaled media layer using the same offsets for native
+  scroll timelines and the scroll-event fallback.
 - Declare explicit subpaths in `packages/core/package.json`. npm links
   `@material-expressive/core` locally. Adapters import individual subpaths,
   bundle the code and types, and compile the shared CSS with their own
