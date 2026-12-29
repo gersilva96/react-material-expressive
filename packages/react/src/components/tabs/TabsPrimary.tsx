@@ -95,7 +95,10 @@ export function onTabListKeyDown(
   const buttons = event.currentTarget.querySelectorAll<HTMLElement>(
     '[role="tab"]:not(:disabled)',
   );
-  buttons[next]?.focus();
+  const button = buttons[next];
+  button?.focus();
+  // Native focus can leave a partially visible tab clipped on narrow rows.
+  button?.scrollIntoView?.({block: "nearest", inline: "nearest"});
 }
 
 export interface TabItem {
@@ -153,7 +156,10 @@ function TabsPrimary({
   return (
     <div className={cn("flex h-fit w-full flex-col", className)}>
       <div
-        className="flex flex-row items-stretch overflow-x-auto border-b border-outline-variant"
+        className={cn(
+          "flex items-stretch overflow-x-auto overflow-y-hidden border-b border-outline-variant",
+          hasIcons ? "min-h-16" : "min-h-12",
+        )}
         onKeyDown={(event) => onTabListKeyDown(event, tabs, selected, select)}
         role="tablist">
         {tabs.map((tab, index) => {
@@ -167,8 +173,7 @@ function TabsPrimary({
               }
               aria-selected={isSelected}
               className={cn(
-                "state-layer flex w-full min-w-20 flex-auto items-center justify-center px-4 text-center text-title-small transition-colors duration-200 disabled:cursor-not-allowed disabled:text-on-surface/38 sm:min-w-max",
-                hasIcons ? "h-16" : "h-12",
+                "state-layer flex w-full min-w-20 flex-auto items-center justify-center px-4 text-center text-title-small transition-colors duration-200 focus-visible:-outline-offset-3 disabled:cursor-not-allowed disabled:text-on-surface/38 sm:min-w-max",
                 scrollable && "w-auto flex-none",
                 isSelected
                   ? "text-primary"

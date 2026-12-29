@@ -9,6 +9,7 @@ Each breaking entry includes a **Migration** note so consumers know exactly
 what to adjust when upgrading.
 
 ## [Unreleased]
+
 ### Changed
 
 - Update repository links to [Material Expressive](https://github.com/gersilva96/material-expressive).
@@ -20,6 +21,7 @@ what to adjust when upgrading.
 
 - Show slider values during native touch drags, including both range handles.
 - Allow taps on the range track to adjust the nearer handle without dragging.
+- Include the tab divider in the row height to prevent vertical scrolling.
 
 ## [2.1.0] - 2026-12-28
 
