@@ -16,6 +16,10 @@ what to adjust when upgrading.
 - Start upward keyboard navigation at the last enabled combobox result after typing.
 - Preserve decimal step precision when the range slider handles meet.
 
+### Changed
+
+- Share enabled option navigation between Select and Combobox in the core.
+
 ## [2.1.1] - 2026-12-29
 
 ### Added

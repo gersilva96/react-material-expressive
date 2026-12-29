@@ -109,9 +109,8 @@ export function useCombobox({
   const [query, setQuery] = useState(() => (value ? labelFor(value) : ""));
   const [isOpen, setIsOpen] = useState(false);
   const [focused, setFocused] = useState(false);
-  const {highlighted, setHighlighted} = useOptionHighlight(
-    loading ? [] : options,
-  );
+  const {highlighted, setHighlighted, highlightInitial, move, moveToEdge} =
+    useOptionHighlight(loading ? [] : options);
   const wrapper = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const {exiting, mounted} = useDismissable(isOpen, 150);
@@ -125,25 +124,9 @@ export function useCombobox({
     if (!isOpen) setQuery(value ? labelFor(value) : "");
   }, [isOpen, value]);
 
-  /** Next enabled index from `start` in `delta` direction (wraps). */
-  const move = (start: number, delta: number) => {
-    if (options.length === 0) return -1;
-    for (let step = 1; step <= options.length; step += 1) {
-      const index =
-        (start + delta * step + options.length * step) % options.length;
-      if (!options[index]?.disabled) return index;
-    }
-    return -1;
-  };
-
   const open = () => {
     if (disabled) return;
-    const selectedIndex = options.findIndex((option) => option.value === value);
-    setHighlighted(
-      selectedIndex >= 0 && !options[selectedIndex]?.disabled
-        ? selectedIndex
-        : move(-1, 1),
-    );
+    highlightInitial(value);
     setIsOpen(true);
   };
 
@@ -184,27 +167,24 @@ export function useCombobox({
     switch (event.key) {
       case "ArrowDown":
         event.preventDefault();
-        if (isOpen) setHighlighted(move(highlighted, 1));
+        if (isOpen) move(1);
         else open();
         break;
       case "ArrowUp":
         event.preventDefault();
-        if (isOpen)
-          setHighlighted(
-            move(highlighted < 0 ? options.length : highlighted, -1),
-          );
+        if (isOpen) move(-1);
         else open();
         break;
       case "Home":
         if (isOpen) {
           event.preventDefault();
-          setHighlighted(move(-1, 1));
+          moveToEdge("first");
         }
         break;
       case "End":
         if (isOpen) {
           event.preventDefault();
-          setHighlighted(move(options.length, -1));
+          moveToEdge("last");
         }
         break;
       case "Enter":
