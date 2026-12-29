@@ -31,6 +31,8 @@ consumer entry points stable. Run npm scripts from the repository root.
   raw Tailwind theme and pure calculations for dates, carousel layout,
   navigation, sliders and progress geometry. Keep shared code independent
   of React, the DOM and other runtime packages. Test it in Node.
+- Keep slider geometry in logical percentages. Adapters apply native range
+  inputs, orientation, touch feedback and CSS clipping to the shared layout.
 - Keep carousel snap positions and crop interpolation in the core. React
   applies transforms and clip paths to fixed-size media. Use the same
   geometry for native scroll timelines and the scroll-event fallback.

@@ -19,6 +19,7 @@ what to adjust when upgrading.
 ### Changed
 
 - Share enabled option navigation between Select and Combobox in the core.
+- Share single and range slider geometry, step limits and stops in the core.
 
 ## [2.1.1] - 2026-12-29
 

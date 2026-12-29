@@ -3,7 +3,12 @@ import {cn} from "../../utils/helpers";
 import {useControlled} from "../../utils/_useControlled";
 import {useSliderTouch} from "./_useSliderTouch";
 import {SliderTrack, axisClass, centerClass, position} from "./_SliderTrack";
-import {SLIDER_SIZES, SliderSize} from "@material-expressive/core/sliders";
+import {
+  SLIDER_SIZES,
+  SliderSize,
+  sliderLayout,
+  moveHandle,
+} from "@material-expressive/core/sliders";
 
 export interface SliderDualValue {
   max: number;
@@ -50,43 +55,6 @@ export interface SliderDualProps {
   value?: SliderDualValue;
 }
 
-// Shift decimal exponents before doing arithmetic. Multiplying by a power
-// of ten can itself introduce rounding at fine step sizes.
-function shiftDecimal(value: number, places: number) {
-  const [coefficient, exponent = "0"] = String(value).split("e");
-  return Number(coefficient + "e" + (Number(exponent) + places));
-}
-
-function decimalPlaces(value: number) {
-  const [coefficient, exponent = "0"] = String(value).split("e");
-  return Math.max(
-    0,
-    (coefficient.split(".")[1]?.length ?? 0) - Number(exponent),
-  );
-}
-
-function stepFrom(value: number, delta: number, origin: number) {
-  if (Number.isInteger(delta) && Number.isInteger(value)) return value + delta;
-  let precision = Math.max(decimalPlaces(origin), decimalPlaces(delta));
-  let units = shiftDecimal(value, precision);
-  const rounded = Math.round(units);
-  // Ignore floating point noise on the grid, but retain genuinely finer
-  // precision on a controlled handle (including a non-aligned maximum).
-  if (Math.abs(units - rounded) <= Number.EPSILON * Math.abs(units))
-    units = rounded;
-  else {
-    precision = Math.max(precision, decimalPlaces(value));
-    units = shiftDecimal(value, precision);
-  }
-  const step = shiftDecimal(delta, precision);
-  const next = units + step;
-  return Number.isSafeInteger(units) &&
-    Number.isSafeInteger(step) &&
-    Number.isSafeInteger(next)
-    ? shiftDecimal(next, -precision)
-    : value + delta;
-}
-
 const rangeInput =
   "absolute inset-0 size-full cursor-pointer appearance-none bg-transparent disabled:cursor-not-allowed " +
   "[&::-webkit-slider-thumb]:size-11 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full " +
@@ -120,10 +88,13 @@ function SliderDual({
   );
   const {active, touchProps} = useSliderTouch();
   const sz = SLIDER_SIZES[size];
-  const stepSize = step ?? 1;
-  const range = max > min ? max - min : 1;
-  const minPct = ((val.min - min) / range) * 100;
-  const maxPct = ((val.max - min) / range) * 100;
+  const {
+    start: minPct,
+    end: maxPct,
+    handles,
+    midpoint,
+    stopStep,
+  } = sliderLayout(min, max, val, stops ? (step ?? 1) : undefined);
   const update = (next: SliderDualValue) => {
     setVal(next);
     onChange?.(next);
@@ -176,8 +147,8 @@ function SliderDual({
         vertical={vertical}
         start={minPct}
         end={maxPct}
-        handles={[minPct, maxPct]}
-        stopStep={stops ? (stepSize / range) * 100 : undefined}
+        handles={handles}
+        stopStep={stopStep}
       />
       <input
         aria-orientation={vertical ? "vertical" : undefined}
@@ -192,11 +163,7 @@ function SliderDual({
         max={max}
         min={min}
         onChange={(event) => {
-          const next = Math.min(
-            Number(event.target.value),
-            stepFrom(val.max, -stepSize, min),
-          );
-          update({...val, min: next});
+          update(moveHandle(val, "min", Number(event.target.value), step, min));
         }}
         step={step}
         type="range"
@@ -216,18 +183,12 @@ function SliderDual({
             ? "[clip-path:inset(0_0_var(--slider-midpoint)_0)]"
             : "[clip-path:inset(0_0_0_var(--slider-midpoint))] rtl:[clip-path:inset(0_var(--slider-midpoint)_0_0)]",
         )}
-        style={
-          {"--slider-midpoint": (minPct + maxPct) / 2 + "%"} as CSSProperties
-        }
+        style={{"--slider-midpoint": midpoint + "%"} as CSSProperties}
         disabled={disabled}
         max={max}
         min={min}
         onChange={(event) => {
-          const next = Math.max(
-            Number(event.target.value),
-            stepFrom(val.min, stepSize, min),
-          );
-          update({...val, max: next});
+          update(moveHandle(val, "max", Number(event.target.value), step, min));
         }}
         step={step}
         type="range"

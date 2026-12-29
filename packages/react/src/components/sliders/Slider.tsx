@@ -3,7 +3,11 @@ import {cn} from "../../utils/helpers";
 import {useControlled} from "../../utils/_useControlled";
 import {useSliderTouch} from "./_useSliderTouch";
 import {SliderTrack, axisClass, centerClass, position} from "./_SliderTrack";
-import {SLIDER_SIZES, SliderSize} from "@material-expressive/core/sliders";
+import {
+  SLIDER_SIZES,
+  SliderSize,
+  sliderLayout,
+} from "@material-expressive/core/sliders";
 
 export interface SliderLabels {
   /** Accessible name (aria-label) for the range input. Default "Slider". */
@@ -72,8 +76,14 @@ function Slider({
     valueProp,
     defaultValue ?? (centered ? (min + max) / 2 : min),
   );
-  const pct = max > min ? ((value - min) / (max - min)) * 100 : 0;
-  const origin = centered ? 50 : 0;
+  const layout = sliderLayout(
+    min,
+    max,
+    value,
+    stops ? (step ?? 1) : undefined,
+    centered,
+  );
+  const [pct] = layout.handles;
   const {active, touchProps} = useSliderTouch();
   const sz = SLIDER_SIZES[size];
 
@@ -109,13 +119,8 @@ function Slider({
         size={size}
         disabled={disabled}
         vertical={vertical}
-        start={Math.min(origin, pct)}
-        end={Math.max(origin, pct)}
-        handles={[pct]}
+        {...layout}
         icon={!centered && icon}
-        stopStep={
-          stops && max > min ? ((step ?? 1) / (max - min)) * 100 : undefined
-        }
       />
       {/* handle (4dp wide, height per size, narrowing to 2 pressed) */}
       <span
