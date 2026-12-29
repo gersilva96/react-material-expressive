@@ -64,7 +64,8 @@ interface TabsPrimaryProps {
 
 - The 48dp and 64dp row minimums include the 1dp divider. Tabs stretch to
   fit the row and the focus ring sits inside each button. Only the horizontal
-  axis scrolls when the tabs exceed the available width. See the
+  axis scrolls when the tabs exceed the available width. Arrow keys, Home
+  and End bring the focused tab fully into view. See the
   [Material measurements](https://m3.material.io/components/tabs/specs).
 - Omit `content` to use the tabs as pure navigation and render panels
   yourself (wire `onChange`).

@@ -1,6 +1,6 @@
 import {fireEvent, render, screen} from "@testing-library/react";
 import {axe} from "jest-axe";
-import {describe, expect, it} from "vitest";
+import {describe, expect, it, vi} from "vitest";
 import {TabsPrimary} from "./TabsPrimary";
 import {TabsSecondary} from "./TabsSecondary";
 
@@ -80,8 +80,13 @@ it.each([TabsPrimary, TabsSecondary])(
     );
     const last = screen.getAllByRole("tab")[2];
     expect(last).not.toHaveClass("h-12");
+    last.scrollIntoView = vi.fn();
     fireEvent.keyDown(row, {key: "End"});
     expect(last).toHaveFocus();
+    expect(last.scrollIntoView).toHaveBeenCalledWith({
+      block: "nearest",
+      inline: "nearest",
+    });
     expect(last).toHaveAttribute("aria-selected", "true");
     expect(last).toHaveClass("focus-visible:-outline-offset-3");
   },

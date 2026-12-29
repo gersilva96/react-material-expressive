@@ -95,7 +95,10 @@ export function onTabListKeyDown(
   const buttons = event.currentTarget.querySelectorAll<HTMLElement>(
     '[role="tab"]:not(:disabled)',
   );
-  buttons[next]?.focus();
+  const button = buttons[next];
+  button?.focus();
+  // Native focus can leave a partially visible tab clipped on narrow rows.
+  button?.scrollIntoView?.({block: "nearest", inline: "nearest"});
 }
 
 export interface TabItem {
