@@ -12,7 +12,7 @@ development. Applications install a framework package such as
 | ----------------------------------------------- | ------------------------------------------------------------------------------------- |
 | [`styles.css`](src/styles.css)                  | Runtime tokens for light and dark themes, component styles, motion and reduced motion |
 | [`theme.css`](src/theme.css)                    | Tailwind v4 mappings from utility names to Material tokens                            |
-| [`carousel`](src/carousel.ts)                   | Tile geometry and interpolation during scrolling                                      |
+| [`carousel`](src/carousel.ts)                   | Snap geometry, crop interpolation, directional mask insets and sizing limits          |
 | [`dates`](src/dates.ts)                         | Calendar grids, cursor movement, range transitions, boundaries and local formats      |
 | [`navigation`](src/navigation.ts)               | Active routes and explicit selection overrides                                        |
 | [`sliders`](src/sliders.ts)                     | Sizes, logical geometry, stop placement and range constraints                         |

@@ -23,6 +23,7 @@ what to adjust when upgrading.
 - Share scroll field selection, looping and input matching in the core.
 - Share time conversion and clock dial calculations in the core.
 - Share calendar navigation, popover placement and progress geometry in the core.
+- Share carousel mask offsets and aspect ratio limits in the core.
 
 ## [2.1.1] - 2026-12-29
 
