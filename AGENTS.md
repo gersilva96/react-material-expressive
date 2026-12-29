@@ -18,8 +18,9 @@ precompiled CSS and runtime token theming. `CLAUDE.md` is just a pointer
 
 ## Architecture
 
-This is a public npm workspaces repository. Its private root manages shared
-tooling, CI, documentation and the single lockfile. Only `packages/react/`
+This public repository uses npm workspaces. The root package is marked
+`private: true` to prevent accidental publication. It manages shared tooling,
+CI, documentation and the single lockfile. Only `packages/react/`
 produces the public `react-material-expressive` package. Keep the repository
 URL and consumer entry points stable. Use root npm scripts unless working
 on a workspace-specific task. Source and build paths below are relative to
@@ -214,8 +215,8 @@ When `main` is green and every change for the release is merged:
    on separate tag patterns and workflows.
 6. **Watch the run.** A pre-publish failure is safe to re-run; once a version is
    live on npm it can't be republished — fix forward with a new PATCH.
-7. **If the public API changed**, update the separate Storybook and docs repos
-   that consume the package (see below).
+7. **If the public API changed**, update the React demo and Storybook together
+   in the showcase repository (see below).
 
 **One-time setup:** the package has a GitHub Actions *trusted publisher*
 registered on npmjs.com (repo `gersilva96/react-material-expressive`, workflow
@@ -225,6 +226,8 @@ Node `>= 22.14`. Preview the published file set anytime with `npm run pack:dry`.
 
 ## Storybook & docs site
 
-The interactive component workbench (Storybook) and the marketing/docs site
-(Next.js) live in **separate repositories** and consume the published package.
-Stories and `src/_storybook/` are dev-only and excluded from the package.
+The React demo and Storybook share a separate showcase repository. Keep
+their manifests and lockfiles on the same published version. See the
+[consumer preview instructions](material/README.md#consumer-preview-before-publication)
+to test a local tarball in both apps. Keep showcase sources out of this
+repository and the published package.

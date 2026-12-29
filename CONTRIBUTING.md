@@ -32,8 +32,8 @@ Useful scripts:
 | `npm run pack:dry` | Preview the React tarball |
 | `npm run format`    | Prettier write                                   |
 
-The interactive component workbench (Storybook) and the documentation site
-live in separate repositories; this repo is the library itself.
+The React demo and Storybook live together in a separate showcase repository.
+All commands above work from this public checkout alone.
 
 ## Project conventions
 

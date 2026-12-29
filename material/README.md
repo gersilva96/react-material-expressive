@@ -45,25 +45,31 @@ and [local foundations](../FOUNDATIONS.md).
 
 ## Consumer preview before publication
 
-To try an unreleased React build, use disposable checkouts of the library
-(`lib`), demo (`docs`) and Storybook (`storybook`). Install dependencies with
-`npm ci` in each. Run these commands from their parent directory. If the
-apps live together, substitute their paths for `docs` and `storybook`.
+Maintainers with access to the showcase can test an unreleased React build
+in both apps. Use disposable checkouts of the library and the showcase.
+Run the following from the library root, setting `SHOWCASE_DIR` to the
+absolute path of the showcase checkout.
 
 ```sh
-(cd lib && npm run build)
+set -eu
+: "${SHOWCASE_DIR:?Set SHOWCASE_DIR to the showcase checkout}"
+npm ci
+npm run build
 preview=$(mktemp -d)
-archive=$(cd lib && npm pack --workspace=react-material-expressive --ignore-scripts --silent --pack-destination "$preview")
-for consumer in storybook docs
+archive=$(npm pack --workspace=react-material-expressive --ignore-scripts --silent --pack-destination "$preview")
+for app in react-demo react-storybook
 do
-  npm install --prefix "$consumer" --no-save --package-lock=false "$preview/$archive"
+  dir="$SHOWCASE_DIR/apps/$app"
+  npm ci --prefix "$dir"
+  npm install --prefix "$dir" --no-save --ignore-scripts "$preview/$archive"
 done
-(cd storybook && npm run build-storybook)
-(cd docs && npm run build)
+npm --prefix "$SHOWCASE_DIR" test
+npm --prefix "$SHOWCASE_DIR" run build
 ```
 
-`npm ci` restores the registry package. Publish the library first and set
-both consumers to the verified new release before merging their branches.
+Run `npm ci` in each app to restore its locked registry package. Keep local
+tarballs out of both manifests and lockfiles. Once a release is published,
+update both apps to the verified registry version together.
 
 ## Verification record, 2026-12-22
 
