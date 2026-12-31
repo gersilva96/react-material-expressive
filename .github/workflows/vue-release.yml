@@ -1,8 +1,12 @@
 name: Stage Vue
+# The npm stage-only publisher matches this exact workflow filename.
 on:
+  workflow_dispatch:
   push:
     branches: [main]
-    paths: [packages/vue/package.json]
+    paths:
+      - packages/vue/package.json
+      - .github/workflows/vue-release.yml
 permissions:
   contents: read
 concurrency:
@@ -23,8 +27,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          registry-url: "https://registry.npmjs.org"
-      - name: Select a Vue version bump after the initial manual staging
+      - name: Select a Vue version bump on push
+        if: github.event_name == 'push'
         id: candidate
         env:
           BEFORE: ${{ github.event.before }}
@@ -33,8 +37,25 @@ jobs:
           git show "$BEFORE:packages/vue/package.json" > "$RUNNER_TEMP/previous.json"
           version=$(node scripts/vue-release.mjs "$RUNNER_TEMP/previous.json")
           echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Check npm trusted publishing without submitting a package
+        if: steps.candidate.outputs.version == ''
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const idToken = await core.getIDToken("npm:registry.npmjs.org")
+            const response = await fetch("https://registry.npmjs.org/-/npm/v1/oidc/token/exchange/package/vue-material-expressive", {
+              method: "POST",
+              redirect: "error",
+              headers: { Authorization: `Bearer ${idToken}` }
+            })
+            // The exchange status is sufficient. Never read or export the credential.
+            await response.body?.cancel()
+            if (response.status !== 201) {
+              throw new Error(`npm rejected the Vue OIDC exchange (HTTP ${response.status}). Check the trusted publisher for vue-release.yml.`)
+            }
+            core.info("npm accepted the Vue workflow identity (HTTP 201). No package was submitted.")
       - name: Verify and stage Vue for manual approval
-        if: steps.candidate.outputs.version != ''
+        if: github.event_name == 'push' && steps.candidate.outputs.version != ''
         env:
           VERSION: ${{ steps.candidate.outputs.version }}
         run: |

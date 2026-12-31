@@ -318,7 +318,11 @@ breaking change is planned.
 2. The npm trusted publisher for Vue must point to
    `gersilva96/material-expressive` and `vue-release.yml` on GitHub Actions.
    Authorize only `npm stage publish`. Do not add an npm token to GitHub.
-   If staging fails, check the existing stage list before retrying.
+   To check OIDC without a package submission, run the Stage Vue workflow
+   manually on main. When the workflow itself changes without a version
+   bump, the same authentication check runs on main. A 201 response confirms
+   the exchange. The job discards the returned credential. Check the existing
+   stage list before retrying any failed submission.
 3. Download and check the staged archive. The maintainer approves it manually.
    Verify public npm integrity before updating both showcase locks together.
 4. After approval, replace the batch in [the Vue release list](.github/vue-releases.json)
