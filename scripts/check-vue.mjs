@@ -28,6 +28,10 @@ const readme = readFileSync(dir + "README.md", "utf8");
 const index = readFileSync(dir + "llms.txt", "utf8");
 assert.match(readme, /npm install vue-material-expressive\b/);
 assert.match(readme, /import "vue-material-expressive\/styles\.css"/);
+// Keep the package pages navigable in the same order, with framework-specific examples.
+const reactReadme = readFileSync("packages/react/README.md", "utf8");
+const sections = (text) => text.match(/^#{2,3} .+$/gm);
+assert.deepEqual(sections(readme), sections(reactReadme), "Package README sections differ");
 const guideRoot =
   "https://github.com/gersilva96/material-expressive/blob/main/docs/vue/components/";
 const guides = readdirSync("docs/vue/components").filter((name) =>
