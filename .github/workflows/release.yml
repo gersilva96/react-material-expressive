@@ -46,8 +46,8 @@ jobs:
           npm run lint
           npm run typecheck
           npm test
-          npm run build
-          npm run test:package
+          npm run build:react
+          npm run test:package:react
           npm pack --workspace=react-material-expressive --ignore-scripts --pack-destination "$RUNNER_TEMP"
       - name: Submit the verified tarball for manual npm approval
         if: steps.candidate.outputs.version != ''

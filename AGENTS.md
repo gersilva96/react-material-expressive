@@ -21,9 +21,9 @@ decisions in the core and framework-specific behavior in each adapter.
 
 This public MIT repository uses npm workspaces. The root owns shared tooling,
 CI, documentation and the single lockfile. Both the root and `packages/core`
-set `private: true` to prevent npm publication. Only `packages/react` produces
-a consumer package, `react-material-expressive`. Keep its repository URL and
-consumer entry points stable. Run npm scripts from the repository root.
+set `private: true` to prevent npm publication. `packages/react` produces `react-material-expressive`. The independent
+`packages/vue` workspace prepares `vue-material-expressive`. Keep each
+repository URL and consumer entry point stable. Run npm scripts from the repository root.
 
 ### Shared core
 
@@ -52,6 +52,45 @@ consumer entry points stable. Run npm scripts from the repository root.
   `packages/core/test` and interaction tests with each adapter.
 - Regenerate `packages/core/src/loading-indicator.ts` from its script. Never
   hand-edit it. The generator also writes previews to a temporary directory.
+
+### Vue workspace
+
+- Preserve strict Node 20 installs in CI. The root override scopes nopt 9 to
+  js-beautify 2.0.3 in the Vue test tooling. Its default CLI dependency needs
+  Node 22 or newer. Recheck the override when updating Vue Test Utils.
+
+- Vue 3.5 uses SFCs and native Vue TSX render functions. Keep setup state per
+  instance. Internal composables normalize slots and models and schedule DOM
+  work after mount and patch. Use `useId`, scoped providers and Teleport.
+  Keep explicit keys in dynamic collections and pass children as slots.
+- In Vue TSX, including spread objects, use hyphenated SVG presentation
+  attributes such as `stroke-linecap` and `stroke-width`. Keep native HTML
+  form defaults intact. Binding `checked={undefined}` before spreading
+  `defaultChecked` changes native radio initialization and reset behavior.
+- Vue props and slots can outlive the surface that renders them. Keep the
+  caller's VNodes unmounted. The control boundary copies renderable inputs.
+  Use `copyContent` for content inside data records (such as tab panels)
+  or when the same content is rendered twice. Preserve props, keys, refs
+  and the identity of ordinary data arrays. Handle keyboard and focus events
+  on teleported content as well as its trigger.
+- Test repeated openings with `createSSRApp` after a complete exit, using the
+  same content on every cycle. Check icons and actions, focus, timers and
+  hydration warnings. Run `npm run test:vue -- repeatedContent Reopen` for
+  the regression cases. A client-only mount can miss detached DOM references.
+- See [the Vue guide](packages/vue/README.md). Edit the canonical guides in
+  `docs/vue/components`. Never edit generated files under `packages/vue/docs`,
+  `.types` or `dist`. Test every new root in the public example registry.
+- Run `npm run test:vue`, `npm run build:vue`, `npm run test:package:vue`
+  and the adapter checks below. Vite bundles private core subpaths with Vue
+  external. vue-tsc and Rollup build both declaration entries.
+- `npm run build`, `npm test` and `npm run test:package` cover both
+  frameworks. The React-only commands are `build:react`, `test:react`
+  and `test:package:react`. Keep React release archives isolated.
+- To rehearse Vue, run `npm pack --workspace=vue-material-expressive --ignore-scripts --pack-destination "$TMPDIR"` after the build and checks.
+  A private workspace is for local development. Use a dedicated Vue changelog,
+  the `vue-vX.Y.Z` prefix and `vue-release.yml` for later version bumps after
+  initial setup. Register stage-only trusted publishing separately for Vue.
+  Never approve npm releases or publish directly as part of a preview.
 
 ### React workspace
 
@@ -219,11 +258,11 @@ breaking change is planned.
 | Command                                 | What it does                                                      |
 | --------------------------------------- | ----------------------------------------------------------------- |
 | `npm run audit:material` | Compare the official component sitemap, tabs and token data with the reviewed snapshot. See `material/README.md`. |
-| `npm run build`                         | clean → build:css → build:lib → copy:themes → stage docs |
+| `npm run build`                         | Build React and Vue, including CSS, declarations, themes and docs |
 | `npm run build:css`                     | compile `packages/react/src/styles.css` → `packages/react/dist/styles.css`           |
 | `npm run build:lib`                     | tsup: ESM (.js) + CJS (.cjs) + dts for the root entry             |
 | `npm run copy:themes`                   | copy raw `theme.css`, stamp `"use client"` on the entry           |
-| `npm test` | React release guards, core tests in Node and React tests in jsdom |
+| `npm test` | Release guards, API tests, shared core and both adapter suites |
 | `npm run test:core` | Test shared logic and styles without React or a browser |
 | `npm run generate:indicator -w @material-expressive/core` | Regenerate the shared loading indicator paths |
 | `npm run test:watch` | Run the React tests in watch mode |
@@ -254,7 +293,7 @@ breaking change is planned.
   and cleaned on each build. Edit the originals at the repository root.
   Keep `scripts/audit-material.mjs` next to the canonical `material/` and
   `docs/` trees.
-- Always select the React workspace when packing. For a local archive use
+- For a React release, always select the React workspace when packing. For a local archive use
   `npm pack --workspace=react-material-expressive --pack-destination <directory>`.
   The workspace's `prepack` rebuilds the distribution and documentation.
   Its `prepublishOnly` checks lint, types and tests.
@@ -319,3 +358,10 @@ their manifests and lockfiles on the same published version. See the
 [consumer preview instructions](material/README.md#consumer-preview-before-publication)
 to test a local tarball in both apps. Keep showcase sources out of this
 repository and the published package.
+
+## Adapter parity
+
+After building, run `npm run test:parity` and `npm run parity:api` to compare both
+module formats with the reviewed surface in `tests/parity/react-api.json`.
+Review native equivalents in `tests/parity/vue-map.json`. Use `npm run parity:api -- --strict`
+to require every family before staging. Never refresh the reference to conceal drift.

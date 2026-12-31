@@ -1,0 +1,1474 @@
+{
+  "roots": [
+    "Amount",
+    "Avatar",
+    "AvatarStack",
+    "Badge",
+    "Blob",
+    "BottomSheet",
+    "Button",
+    "ButtonGroup",
+    "ButtonGroupConnected",
+    "Card",
+    "Carousel",
+    "Checkbox",
+    "Chips",
+    "Circle",
+    "ComboboxFilled",
+    "ComboboxOutlined",
+    "Container",
+    "DatePicker",
+    "DateRangePicker",
+    "Dialog",
+    "Divider",
+    "DockedToolbar",
+    "DotBadge",
+    "Dropdown",
+    "ExtendedFAB",
+    "FAB",
+    "FABMenu",
+    "FloatingToolbar",
+    "Gallery",
+    "Icon",
+    "IconButton",
+    "Img",
+    "InputFilled",
+    "InputOutlined",
+    "LinkBox",
+    "LinkContainer",
+    "List",
+    "Loading",
+    "LoadingIndicator",
+    "MaterialSymbol",
+    "MediaFrame",
+    "Menu",
+    "NavigationBar",
+    "NavigationRail",
+    "OnIconBadge",
+    "OverflowMenu",
+    "PerspectiveCard",
+    "PerspectiveImage",
+    "Progress",
+    "Radio",
+    "ScrollField",
+    "Search",
+    "SearchInput",
+    "Section",
+    "SelectFilled",
+    "SelectOutlined",
+    "SideSheet",
+    "Slider",
+    "SliderDual",
+    "Snackbar",
+    "SnackbarWrapper",
+    "SplitButton",
+    "Stories",
+    "Switch",
+    "Table",
+    "TabsPrimary",
+    "TabsSecondary",
+    "TextElement",
+    "TextFieldFilled",
+    "TextFieldOutlined",
+    "TimePicker",
+    "ToggleTheme",
+    "ToggleThemeMenu",
+    "Tooltip",
+    "TopAppBar",
+    "Video"
+  ],
+  "children": [
+    "Card.Body",
+    "Card.Footer",
+    "Card.Header",
+    "Carousel.Item",
+    "Chips.Group",
+    "DatePicker.Docked",
+    "Dialog.Body",
+    "Dialog.Footer",
+    "Dialog.Header",
+    "Dropdown.Item",
+    "FABMenu.Item",
+    "Gallery.Row",
+    "List.Item",
+    "Menu.Divider",
+    "Menu.Group",
+    "Menu.Item",
+    "Menu.Label",
+    "Menu.Sub",
+    "NavigationBar.Item",
+    "NavigationRail.Item",
+    "OverflowMenu.Item",
+    "Search.Input",
+    "Search.Item",
+    "SplitButton.Item",
+    "Stories.Business",
+    "Stories.User",
+    "Table.Body",
+    "Table.Cell",
+    "Table.Head",
+    "Table.HeaderCell",
+    "Table.Row",
+    "Table.TextContainer",
+    "TimePicker.Inline",
+    "TopAppBar.Center",
+    "TopAppBar.Large",
+    "TopAppBar.Medium",
+    "TopAppBar.Search",
+    "TopAppBar.Small"
+  ],
+  "aliases": [
+    [
+      "Dropdown.Item",
+      "Menu.Item",
+      "OverflowMenu.Item",
+      "SplitButton.Item"
+    ],
+    [
+      "Search.Input",
+      "SearchInput"
+    ]
+  ],
+  "types": {
+    "AmountLabels": {
+      "decrease": "?string | undefined",
+      "increase": "?string | undefined",
+      "label": "?string | undefined"
+    },
+    "AmountProps": {
+      "className": "?string | undefined",
+      "defaultValue": "?number | undefined",
+      "disabled": "?boolean | undefined",
+      "labels": "?AmountLabels | undefined",
+      "max": "?number | undefined",
+      "min": "?number | undefined",
+      "minusIcon": "?react.ReactNode",
+      "onChange": "?((value: number) => void) | undefined",
+      "plusIcon": "?react.ReactNode",
+      "step": "?number | undefined",
+      "value": "?number | undefined"
+    },
+    "AppBarRowProps": {
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "leftElement": "?react.ReactNode",
+      "rightElement": "?react.ReactNode",
+      "subtitle": "?react.ReactNode",
+      "title": "?react.ReactNode"
+    },
+    "AvatarProps": {
+      "alt": "?string | undefined",
+      "badge": "?boolean | undefined",
+      "badgeColor": "?string | undefined",
+      "badgeIcon": "?react.ReactNode",
+      "badgeText": "?string | undefined",
+      "className": "?string | undefined",
+      "dotBadge": "?boolean | undefined",
+      "height": "?number | undefined",
+      "name": "?string | undefined",
+      "onClick": "?react.MouseEventHandler<HTMLDivElement> | undefined",
+      "placeholder": "?react.ReactNode",
+      "radius": "?number | undefined",
+      "ring": "?boolean | undefined",
+      "size": "?number | undefined",
+      "smallBadge": "?boolean | undefined",
+      "src": "?ImageSrc | undefined",
+      "style": "?react.CSSProperties | undefined",
+      "width": "?number | undefined",
+      "children": "?react.ReactNode",
+      "image": "?react.ReactNode",
+      "render": "?((media: MediaRenderContext) => ReactNode) | undefined"
+    },
+    "AvatarStackItem": {
+      "alt": "?string | undefined",
+      "height": "?number | undefined",
+      "id": "string",
+      "initials": "?string | undefined",
+      "src": "?ImageSrc | undefined",
+      "width": "?number | undefined"
+    },
+    "AvatarStackProps": {
+      "avatars": "AvatarStackItem[]",
+      "className": "?string | undefined",
+      "size": "?number | undefined"
+    },
+    "BadgeProps": {
+      "icon": "?react.ReactNode",
+      "iconLeft": "?react.ReactNode",
+      "iconRight": "?react.ReactNode",
+      "text": "?react.ReactNode"
+    },
+    "BlobProps": {
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "color": "?string | undefined",
+      "delay": "?number | undefined",
+      "height": "?number | undefined",
+      "position": "?string | undefined",
+      "width": "?number | undefined"
+    },
+    "BottomSheetProps": {
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "dragHandle": "?boolean | undefined",
+      "isVisible": "?boolean | undefined",
+      "variant": "?\"modal\" | \"standard\" | undefined",
+      "label": "?string | undefined",
+      "onClose": "?(() => void) | undefined"
+    },
+    "BusinessItemProps": {
+      "alt": "?string | undefined",
+      "className": "?string | undefined",
+      "height": "?number | undefined",
+      "onClick": "?react.MouseEventHandler<HTMLDivElement> | undefined",
+      "radius": "?number | undefined",
+      "ring": "?boolean | undefined",
+      "src": "?ImageSrc | undefined",
+      "text": "?string | undefined",
+      "width": "?number | undefined",
+      "children": "?react.ReactNode",
+      "image": "?react.ReactNode",
+      "render": "?((media: MediaRenderContext) => ReactNode) | undefined"
+    },
+    "ButtonGroupConnectedProps": {
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "label": "?string | undefined",
+      "shape": "?\"round\" | \"square\" | undefined",
+      "size": "?ButtonSize | undefined"
+    },
+    "ButtonGroupProps": {
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "label": "?string | undefined",
+      "size": "?ButtonSize | undefined"
+    },
+    "ButtonProps": {
+      "iconLeft": "?react.ReactNode",
+      "iconRight": "?react.ReactNode",
+      "selected": "?boolean | undefined",
+      "shape": "?ButtonShape | undefined",
+      "size": "?ButtonSize | undefined",
+      "text": "?string | undefined",
+      "variant": "?ButtonVariant | undefined"
+    },
+    "ButtonShape": "\"round\" | \"square\"",
+    "ButtonSize": "\"xs\" | \"s\" | \"m\" | \"l\" | \"xl\"",
+    "ButtonVariant": "\"filled\" | \"tonal\" | \"outlined\" | \"elevated\" | \"text\"",
+    "CardBodyProps": "ComponentProps<\"div\">",
+    "CardFooterProps": "ComponentProps<\"div\">",
+    "CardHeaderProps": "ComponentProps<\"div\">",
+    "CardProps": {
+      "variant": "?CardVariant | undefined"
+    },
+    "CardVariant": "\"elevated\" | \"filled\" | \"outlined\"",
+    "CarouselItemProps": {
+      "children": "react.ReactNode",
+      "className": "?string | undefined",
+      "label": "string",
+      "aspectRatio": "?number | undefined",
+      "href": "?string | undefined",
+      "onClick": "?react.MouseEventHandler<HTMLElement> | undefined"
+    },
+    "CarouselLabels": {
+      "label": "?string | undefined",
+      "showAll": "?string | undefined",
+      "showLess": "?string | undefined"
+    },
+    "CarouselLayout": "MaskedLayout | \"uncontained\" | \"uncontained-multi-aspect\" | \"full-screen\"",
+    "CarouselProps": {
+      "children": "react.ReactNode",
+      "className": "?string | undefined",
+      "trackClassName": "?string | undefined",
+      "labels": "?CarouselLabels | undefined",
+      "layout": "?CarouselLayout | undefined",
+      "maxItemWidth": "?number | undefined",
+      "snap": "?boolean | undefined"
+    },
+    "CheckboxProps": {
+      "className": "?string | undefined",
+      "inputClassName": "?string | undefined",
+      "indeterminate": "?boolean | undefined",
+      "label": "?react.ReactNode"
+    },
+    "ChipsGroupProps": {
+      "selection": "?\"multiple\" | \"single\" | undefined"
+    },
+    "ChipsLabels": {
+      "options": "?string | undefined",
+      "remove": "?string | undefined"
+    },
+    "ChipsProps": {
+      "avatar": "?boolean | undefined",
+      "elevated": "?boolean | undefined",
+      "labels": "?ChipsLabels | undefined",
+      "leftElement": "?react.ReactNode",
+      "onRemove": "?react.MouseEventHandler<HTMLButtonElement> | undefined",
+      "onTrailingClick": "?react.MouseEventHandler<HTMLButtonElement> | undefined",
+      "rightElement": "?react.ReactNode",
+      "selected": "?boolean | undefined",
+      "text": "?string | undefined",
+      "trailingProps": "?Pick<react.DetailedHTMLProps<react.ButtonHTMLAttributes<HTMLButtonElement>, HTMLButtonElement>, \"aria-controls\" | \"aria-expanded\" | \"aria-haspopup\"> | undefined",
+      "variant": "?ChipsVariant | undefined"
+    },
+    "ChipsVariant": "\"filter\" | \"input\"",
+    "CircleLabels": {
+      "label": "?string | undefined"
+    },
+    "CircleProps": {
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "indeterminate": "?boolean | undefined",
+      "labels": "?CircleLabels | undefined",
+      "size": "?number | undefined",
+      "strokeWidth": "?number | undefined",
+      "value": "?number | undefined",
+      "wavy": "?boolean | undefined"
+    },
+    "CollapsingAppBarProps": {
+      "centered": "?boolean | undefined",
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "leftElement": "?react.ReactNode",
+      "rightElement": "?react.ReactNode",
+      "subtitle": "?react.ReactNode",
+      "title": "?react.ReactNode"
+    },
+    "ComboboxFilledProps": {
+      "className": "?string | undefined",
+      "clearable": "?boolean | undefined",
+      "defaultValue": "?string | undefined",
+      "disabled": "?boolean | undefined",
+      "error": "?boolean | undefined",
+      "errorText": "?react.ReactNode",
+      "id": "?string | undefined",
+      "inputClassName": "?string | undefined",
+      "label": "?string | undefined",
+      "labels": "?ComboboxLabels | undefined",
+      "leftElement": "?react.ReactNode",
+      "listboxClassName": "?string | undefined",
+      "loading": "?boolean | undefined",
+      "name": "?string | undefined",
+      "onChange": "?((value: string) => void) | undefined",
+      "onInputChange": "?((query: string) => void) | undefined",
+      "options": "ComboboxOption[]",
+      "supportingText": "?react.ReactNode",
+      "value": "?string | undefined"
+    },
+    "ComboboxLabels": {
+      "clear": "?string | undefined",
+      "empty": "?string | undefined",
+      "loading": "?string | undefined"
+    },
+    "ComboboxOption": {
+      "disabled": "?boolean | undefined",
+      "label": "?string | undefined",
+      "value": "string"
+    },
+    "ComboboxOutlinedProps": {
+      "className": "?string | undefined",
+      "clearable": "?boolean | undefined",
+      "defaultValue": "?string | undefined",
+      "disabled": "?boolean | undefined",
+      "error": "?boolean | undefined",
+      "errorText": "?react.ReactNode",
+      "id": "?string | undefined",
+      "inputClassName": "?string | undefined",
+      "label": "?string | undefined",
+      "labels": "?ComboboxLabels | undefined",
+      "leftElement": "?react.ReactNode",
+      "listboxClassName": "?string | undefined",
+      "loading": "?boolean | undefined",
+      "name": "?string | undefined",
+      "onChange": "?((value: string) => void) | undefined",
+      "onInputChange": "?((query: string) => void) | undefined",
+      "options": "ComboboxOption[]",
+      "supportingText": "?react.ReactNode",
+      "value": "?string | undefined"
+    },
+    "ContainerProps": {
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "padding": "?string | undefined"
+    },
+    "DatePickerDockedLabels": {
+      "field": "?string | undefined",
+      "openCalendar": "?string | undefined",
+      "invalidDate": "?string | undefined",
+      "nextMonth": "?string | undefined",
+      "previousMonth": "?string | undefined",
+      "selectYear": "?string | undefined",
+      "selectMonth": "?string | undefined"
+    },
+    "DatePickerDockedProps": {
+      "className": "?string | undefined",
+      "error": "?boolean | undefined",
+      "errorText": "?react.ReactNode",
+      "labels": "?DatePickerDockedLabels | undefined",
+      "locale": "?string | undefined",
+      "max": "?Date | null | undefined",
+      "min": "?Date | null | undefined",
+      "onChange": "?((date: Date | null) => void) | undefined",
+      "supportingText": "?react.ReactNode",
+      "value": "?Date | null | undefined",
+      "weekStartsOn": "?number | undefined"
+    },
+    "DatePickerLabels": {
+      "cancel": "?react.ReactNode",
+      "confirm": "?react.ReactNode",
+      "inputLabel": "?string | undefined",
+      "inputPlaceholder": "?string | undefined",
+      "invalidDate": "?string | undefined",
+      "supporting": "?react.ReactNode",
+      "switchToCalendar": "?string | undefined",
+      "switchToInput": "?string | undefined",
+      "nextMonth": "?string | undefined",
+      "previousMonth": "?string | undefined",
+      "selectYear": "?string | undefined",
+      "selectMonth": "?string | undefined"
+    },
+    "DatePickerProps": {
+      "input": "?boolean | undefined",
+      "isVisible": "boolean",
+      "labels": "?DatePickerLabels | undefined",
+      "locale": "?string | undefined",
+      "max": "?Date | null | undefined",
+      "min": "?Date | null | undefined",
+      "onClose": "() => void",
+      "onConfirm": "?((date: Date | null) => void) | undefined",
+      "value": "?Date | null | undefined",
+      "weekStartsOn": "?number | undefined"
+    },
+    "DateRange": "[Date | null, Date | null]",
+    "DateRangePickerLabels": {
+      "cancel": "?react.ReactNode",
+      "close": "?string | undefined",
+      "save": "?react.ReactNode",
+      "confirm": "?react.ReactNode",
+      "end": "?string | undefined",
+      "start": "?string | undefined",
+      "supporting": "?react.ReactNode",
+      "invalidDate": "?string | undefined",
+      "invalidRange": "?string | undefined",
+      "switchToCalendar": "?string | undefined",
+      "switchToInput": "?string | undefined",
+      "nextMonth": "?string | undefined",
+      "previousMonth": "?string | undefined",
+      "selectYear": "?string | undefined",
+      "selectMonth": "?string | undefined"
+    },
+    "DateRangePickerProps": {
+      "fullScreen": "?boolean | undefined",
+      "input": "?boolean | undefined",
+      "isVisible": "boolean",
+      "labels": "?DateRangePickerLabels | undefined",
+      "locale": "?string | undefined",
+      "max": "?Date | null | undefined",
+      "min": "?Date | null | undefined",
+      "onClose": "() => void",
+      "onConfirm": "?((range: DateRange) => void) | undefined",
+      "value": "?DateRange | undefined",
+      "weekStartsOn": "?number | undefined"
+    },
+    "DialogBodyProps": "ComponentProps<\"div\">",
+    "DialogFooterProps": "ComponentProps<\"div\">",
+    "DialogHeaderProps": {
+      "className": "?string | undefined",
+      "headline": "?react.ReactNode",
+      "icon": "?react.ReactNode",
+      "text": "?react.ReactNode"
+    },
+    "DialogProps": {
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "dismissable": "?boolean | undefined",
+      "fullScreen": "?boolean | undefined",
+      "isVisible": "boolean",
+      "label": "?string | undefined",
+      "onClose": "() => void"
+    },
+    "DividerProps": {
+      "vertical": "?boolean | undefined",
+      "inset": "?\"start\" | \"middle\" | \"end\" | undefined"
+    },
+    "DockedToolbarProps": {
+      "vibrant": "?boolean | undefined"
+    },
+    "DotBadgeProps": "ComponentProps<\"div\">",
+    "DropdownItemProps": {
+      "badge": "?string | boolean | undefined",
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "disabled": "?boolean | undefined",
+      "keepOpen": "?boolean | undefined",
+      "label": "?react.ReactNode",
+      "supportingText": "?react.ReactNode",
+      "leftElement": "?react.ReactNode",
+      "onClick": "?react.MouseEventHandler<HTMLButtonElement> | undefined",
+      "rightElement": "?react.ReactNode",
+      "selected": "?boolean | undefined"
+    },
+    "DropdownProps": {
+      "apart": "?boolean | undefined",
+      "children": "react.ReactNode",
+      "className": "?string | undefined",
+      "menu": "?react.ReactNode",
+      "menuClassName": "?string | undefined",
+      "vibrant": "?boolean | undefined"
+    },
+    "ExtendedFABProps": {
+      "icon": "?react.ReactNode",
+      "size": "?ExtendedFABSize | undefined",
+      "solid": "?boolean | undefined",
+      "text": "?string | undefined",
+      "variant": "?FABVariant | undefined"
+    },
+    "ExtendedFABSize": "\"small\" | \"medium\" | \"large\"",
+    "ExtendedFABVariant": "FABVariant",
+    "FABMenuItemProps": {
+      "className": "?string | undefined",
+      "icon": "?react.ReactNode",
+      "label": "?react.ReactNode",
+      "onClick": "?react.MouseEventHandler<HTMLButtonElement> | undefined"
+    },
+    "FABMenuLabels": {
+      "close": "?string | undefined",
+      "open": "?string | undefined"
+    },
+    "FABMenuProps": {
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "icon": "?react.ReactNode",
+      "labels": "?FABMenuLabels | undefined",
+      "variant": "?FABMenuVariant | undefined"
+    },
+    "FABMenuVariant": "\"primary\" | \"secondary\" | \"tertiary\"",
+    "FABProps": {
+      "icon": "?react.ReactNode",
+      "size": "?FABSize | undefined",
+      "solid": "?boolean | undefined",
+      "variant": "?FABVariant | undefined"
+    },
+    "FABSize": "\"fab\" | \"fabMedium\" | \"fabLarge\"",
+    "FABVariant": "\"primary\" | \"secondary\" | \"tertiary\"",
+    "FloatingToolbarFabPosition": "\"start\" | \"end\"",
+    "FloatingToolbarProps": {
+      "expanded": "?boolean | undefined",
+      "fab": "?react.ReactNode",
+      "fabPosition": "?FloatingToolbarFabPosition | undefined",
+      "flat": "?boolean | undefined",
+      "leading": "?react.ReactNode",
+      "trailing": "?react.ReactNode",
+      "vertical": "?boolean | undefined",
+      "vibrant": "?boolean | undefined"
+    },
+    "GalleryProps": "ComponentProps<\"div\">",
+    "IconButtonProps": {
+      "icon": "?react.ReactNode",
+      "selected": "?boolean | undefined",
+      "shape": "?IconButtonShape | undefined",
+      "size": "?IconButtonSize | undefined",
+      "variant": "?IconButtonVariant | undefined",
+      "width": "?IconButtonWidth | undefined"
+    },
+    "IconButtonShape": "\"round\" | \"square\"",
+    "IconButtonSize": "\"xs\" | \"s\" | \"m\" | \"l\" | \"xl\"",
+    "IconButtonVariant": "\"filled\" | \"tonal\" | \"outlined\" | \"standard\"",
+    "IconButtonWidth": "\"narrow\" | \"default\" | \"wide\"",
+    "IconProps": {
+      "className": "?string | undefined",
+      "icon": "?react.ReactNode",
+      "iconLeft": "?react.ReactNode",
+      "iconRight": "?react.ReactNode",
+      "size": "?number | undefined"
+    },
+    "ImageRowProps": "ComponentProps<\"div\">",
+    "ImgProps": {
+      "alt": "?string | undefined",
+      "aspect": "?string | number | undefined",
+      "className": "?string | undefined",
+      "height": "?string | number | undefined",
+      "objectFit": "?ObjectFit | undefined",
+      "onClick": "?react.MouseEventHandler<HTMLDivElement> | undefined",
+      "placeholder": "?react.ReactNode",
+      "radius": "?string | number | undefined",
+      "size": "?string | number | undefined",
+      "src": "?ImageSrc | null | undefined",
+      "style": "?react.CSSProperties | undefined",
+      "width": "?string | number | undefined",
+      "children": "?react.ReactNode",
+      "image": "?react.ReactNode",
+      "render": "?((media: MediaRenderContext) => ReactNode) | undefined"
+    },
+    "InputFilledProps": {
+      "className": "?string | undefined",
+      "error": "?boolean | undefined",
+      "errorText": "?react.ReactNode",
+      "inputClassName": "?string | undefined",
+      "label": "?string | undefined",
+      "leftElement": "?react.ReactNode",
+      "rightElement": "?react.ReactNode",
+      "prefixText": "?string | undefined",
+      "suffixText": "?string | undefined",
+      "supportingText": "?react.ReactNode"
+    },
+    "InputOutlinedProps": {
+      "className": "?string | undefined",
+      "error": "?boolean | undefined",
+      "errorText": "?react.ReactNode",
+      "inputClassName": "?string | undefined",
+      "label": "?string | undefined",
+      "leftElement": "?react.ReactNode",
+      "rightElement": "?react.ReactNode",
+      "prefixText": "?string | undefined",
+      "suffixText": "?string | undefined",
+      "supportingText": "?react.ReactNode"
+    },
+    "LinkBoxProps": {
+      "active": "?boolean | undefined",
+      "currentPath": "?string | undefined"
+    },
+    "LinkContainerProps": "ComponentProps<\"a\">",
+    "ListItemProps": {
+      "actions": "?react.ReactNode",
+      "body": "?react.ReactNode",
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "details": "?react.ReactNode",
+      "disabled": "?boolean | undefined",
+      "headline": "?react.ReactNode",
+      "href": "?string | undefined",
+      "label": "?react.ReactNode",
+      "leftElement": "?react.ReactNode",
+      "onClick": "?react.MouseEventHandler<HTMLElement> | undefined",
+      "rightElement": "?react.ReactNode",
+      "selected": "?boolean | undefined",
+      "target": "?string | undefined"
+    },
+    "ListProps": {
+      "selection": "?\"multiple\" | \"single\" | undefined",
+      "variant": "?\"standard\" | \"segmented\" | undefined"
+    },
+    "LoadingIndicatorLabels": {
+      "label": "?string | undefined"
+    },
+    "LoadingIndicatorProps": {
+      "className": "?string | undefined",
+      "contained": "?boolean | undefined",
+      "labels": "?LoadingIndicatorLabels | undefined"
+    },
+    "LoadingLabels": {
+      "label": "?string | undefined"
+    },
+    "LoadingProps": {
+      "className": "?string | undefined",
+      "labels": "?LoadingLabels | undefined",
+      "size": "?number | undefined",
+      "strokeWidth": "?number | undefined"
+    },
+    "MaterialSymbolProps": {
+      "fill": "?boolean | undefined",
+      "grade": "?number | undefined",
+      "name": "string",
+      "opticalSize": "?number | undefined",
+      "size": "?number | undefined",
+      "variant": "?\"outlined\" | \"rounded\" | \"sharp\" | undefined",
+      "weight": "?number | undefined"
+    },
+    "MediaFrameProps": {
+      "aspect": "?string | number | undefined",
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "height": "?string | number | undefined",
+      "onClick": "?react.MouseEventHandler<HTMLDivElement> | undefined",
+      "overflow": "?boolean | undefined",
+      "placeholder": "?react.ReactNode",
+      "radius": "?string | number | undefined",
+      "size": "?string | number | undefined",
+      "style": "?react.CSSProperties | undefined",
+      "width": "?string | number | undefined"
+    },
+    "MenuDividerProps": {
+      "className": "?string | undefined"
+    },
+    "MenuGroupProps": {
+      "children": "?react.ReactNode",
+      "className": "?string | undefined"
+    },
+    "MenuItemProps": {
+      "badge": "?string | boolean | undefined",
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "disabled": "?boolean | undefined",
+      "keepOpen": "?boolean | undefined",
+      "label": "?react.ReactNode",
+      "supportingText": "?react.ReactNode",
+      "leftElement": "?react.ReactNode",
+      "onClick": "?react.MouseEventHandler<HTMLButtonElement> | undefined",
+      "rightElement": "?react.ReactNode",
+      "selected": "?boolean | undefined"
+    },
+    "MenuLabelProps": {
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "leftElement": "?react.ReactNode"
+    },
+    "MenuProps": {
+      "autoFocus": "?boolean | \"last\" | undefined",
+      "aria-label": "?string | undefined",
+      "aria-labelledby": "?string | undefined",
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "exiting": "?boolean | undefined",
+      "id": "?string | undefined",
+      "onClose": "?(() => void) | undefined",
+      "submenu": "?boolean | undefined",
+      "up": "?boolean | undefined",
+      "vibrant": "?boolean | undefined"
+    },
+    "MenuSubProps": {
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "disabled": "?boolean | undefined",
+      "label": "?react.ReactNode",
+      "supportingText": "?react.ReactNode",
+      "leftElement": "?react.ReactNode"
+    },
+    "NavBarItemProps": {
+      "aria-label": "?string | undefined",
+      "aria-labelledby": "?string | undefined",
+      "active": "?boolean | undefined",
+      "activeIcon": "?react.ReactNode",
+      "badge": "?boolean | undefined",
+      "badgeColor": "?string | undefined",
+      "badgeText": "?string | undefined",
+      "className": "?string | undefined",
+      "currentPath": "?string | undefined",
+      "dotBadge": "?boolean | undefined",
+      "href": "?string | undefined",
+      "icon": "?react.ReactNode",
+      "label": "?react.ReactNode",
+      "onClick": "?react.MouseEventHandler<HTMLElement> | undefined",
+      "target": "?string | undefined"
+    },
+    "NavRailItemProps": {
+      "active": "?boolean | undefined",
+      "activeIcon": "?react.ReactNode",
+      "badge": "?boolean | undefined",
+      "badgeColor": "?string | undefined",
+      "badgeText": "?string | undefined",
+      "className": "?string | undefined",
+      "currentPath": "?string | undefined",
+      "dotBadge": "?boolean | undefined",
+      "href": "?string | undefined",
+      "icon": "?react.ReactNode",
+      "label": "?react.ReactNode",
+      "onClick": "?react.MouseEventHandler<HTMLElement> | undefined",
+      "target": "?string | undefined"
+    },
+    "NavigationBarProps": {
+      "horizontal": "?boolean | undefined"
+    },
+    "NavigationRailLabels": {
+      "expand": "?string | undefined",
+      "collapse": "?string | undefined",
+      "fab": "?string | undefined"
+    },
+    "NavigationRailProps": {
+      "bottom": "?react.ReactNode",
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "expanded": "?boolean | undefined",
+      "hideWhenCollapsed": "?boolean | undefined",
+      "fabIcon": "?react.ReactNode",
+      "fabLabel": "?react.ReactNode",
+      "labels": "?NavigationRailLabels | undefined",
+      "menuIcon": "?react.ReactNode",
+      "menuOpenIcon": "?react.ReactNode",
+      "onMenuClick": "?react.MouseEventHandler<HTMLButtonElement> | undefined",
+      "modal": "?boolean | undefined",
+      "narrow": "?boolean | undefined",
+      "onFabClick": "?react.MouseEventHandler<HTMLButtonElement> | undefined",
+      "onClose": "?(() => void) | undefined"
+    },
+    "OnIconBadgeProps": {
+      "count": "?react.ReactNode"
+    },
+    "OverflowMenuItemProps": {
+      "badge": "?string | boolean | undefined",
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "disabled": "?boolean | undefined",
+      "keepOpen": "?boolean | undefined",
+      "label": "?react.ReactNode",
+      "supportingText": "?react.ReactNode",
+      "leftElement": "?react.ReactNode",
+      "onClick": "?react.MouseEventHandler<HTMLButtonElement> | undefined",
+      "rightElement": "?react.ReactNode",
+      "selected": "?boolean | undefined"
+    },
+    "OverflowMenuProps": {
+      "bottomLeft": "?boolean | undefined",
+      "bottomRight": "?boolean | undefined",
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "menu": "?react.ReactNode",
+      "menuClassName": "?string | undefined",
+      "topLeft": "?boolean | undefined",
+      "topRight": "?boolean | undefined",
+      "vibrant": "?boolean | undefined"
+    },
+    "PerspectiveCardProps": {
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "intensity": "?number | undefined",
+      "perspective": "?number | undefined"
+    },
+    "PerspectiveImageProps": {
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "intensity": "?number | undefined",
+      "perspective": "?number | undefined"
+    },
+    "ProgressLabels": {
+      "label": "?string | undefined"
+    },
+    "ProgressProps": {
+      "className": "?string | undefined",
+      "indeterminate": "?boolean | undefined",
+      "labels": "?ProgressLabels | undefined",
+      "thickness": "?number | undefined",
+      "value": "?number | undefined",
+      "wavy": "?boolean | undefined"
+    },
+    "RadioProps": {
+      "className": "?string | undefined",
+      "label": "?react.ReactNode"
+    },
+    "ScrollFieldLabels": {
+      "label": "?string | undefined",
+      "error": "?string | undefined",
+      "switchToInput": "?string | undefined",
+      "switchToScroll": "?string | undefined"
+    },
+    "ScrollFieldProps": {
+      "className": "?string | undefined",
+      "defaultValue": "?T | undefined",
+      "disabled": "?boolean | undefined",
+      "input": "?boolean | undefined",
+      "labels": "?ScrollFieldLabels | undefined",
+      "loop": "?boolean | undefined",
+      "onChange": "?((value: T) => void) | undefined",
+      "size": "?\"small\" | \"medium\" | \"large\" | undefined",
+      "value": "?T | undefined",
+      "values": "readonly T[]"
+    },
+    "SearchAppBarProps": {
+      "children": "react.ReactNode",
+      "className": "?string | undefined",
+      "leftElement": "?react.ReactNode",
+      "rightElement": "?react.ReactNode"
+    },
+    "SearchInputLabels": {
+      "clear": "?string | undefined",
+      "placeholder": "?string | undefined"
+    },
+    "SearchInputProps": {
+      "className": "?string | undefined",
+      "clearable": "?boolean | undefined",
+      "inputClassName": "?string | undefined",
+      "labels": "?SearchInputLabels | undefined",
+      "leftElement": "?react.ReactNode",
+      "onClear": "?(() => void) | undefined",
+      "rightElement": "?react.ReactNode"
+    },
+    "SearchItemProps": {
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "label": "?react.ReactNode",
+      "leftElement": "?react.ReactNode",
+      "onClick": "?react.MouseEventHandler<HTMLButtonElement> | undefined",
+      "rightElement": "?react.ReactNode"
+    },
+    "SearchLabels": {
+      "back": "?string | undefined",
+      "search": "?string | undefined",
+      "results": "?string | undefined"
+    },
+    "SearchProps": {
+      "children": "react.ReactNode",
+      "className": "?string | undefined",
+      "labels": "?SearchLabels | undefined",
+      "layout": "?\"full-screen\" | \"auto\" | \"docked\" | undefined",
+      "result": "?react.ReactNode",
+      "resultClassName": "?string | undefined"
+    },
+    "SectionProps": {
+      "children": "react.ReactNode",
+      "className": "?string | undefined"
+    },
+    "SelectFilledProps": {
+      "className": "?string | undefined",
+      "defaultValue": "?string | undefined",
+      "disabled": "?boolean | undefined",
+      "error": "?boolean | undefined",
+      "errorText": "?react.ReactNode",
+      "id": "?string | undefined",
+      "label": "?string | undefined",
+      "leftElement": "?react.ReactNode",
+      "name": "?string | undefined",
+      "onChange": "?((value: string) => void) | undefined",
+      "options": "SelectOption[]",
+      "supportingText": "?react.ReactNode",
+      "value": "?string | undefined"
+    },
+    "SelectOption": {
+      "disabled": "?boolean | undefined",
+      "label": "?react.ReactNode",
+      "value": "string"
+    },
+    "SelectOutlinedProps": {
+      "className": "?string | undefined",
+      "defaultValue": "?string | undefined",
+      "disabled": "?boolean | undefined",
+      "error": "?boolean | undefined",
+      "errorText": "?react.ReactNode",
+      "id": "?string | undefined",
+      "label": "?string | undefined",
+      "leftElement": "?react.ReactNode",
+      "name": "?string | undefined",
+      "onChange": "?((value: string) => void) | undefined",
+      "options": "SelectOption[]",
+      "supportingText": "?react.ReactNode",
+      "value": "?string | undefined"
+    },
+    "SideSheetLabels": {
+      "close": "?string | undefined",
+      "label": "?string | undefined"
+    },
+    "SideSheetProps": {
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "closeButton": "?react.ReactNode",
+      "isVisible": "?boolean | undefined",
+      "variant": "?\"modal\" | \"standard\" | undefined",
+      "labels": "?SideSheetLabels | undefined",
+      "onClose": "?(() => void) | undefined",
+      "title": "?react.ReactNode"
+    },
+    "SliderDualLabels": {
+      "label": "?string | undefined",
+      "maximum": "?string | undefined",
+      "minimum": "?string | undefined"
+    },
+    "SliderDualProps": {
+      "className": "?string | undefined",
+      "defaultValue": "?SliderDualValue | undefined",
+      "disabled": "?boolean | undefined",
+      "labels": "?SliderDualLabels | undefined",
+      "max": "?number | undefined",
+      "min": "?number | undefined",
+      "onChange": "?((value: SliderDualValue) => void) | undefined",
+      "showLabel": "?boolean | undefined",
+      "size": "?SliderSize | undefined",
+      "step": "?number | undefined",
+      "stops": "?boolean | undefined",
+      "vertical": "?boolean | undefined",
+      "tooltipChildren": "?react.ReactNode",
+      "value": "?SliderDualValue | undefined"
+    },
+    "SliderDualValue": {
+      "max": "number",
+      "min": "number"
+    },
+    "SliderLabels": {
+      "label": "?string | undefined"
+    },
+    "SliderProps": {
+      "centered": "?boolean | undefined",
+      "className": "?string | undefined",
+      "defaultValue": "?number | undefined",
+      "disabled": "?boolean | undefined",
+      "icon": "?react.ReactNode",
+      "labels": "?SliderLabels | undefined",
+      "max": "?number | undefined",
+      "min": "?number | undefined",
+      "onChange": "?((value: number) => void) | undefined",
+      "showLabel": "?boolean | undefined",
+      "size": "?SliderSize | undefined",
+      "step": "?number | undefined",
+      "stops": "?boolean | undefined",
+      "vertical": "?boolean | undefined",
+      "tooltipChildren": "?react.ReactNode",
+      "value": "?number | undefined"
+    },
+    "SnackbarLabels": {
+      "dismiss": "?string | undefined"
+    },
+    "SnackbarProps": {
+      "actionLabel": "?string | undefined",
+      "stacked": "?boolean | undefined",
+      "autoHideDuration": "?number | undefined",
+      "button": "?react.ReactNode",
+      "className": "?string | undefined",
+      "closeIcon": "?react.ReactNode",
+      "isVisible": "boolean",
+      "labels": "?SnackbarLabels | undefined",
+      "onAction": "?(() => void) | undefined",
+      "onClose": "?(() => void) | undefined",
+      "showClose": "?boolean | undefined",
+      "text": "?react.ReactNode"
+    },
+    "SnackbarWrapperProps": {
+      "children": "react.ReactNode",
+      "className": "?string | undefined"
+    },
+    "SplitButtonLabels": {
+      "menu": "?string | undefined"
+    },
+    "SplitButtonProps": {
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "disabled": "?boolean | undefined",
+      "iconLeft": "?react.ReactNode",
+      "labels": "?SplitButtonLabels | undefined",
+      "menu": "?react.ReactNode",
+      "menuClassName": "?string | undefined",
+      "onClick": "?react.MouseEventHandler<HTMLButtonElement> | undefined",
+      "size": "?ButtonSize | undefined",
+      "text": "?string | undefined",
+      "variant": "?SplitButtonVariant | undefined"
+    },
+    "SplitButtonVariant": "\"elevated\" | \"filled\" | \"tonal\" | \"outlined\"",
+    "StoriesProps": {
+      "children": "react.ReactNode",
+      "className": "?string | undefined"
+    },
+    "SwitchProps": {
+      "checked": "?boolean | undefined",
+      "className": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "icon": "?react.ReactNode",
+      "label": "?react.ReactNode",
+      "uncheckedIcon": "?react.ReactNode"
+    },
+    "TabItem": {
+      "content": "?react.ReactNode",
+      "disabled": "?boolean | undefined",
+      "header": "?react.ReactNode",
+      "icon": "?react.ReactNode",
+      "id": "string"
+    },
+    "TableBodyProps": "ComponentProps<\"tbody\">",
+    "TableCellProps": {
+      "data": "?react.ReactNode"
+    },
+    "TableHeadProps": "ComponentProps<\"thead\">",
+    "TableHeaderCellProps": {
+      "data": "?react.ReactNode"
+    },
+    "TableLabels": {
+      "scrollArea": "?string | undefined"
+    },
+    "TableProps": {
+      "labels": "?TableLabels | undefined",
+      "wrapperClassName": "?string | undefined"
+    },
+    "TableRowProps": "ComponentProps<\"tr\">",
+    "TabsPrimaryProps": {
+      "className": "?string | undefined",
+      "defaultSelected": "?string | undefined",
+      "onChange": "?((id: string) => void) | undefined",
+      "panelClassName": "?string | undefined",
+      "scrollable": "?boolean | undefined",
+      "selected": "?string | undefined",
+      "tabs": "TabItem[]"
+    },
+    "TabsSecondaryProps": {
+      "className": "?string | undefined",
+      "defaultSelected": "?string | undefined",
+      "onChange": "?((id: string) => void) | undefined",
+      "panelClassName": "?string | undefined",
+      "scrollable": "?boolean | undefined",
+      "selected": "?string | undefined",
+      "tabs": "TabItem[]"
+    },
+    "TextContainerProps": {
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "data": "?react.ReactNode",
+      "width": "?string | undefined"
+    },
+    "TextElementProps": {
+      "as": "?react.ElementType | undefined",
+      "body": "?react.ReactNode",
+      "bodyAs": "?react.ElementType | undefined",
+      "bodyStyle": "?string | undefined",
+      "className": "?string | undefined",
+      "label": "?react.ReactNode",
+      "labelAs": "?react.ElementType | undefined",
+      "labelStyle": "?string | undefined",
+      "title": "?react.ReactNode",
+      "titleAs": "?react.ElementType | undefined",
+      "titleStyle": "?string | undefined"
+    },
+    "TextFieldFilledProps": {
+      "className": "?string | undefined",
+      "error": "?boolean | undefined",
+      "errorText": "?react.ReactNode",
+      "inputClassName": "?string | undefined",
+      "label": "?string | undefined",
+      "leftElement": "?react.ReactNode",
+      "rightElement": "?react.ReactNode",
+      "prefixText": "?string | undefined",
+      "suffixText": "?string | undefined",
+      "supportingText": "?react.ReactNode"
+    },
+    "TextFieldOutlinedProps": {
+      "className": "?string | undefined",
+      "error": "?boolean | undefined",
+      "errorText": "?react.ReactNode",
+      "inputClassName": "?string | undefined",
+      "label": "?string | undefined",
+      "leftElement": "?react.ReactNode",
+      "rightElement": "?react.ReactNode",
+      "prefixText": "?string | undefined",
+      "suffixText": "?string | undefined",
+      "supportingText": "?react.ReactNode"
+    },
+    "TimePickerInlineProps": {
+      "defaultValue": "?TimeValue | undefined",
+      "disabled": "?boolean | undefined",
+      "onChange": "?((value: TimeValue) => void) | undefined",
+      "variant": "?\"input\" | \"scroll\" | undefined",
+      "hourCycle": "?12 | 24 | undefined",
+      "labels": "?TimePickerLabels | undefined",
+      "value": "?TimeValue | undefined"
+    },
+    "TimePickerLabels": {
+      "am": "?string | undefined",
+      "cancel": "?react.ReactNode",
+      "confirm": "?react.ReactNode",
+      "hour": "?string | undefined",
+      "hourError": "?string | undefined",
+      "minute": "?string | undefined",
+      "minuteError": "?string | undefined",
+      "pm": "?string | undefined",
+      "supporting": "?react.ReactNode",
+      "switchToDial": "?string | undefined",
+      "switchToInput": "?string | undefined",
+      "switchToScroll": "?string | undefined"
+    },
+    "TimePickerProps": {
+      "input": "?boolean | undefined",
+      "isVisible": "boolean",
+      "onClose": "() => void",
+      "onConfirm": "?((value: TimeValue) => void) | undefined",
+      "orientation": "?\"horizontal\" | \"vertical\" | undefined",
+      "variant": "?\"input\" | \"scroll\" | \"dial\" | undefined",
+      "hourCycle": "?12 | 24 | undefined",
+      "labels": "?TimePickerLabels | undefined",
+      "value": "?TimeValue | undefined"
+    },
+    "TimeValue": {
+      "hours": "number",
+      "minutes": "number"
+    },
+    "ToggleThemeLabels": {
+      "name": "?string | undefined",
+      "toDark": "?string | undefined",
+      "toLight": "?string | undefined"
+    },
+    "ToggleThemeMenuItem": {
+      "id": "MaterialTheme",
+      "label": "string"
+    },
+    "ToggleThemeMenuLabels": {
+      "name": "?string | undefined",
+      "trigger": "?string | undefined"
+    },
+    "ToggleThemeMenuProps": {
+      "className": "?string | undefined",
+      "icon": "?react.ReactNode",
+      "label": "?boolean | undefined",
+      "labels": "?ToggleThemeMenuLabels | undefined",
+      "themes": "?ToggleThemeMenuItem[] | undefined",
+      "variant": "?IconButtonVariant | undefined"
+    },
+    "ToggleThemeProps": {
+      "className": "?string | undefined",
+      "darkIcon": "?react.ReactNode",
+      "label": "?boolean | undefined",
+      "labels": "?ToggleThemeLabels | undefined",
+      "lightIcon": "?react.ReactNode",
+      "variant": "?IconButtonVariant | undefined"
+    },
+    "TooltipProps": {
+      "action": "?react.ReactNode",
+      "bottomLeft": "?boolean | undefined",
+      "bottomRight": "?boolean | undefined",
+      "children": "?react.ReactNode",
+      "className": "?string | undefined",
+      "defaultOpen": "?boolean | undefined",
+      "persistent": "?boolean | undefined",
+      "text": "?react.ReactNode",
+      "title": "?react.ReactNode",
+      "topLeft": "?boolean | undefined",
+      "topRight": "?boolean | undefined",
+      "variant": "?\"plain\" | \"rich\" | undefined"
+    },
+    "TopAppBarProps": "ComponentProps<\"header\">",
+    "UserItemProps": {
+      "alt": "?string | undefined",
+      "badge": "?boolean | undefined",
+      "badgeColor": "?string | undefined",
+      "badgeIcon": "?react.ReactNode",
+      "badgeText": "?string | undefined",
+      "className": "?string | undefined",
+      "live": "?boolean | undefined",
+      "liveColor": "?string | undefined",
+      "liveIcon": "?react.ReactNode",
+      "liveText": "?string | undefined",
+      "name": "?string | undefined",
+      "onClick": "?react.MouseEventHandler<HTMLDivElement> | undefined",
+      "radius": "?number | undefined",
+      "ring": "?boolean | undefined",
+      "size": "?number | undefined",
+      "src": "?ImageSrc | undefined",
+      "children": "?react.ReactNode",
+      "image": "?react.ReactNode",
+      "render": "?((media: MediaRenderContext) => ReactNode) | undefined"
+    },
+    "VideoProps": "ComponentProps<\"video\">"
+  },
+  "defaults": {
+    "AvatarStack": {
+      "size": "40"
+    },
+    "Avatar": {
+      "radius": "9999",
+      "size": "40"
+    },
+    "Blob": {
+      "height": "300",
+      "width": "300"
+    },
+    "Button": {
+      "size": "\"s\"",
+      "type": "\"button\"",
+      "variant": "\"filled\""
+    },
+    "ButtonGroup": {
+      "size": "\"s\""
+    },
+    "ButtonGroupConnected": {
+      "shape": "\"round\"",
+      "size": "\"s\""
+    },
+    "ExtendedFAB": {
+      "size": "\"small\"",
+      "solid": "false",
+      "type": "\"button\"",
+      "variant": "\"primary\""
+    },
+    "FAB": {
+      "size": "\"fabMedium\"",
+      "solid": "false",
+      "type": "\"button\"",
+      "variant": "\"primary\""
+    },
+    "FABMenu": {
+      "variant": "\"primary\""
+    },
+    "IconButton": {
+      "size": "\"s\"",
+      "type": "\"button\"",
+      "variant": "\"filled\"",
+      "width": "\"default\""
+    },
+    "SplitButton": {
+      "size": "\"s\"",
+      "variant": "\"filled\""
+    },
+    "Card": {
+      "variant": "\"filled\""
+    },
+    "Carousel": {
+      "layout": "\"multi-browse\"",
+      "maxItemWidth": "400"
+    },
+    "Chips": {
+      "avatar": "false",
+      "elevated": "false",
+      "selected": "false",
+      "type": "\"button\"",
+      "variant": "\"filter\""
+    },
+    "ComboboxControl": {
+      "clearable": "true"
+    },
+    "DatePickerBody": {
+      "value": "null"
+    },
+    "DateRangeBody": {
+      "value": "[null, null]"
+    },
+    "Calendar": {
+      "focusOnMount": "false",
+      "scrollMonths": "false",
+      "rangeEnd": "null",
+      "rangeStart": "null",
+      "value": "null",
+      "weekStartsOn": "0"
+    },
+    "Dialog": {
+      "dismissable": "true",
+      "fullScreen": "false"
+    },
+    "List": {
+      "variant": "\"segmented\""
+    },
+    "ListItem": {
+      "selected": "false"
+    },
+    "Menu": {
+      "autoFocus": "true"
+    },
+    "PerspectiveCard": {
+      "intensity": "0.025",
+      "perspective": "800"
+    },
+    "PerspectiveImage": {
+      "intensity": "0.03",
+      "perspective": "800"
+    },
+    "Circle": {
+      "strokeWidth": "4",
+      "value": "0"
+    },
+    "Progress": {
+      "thickness": "4",
+      "value": "0"
+    },
+    "ScrollField": {
+      "input": "false",
+      "size": "\"small\""
+    },
+    "Search": {
+      "layout": "\"auto\""
+    },
+    "SelectCaret": {
+      "open": "false"
+    },
+    "BottomSheet": {
+      "dragHandle": "true",
+      "isVisible": "false",
+      "variant": "\"modal\""
+    },
+    "SideSheet": {
+      "isVisible": "false",
+      "variant": "\"modal\""
+    },
+    "Slider": {
+      "centered": "false",
+      "max": "100",
+      "min": "0",
+      "showLabel": "true",
+      "size": "\"xs\"",
+      "vertical": "false"
+    },
+    "SliderDual": {
+      "max": "100",
+      "min": "0",
+      "showLabel": "true",
+      "size": "\"xs\"",
+      "vertical": "false"
+    },
+    "BusinessItem": {
+      "height": "64",
+      "radius": "9999",
+      "width": "64"
+    },
+    "UserItem": {
+      "radius": "9999",
+      "size": "64"
+    },
+    "TextFieldControl": {
+      "rows": "4"
+    },
+    "TimePicker": {
+      "variant": "input ? \"input\" : \"dial\""
+    },
+    "Inline": {
+      "variant": "\"scroll\""
+    },
+    "Picker": {
+      "defaultValue": "{hours: 12, minutes: 0}",
+      "hourCycle": "12",
+      "orientation": "\"vertical\""
+    },
+    "ToggleTheme": {
+      "variant": "\"tonal\""
+    },
+    "ToggleThemeMenu": {
+      "themes": "DEFAULT_THEMES",
+      "variant": "\"tonal\""
+    },
+    "FloatingToolbar": {
+      "expanded": "true",
+      "fabPosition": "\"end\""
+    },
+    "Tooltip": {
+      "variant": "\"plain\""
+    },
+    "Video": {
+      "autoPlay": "true",
+      "loop": "true",
+      "muted": "true",
+      "playsInline": "true"
+    },
+    "Amount": {
+      "min": "0",
+      "step": "1"
+    },
+    "Icon": {
+      "size": "24"
+    },
+    "Img": {
+      "alt": "\"\"",
+      "objectFit": "\"cover\""
+    },
+    "Loading": {
+      "size": "40",
+      "strokeWidth": "4"
+    },
+    "MaterialSymbol": {
+      "fill": "false",
+      "grade": "0",
+      "size": "24",
+      "variant": "\"rounded\"",
+      "weight": "400"
+    },
+    "MediaFrame": {
+      "overflow": "true"
+    },
+    "TextElement": {
+      "as": "\"div\"",
+      "bodyAs": "\"p\"",
+      "labelAs": "\"p\"",
+      "titleAs": "\"h2\""
+    },
+    "Spinner": {
+      "size": "40",
+      "strokeWidth": "4"
+    },
+    "NativeImg": {
+      "objectFit": "\"cover\""
+    },
+    "Media": {
+      "alt": "\"\"",
+      "className": "\"\"",
+      "objectFit": "\"cover\""
+    }
+  }
+}
