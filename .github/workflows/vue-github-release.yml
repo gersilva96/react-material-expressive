@@ -1,0 +1,87 @@
+name: Vue GitHub releases
+
+on:
+  pull_request:
+    paths:
+      - .github/vue-releases.json
+      - .github/workflows/vue-github-release.yml
+      - scripts/verify-vue-releases.mjs
+      - scripts/vue-release.mjs
+  push:
+    branches: [main]
+    paths: [.github/vue-releases.json]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vue-github-releases-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      releases: ${{ steps.check.outputs.releases }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Reproduce each approved npm archive from its main commit
+        id: check
+        run: node scripts/verify-vue-releases.mjs >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    strategy:
+      max-parallel: 1
+      matrix:
+        release: ${{ fromJSON(needs.verify.outputs.releases) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - name: Create or verify the annotated tag without moving it
+        env:
+          TAG: ${{ matrix.release.tag }}
+          COMMIT: ${{ matrix.release.commit }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^vue-v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          git merge-base --is-ancestor "$COMMIT" "$GITHUB_SHA"
+          ref="refs/tags/$TAG"
+          if git show-ref --verify --quiet "$ref"; then
+            test "$(git cat-file -t "$ref")" = tag
+            test "$(git rev-parse "$ref^{commit}")" = "$COMMIT"
+          else
+            git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              tag --annotate "$TAG" "$COMMIT" --message "$TAG"
+            git push origin "$ref"
+          fi
+      - name: Publish Vue release notes and preserve the repository's latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ matrix.release.tag }}
+          NOTES: ${{ matrix.release.notes }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "Release $TAG already exists"
+            exit 0
+          fi
+          printf '%s\n' "$NOTES" > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --verify-tag --latest=false \
+            --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"

@@ -310,6 +310,29 @@ breaking change is planned.
   to a versioned, dated section with a comparison link; every breaking change
   carries a **Migration** note.
 
+### Cutting a Vue release
+
+1. Use `vue-material-expressive`, the Vue changelog and the Vue workspace
+   version. Check the version bump with `npm run test:release`. Never change
+   React's package, release tag format or trusted publisher for a Vue release.
+2. The npm trusted publisher for Vue must point to
+   `gersilva96/material-expressive` and `vue-release.yml` on GitHub Actions.
+   Authorize only `npm stage publish`. Do not add an npm token to GitHub.
+   If staging fails, check the existing stage list before retrying.
+3. Download and check the staged archive. The maintainer approves it manually.
+   Verify public npm integrity before updating both showcase locks together.
+4. After approval, replace the batch in [the Vue release list](.github/vue-releases.json)
+   with the published version and its full main commit SHA in a new PR. Use
+   one entry per release in the batch. Run `node scripts/verify-vue-releases.mjs`
+   in a full clone with an up-to-date origin/main. This rebuilds the listed
+   commits and checks their public npm tarball integrity.
+5. [Vue GitHub releases](.github/workflows/vue-github-release.yml) verifies
+   the batch on PRs. Merging a change to the list creates annotated
+   `vue-vX.Y.Z` tags and GitHub releases from the matching Vue changelog
+   entries. The write job only runs on main after verification. Existing tags
+   must match, and Vue releases leave the repository's Latest marker unchanged.
+   This workflow does not stage, publish or approve packages in npm.
+
 ### Cutting a React release
 
 Branching is **GitHub Flow**: `main` is always publishable and is the only

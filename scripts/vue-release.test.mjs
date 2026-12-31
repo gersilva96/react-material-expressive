@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {candidate} from "./vue-release.mjs";
+import {candidate, releaseRecord} from "./vue-release.mjs";
 const pkg = {name: "vue-material-expressive", version: "1.0.0"};
 const notes = "## [1.0.0] - 2026-12-29\n\n### Added\n\n- Native controls";
 const event = {
@@ -26,3 +26,33 @@ for (const [description, change] of Object.entries({
     assert.throws(() => candidate({...event, ...change})),
   );
 }
+
+const commit = "a".repeat(40);
+const entry = {commit, version: pkg.version};
+const changelog =
+  "## [Unreleased]\n\n" + notes + "\n\n## [0.9.0] - 2026-12-28\n- Previous";
+test("builds a Vue-only GitHub release from a matching commit and changelog", () => {
+  assert.deepEqual(releaseRecord(entry, pkg, changelog), {
+    commit,
+    version: "1.0.0",
+    tag: "vue-v1.0.0",
+    notes: "### Added\n\n- Native controls",
+  });
+});
+
+test("rejects moving refs, mismatched packages, unstable versions and missing notes", () => {
+  for (const args of [
+    [{...entry, commit: "main"}, pkg, changelog],
+    [entry, {...pkg, name: "react-material-expressive"}, changelog],
+    [entry, {...pkg, private: true}, changelog],
+    [entry, {...pkg, version: "1.0.1"}, changelog],
+    [
+      {...entry, version: "1.0.0-rc.1"},
+      {...pkg, version: "1.0.0-rc.1"},
+      changelog,
+    ],
+    [entry, pkg, "## [1.0.0] - 2026-12-29\n### Added"],
+  ]) {
+    assert.throws(() => releaseRecord(...args));
+  }
+});

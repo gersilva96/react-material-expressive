@@ -21,12 +21,37 @@ export function candidate({ref, previous, manifest, tag, notes}) {
   const index = after.findIndex((v, i) => v !== before[i]);
   if (index < 0 || after[index] < before[index])
     throw Error("Expected a Vue version increase");
-  const section = notes
-    .split(/^## /m)
-    .find((s) => s.startsWith("[" + version + "] - "));
-  if (!section || !/^[-*] \S/m.test(section))
-    throw Error("Missing Vue release notes");
+  releaseNotes(version, notes);
   return version;
+}
+
+function releaseNotes(version, changelog) {
+  const section = changelog
+    .split(/^## /m)
+    .slice(1)
+    .find((s) => s.startsWith("[" + version + "] - "));
+  const notes = section?.split(/\r?\n/).slice(1).join("\n").trim();
+  if (!notes || !/^[-*] \S/m.test(notes))
+    throw Error("Missing Vue release notes");
+  return notes;
+}
+
+export function releaseRecord({commit, version}, manifest, changelog) {
+  if (typeof commit !== "string" || !/^[a-f0-9]{40}$/.test(commit))
+    throw Error("Expected a full commit SHA");
+  if (
+    manifest.name !== name ||
+    manifest.private ||
+    !stable.test(version) ||
+    manifest.version !== version
+  )
+    throw Error("Expected the matching stable Vue package");
+  return {
+    commit,
+    version,
+    tag: "vue-v" + version,
+    notes: releaseNotes(version, changelog),
+  };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
