@@ -5,18 +5,23 @@
 
 Material Expressive is a community implementation of **Material 3 Expressive
 for the web**. It pairs components for each supported framework with shared
-design tokens, styles and motion. React is the first supported framework.
+design tokens, styles and motion across React and Vue.
 
-[Explore the demo](https://react-material-expressive.vercel.app/) ·
-[Try components in Storybook](https://react-material-expressive-storybook.vercel.app/) ·
-[Browse the React catalog](packages/react/README.md#component-catalog)
+[React demo](https://react-material-expressive.vercel.app/) ·
+[React Storybook](https://react-material-expressive-storybook.vercel.app/) ·
+[React catalog](packages/react/README.md#component-catalog)
+
+[Vue demo](https://vue-material-expressive.vercel.app/) ·
+[Vue Storybook](https://vue-material-expressive-storybook.vercel.app/) ·
+[Vue guides](docs/vue/components)
 
 ## Packages
 
 | Workspace                         | What it contains                                                                 | Distribution                                                                                  |
 | --------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | [React](packages/react/README.md) | React 19 components, TypeScript declarations and precompiled styles              | [`react-material-expressive` on npm](https://www.npmjs.com/package/react-material-expressive) |
-| [Core](packages/core/README.md)   | Design tokens, shared CSS, animation data and framework-independent calculations | Internal workspace bundled into the React package                                             |
+| [Vue](packages/vue/README.md) | Vue 3.5 components, TypeScript declarations and precompiled styles | [`vue-material-expressive` on npm](https://www.npmjs.com/package/vue-material-expressive) |
+| [Core](packages/core/README.md)   | Design tokens, shared CSS, animation data and framework-independent calculations | Internal workspace bundled into each adapter                                             |
 
 ## Using Material Expressive
 
@@ -24,6 +29,18 @@ design tokens, styles and motion. React is the first supported framework.
 import its stylesheet once. The [quickstart](packages/react/README.md#quickstart)
 shows how to build a settings card with a switch and two buttons.
 [Customize the theme](packages/react/README.md#theming) with CSS variables.
+
+For Vue 3.5, install the package and import its stylesheet once in your app entry point.
+
+```sh
+npm install vue-material-expressive
+```
+
+```ts
+import "vue-material-expressive/styles.css";
+```
+
+See the [Vue example](packages/vue/README.md) and [component guides](docs/vue/components).
 
 ## How the pieces fit together
 
@@ -38,7 +55,7 @@ renders the items and handles scrolling and keyboard navigation.
 - The [component matrix](material/components.md) maps the Material specification
   to the implementation and records known gaps.
 - The [documentation index for agents](llms.txt) links to the component guides.
-- The [React changelog](CHANGELOG.md) tracks releases and migration notes.
+- The [React changelog](CHANGELOG.md) and [Vue changelog](packages/vue/CHANGELOG.md) track releases separately.
 
 ## Contributing
 

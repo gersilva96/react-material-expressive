@@ -1,0 +1,3384 @@
+{
+  "roots": [
+    "Amount",
+    "Avatar",
+    "AvatarStack",
+    "Badge",
+    "Blob",
+    "BottomSheet",
+    "Button",
+    "ButtonGroup",
+    "ButtonGroupConnected",
+    "Card",
+    "Carousel",
+    "Checkbox",
+    "Chips",
+    "Circle",
+    "ComboboxFilled",
+    "ComboboxOutlined",
+    "Container",
+    "DatePicker",
+    "DateRangePicker",
+    "Dialog",
+    "Divider",
+    "DockedToolbar",
+    "DotBadge",
+    "Dropdown",
+    "ExtendedFAB",
+    "FAB",
+    "FABMenu",
+    "FloatingToolbar",
+    "Gallery",
+    "Icon",
+    "IconButton",
+    "Img",
+    "InputFilled",
+    "InputOutlined",
+    "LinkBox",
+    "LinkContainer",
+    "List",
+    "Loading",
+    "LoadingIndicator",
+    "MaterialSymbol",
+    "MediaFrame",
+    "Menu",
+    "NavigationBar",
+    "NavigationRail",
+    "OnIconBadge",
+    "OverflowMenu",
+    "PerspectiveCard",
+    "PerspectiveImage",
+    "Progress",
+    "Radio",
+    "ScrollField",
+    "Search",
+    "SearchInput",
+    "Section",
+    "SelectFilled",
+    "SelectOutlined",
+    "SideSheet",
+    "Slider",
+    "SliderDual",
+    "Snackbar",
+    "SnackbarWrapper",
+    "SplitButton",
+    "Stories",
+    "Switch",
+    "Table",
+    "TabsPrimary",
+    "TabsSecondary",
+    "TextElement",
+    "TextFieldFilled",
+    "TextFieldOutlined",
+    "TimePicker",
+    "ToggleTheme",
+    "ToggleThemeMenu",
+    "Tooltip",
+    "TopAppBar",
+    "Video"
+  ],
+  "types": {
+    "AmountLabels": {
+      "decrease": "?string | undefined",
+      "increase": "?string | undefined",
+      "label": "?string | undefined"
+    },
+    "AmountProps": {
+      "class": "?string | undefined",
+      "defaultValue": "?number | undefined",
+      "disabled": "?boolean | undefined",
+      "labels": "?AmountLabels | undefined",
+      "max": "?number | undefined",
+      "min": "?number | undefined",
+      "minusIcon": "?vue.VNodeChild",
+      "onChange": "?((value: number) => void) | undefined",
+      "plusIcon": "?vue.VNodeChild",
+      "step": "?number | undefined",
+      "value": "?number | undefined"
+    },
+    "AppBarRowProps": {
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "leftElement": "?vue.VNodeChild",
+      "rightElement": "?vue.VNodeChild",
+      "subtitle": "?vue.VNodeChild",
+      "title": "?vue.VNodeChild"
+    },
+    "AvatarProps": {
+      "alt": "?string | undefined",
+      "badge": "?boolean | undefined",
+      "badgeColor": "?string | undefined",
+      "badgeIcon": "?vue.VNodeChild",
+      "badgeText": "?string | undefined",
+      "class": "?string | undefined",
+      "dotBadge": "?boolean | undefined",
+      "height": "?number | undefined",
+      "name": "?string | undefined",
+      "onClick": "?MouseEventHandler | undefined",
+      "placeholder": "?vue.VNodeChild",
+      "radius": "?number | undefined",
+      "ring": "?boolean | undefined",
+      "size": "?number | undefined",
+      "smallBadge": "?boolean | undefined",
+      "src": "?ImageSrc | undefined",
+      "style": "?vue.CSSProperties | undefined",
+      "width": "?number | undefined",
+      "children": "?vue.VNodeChild",
+      "image": "?vue.VNodeChild",
+      "render": "?((media: MediaRenderContext) => VNodeChild) | undefined"
+    },
+    "AvatarStackItem": {
+      "alt": "?string | undefined",
+      "height": "?number | undefined",
+      "id": "string",
+      "initials": "?string | undefined",
+      "src": "?ImageSrc | undefined",
+      "width": "?number | undefined"
+    },
+    "AvatarStackProps": {
+      "avatars": "AvatarStackItem[]",
+      "class": "?string | undefined",
+      "size": "?number | undefined"
+    },
+    "BadgeProps": {
+      "icon": "?vue.VNodeChild",
+      "iconLeft": "?vue.VNodeChild",
+      "iconRight": "?vue.VNodeChild",
+      "text": "?vue.VNodeChild",
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLDivElement> | undefined"
+    },
+    "BlobProps": {
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "color": "?string | undefined",
+      "delay": "?number | undefined",
+      "height": "?number | undefined",
+      "position": "?string | undefined",
+      "width": "?number | undefined"
+    },
+    "BottomSheetProps": {
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "dragHandle": "?boolean | undefined",
+      "isVisible": "?boolean | undefined",
+      "variant": "?\"modal\" | \"standard\" | undefined",
+      "label": "?string | undefined",
+      "onClose": "?(() => void) | undefined"
+    },
+    "BusinessItemProps": {
+      "alt": "?string | undefined",
+      "class": "?string | undefined",
+      "height": "?number | undefined",
+      "onClick": "?MouseEventHandler | undefined",
+      "radius": "?number | undefined",
+      "ring": "?boolean | undefined",
+      "src": "?ImageSrc | undefined",
+      "text": "?string | undefined",
+      "width": "?number | undefined",
+      "children": "?vue.VNodeChild",
+      "image": "?vue.VNodeChild",
+      "render": "?((media: MediaRenderContext) => VNodeChild) | undefined"
+    },
+    "ButtonGroupConnectedProps": {
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "label": "?string | undefined",
+      "shape": "?\"round\" | \"square\" | undefined",
+      "size": "?ButtonSize | undefined"
+    },
+    "ButtonGroupProps": {
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "label": "?string | undefined",
+      "size": "?ButtonSize | undefined"
+    },
+    "ButtonProps": {
+      "iconLeft": "?vue.VNodeChild",
+      "iconRight": "?vue.VNodeChild",
+      "selected": "?boolean | undefined",
+      "shape": "?ButtonShape | undefined",
+      "size": "?ButtonSize | undefined",
+      "text": "?string | undefined",
+      "type": "?\"button\" | \"submit\" | \"reset\" | undefined",
+      "disabled": "?boolean | undefined",
+      "onKeydown": "?((event: KeyboardEvent) => void) | undefined",
+      "variant": "?ButtonVariant | undefined"
+    },
+    "ButtonShape": "\"round\" | \"square\"",
+    "ButtonSize": "\"xs\" | \"s\" | \"m\" | \"l\" | \"xl\"",
+    "ButtonVariant": "\"filled\" | \"tonal\" | \"outlined\" | \"elevated\" | \"text\"",
+    "CardBodyProps": {
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLDivElement> | undefined"
+    },
+    "CardFooterProps": {
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLDivElement> | undefined"
+    },
+    "CardHeaderProps": {
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLDivElement> | undefined"
+    },
+    "CardProps": {
+      "variant": "?CardVariant | undefined",
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLDivElement> | undefined"
+    },
+    "CardVariant": "\"elevated\" | \"filled\" | \"outlined\"",
+    "CarouselItemProps": {
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "label": "string",
+      "aspectRatio": "?number | undefined",
+      "href": "?string | undefined",
+      "onClick": "?MouseEventHandler | undefined"
+    },
+    "CarouselLabels": {
+      "label": "?string | undefined",
+      "showAll": "?string | undefined",
+      "showLess": "?string | undefined"
+    },
+    "CarouselLayout": "MaskedLayout | \"uncontained\" | \"uncontained-multi-aspect\" | \"full-screen\"",
+    "CarouselProps": {
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "trackClassName": "?string | undefined",
+      "labels": "?CarouselLabels | undefined",
+      "layout": "?CarouselLayout | undefined",
+      "maxItemWidth": "?number | undefined",
+      "snap": "?boolean | undefined"
+    },
+    "CheckboxProps": {
+      "class": "?string | undefined",
+      "inputClassName": "?string | undefined",
+      "indeterminate": "?boolean | undefined",
+      "label": "?vue.VNodeChild",
+      "ref": "?NativeRef<HTMLInputElement> | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined"
+    },
+    "ChipsGroupProps": {
+      "selection": "?\"multiple\" | \"single\" | undefined",
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLDivElement> | undefined"
+    },
+    "ChipsLabels": {
+      "options": "?string | undefined",
+      "remove": "?string | undefined"
+    },
+    "ChipsProps": {
+      "avatar": "?boolean | undefined",
+      "elevated": "?boolean | undefined",
+      "labels": "?ChipsLabels | undefined",
+      "leftElement": "?vue.VNodeChild",
+      "onRemove": "?MouseEventHandler | undefined",
+      "onTrailingClick": "?MouseEventHandler | undefined",
+      "rightElement": "?vue.VNodeChild",
+      "selected": "?boolean | undefined",
+      "text": "?string | undefined",
+      "trailingProps": "?Pick<ElementProps<\"button\">, \"aria-controls\" | \"aria-expanded\" | \"aria-haspopup\"> | undefined",
+      "variant": "?ChipsVariant | undefined",
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLButtonElement> | undefined"
+    },
+    "ChipsVariant": "\"filter\" | \"input\"",
+    "CircleLabels": {
+      "label": "?string | undefined"
+    },
+    "CircleProps": {
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "indeterminate": "?boolean | undefined",
+      "labels": "?CircleLabels | undefined",
+      "size": "?number | undefined",
+      "strokeWidth": "?number | undefined",
+      "value": "?number | undefined",
+      "wavy": "?boolean | undefined"
+    },
+    "CollapsingAppBarProps": {
+      "centered": "?boolean | undefined",
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "leftElement": "?vue.VNodeChild",
+      "rightElement": "?vue.VNodeChild",
+      "subtitle": "?vue.VNodeChild",
+      "title": "?vue.VNodeChild"
+    },
+    "ComboboxFilledProps": {
+      "class": "?string | undefined",
+      "clearable": "?boolean | undefined",
+      "defaultValue": "?string | undefined",
+      "disabled": "?boolean | undefined",
+      "error": "?boolean | undefined",
+      "errorText": "?vue.VNodeChild",
+      "id": "?string | undefined",
+      "inputClassName": "?string | undefined",
+      "label": "?string | undefined",
+      "labels": "?ComboboxLabels | undefined",
+      "leftElement": "?vue.VNodeChild",
+      "listboxClassName": "?string | undefined",
+      "loading": "?boolean | undefined",
+      "name": "?string | undefined",
+      "onChange": "?((value: string) => void) | undefined",
+      "onInputChange": "?((query: string) => void) | undefined",
+      "options": "ComboboxOption[]",
+      "supportingText": "?vue.VNodeChild",
+      "value": "?string | undefined",
+      "ref": "?NativeRef<HTMLInputElement> | undefined",
+      "checked": "?boolean | undefined",
+      "children": "?vue.VNodeChild",
+      "defaultChecked": "?boolean | undefined"
+    },
+    "ComboboxLabels": {
+      "clear": "?string | undefined",
+      "empty": "?string | undefined",
+      "loading": "?string | undefined"
+    },
+    "ComboboxOption": {
+      "disabled": "?boolean | undefined",
+      "label": "?string | undefined",
+      "value": "string"
+    },
+    "ComboboxOutlinedProps": {
+      "class": "?string | undefined",
+      "clearable": "?boolean | undefined",
+      "defaultValue": "?string | undefined",
+      "disabled": "?boolean | undefined",
+      "error": "?boolean | undefined",
+      "errorText": "?vue.VNodeChild",
+      "id": "?string | undefined",
+      "inputClassName": "?string | undefined",
+      "label": "?string | undefined",
+      "labels": "?ComboboxLabels | undefined",
+      "leftElement": "?vue.VNodeChild",
+      "listboxClassName": "?string | undefined",
+      "loading": "?boolean | undefined",
+      "name": "?string | undefined",
+      "onChange": "?((value: string) => void) | undefined",
+      "onInputChange": "?((query: string) => void) | undefined",
+      "options": "ComboboxOption[]",
+      "supportingText": "?vue.VNodeChild",
+      "value": "?string | undefined",
+      "ref": "?NativeRef<HTMLInputElement> | undefined",
+      "checked": "?boolean | undefined",
+      "children": "?vue.VNodeChild",
+      "defaultChecked": "?boolean | undefined"
+    },
+    "ContainerProps": {
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "padding": "?string | undefined"
+    },
+    "DatePickerDockedLabels": {
+      "field": "?string | undefined",
+      "openCalendar": "?string | undefined",
+      "invalidDate": "?string | undefined",
+      "nextMonth": "?string | undefined",
+      "previousMonth": "?string | undefined",
+      "selectYear": "?string | undefined",
+      "selectMonth": "?string | undefined"
+    },
+    "DatePickerDockedProps": {
+      "class": "?string | undefined",
+      "error": "?boolean | undefined",
+      "errorText": "?vue.VNodeChild",
+      "labels": "?DatePickerDockedLabels | undefined",
+      "locale": "?string | undefined",
+      "max": "?Date | null | undefined",
+      "min": "?Date | null | undefined",
+      "onChange": "?((date: Date | null) => void) | undefined",
+      "supportingText": "?vue.VNodeChild",
+      "value": "?Date | null | undefined",
+      "weekStartsOn": "?number | undefined"
+    },
+    "DatePickerLabels": {
+      "cancel": "?vue.VNodeChild",
+      "confirm": "?vue.VNodeChild",
+      "inputLabel": "?string | undefined",
+      "inputPlaceholder": "?string | undefined",
+      "invalidDate": "?string | undefined",
+      "supporting": "?vue.VNodeChild",
+      "switchToCalendar": "?string | undefined",
+      "switchToInput": "?string | undefined",
+      "nextMonth": "?string | undefined",
+      "previousMonth": "?string | undefined",
+      "selectYear": "?string | undefined",
+      "selectMonth": "?string | undefined"
+    },
+    "DatePickerProps": {
+      "input": "?boolean | undefined",
+      "isVisible": "boolean",
+      "labels": "?DatePickerLabels | undefined",
+      "locale": "?string | undefined",
+      "max": "?Date | null | undefined",
+      "min": "?Date | null | undefined",
+      "onClose": "() => void",
+      "onConfirm": "?((date: Date | null) => void) | undefined",
+      "value": "?Date | null | undefined",
+      "weekStartsOn": "?number | undefined"
+    },
+    "DateRange": "[Date | null, Date | null]",
+    "DateRangePickerLabels": {
+      "cancel": "?vue.VNodeChild",
+      "close": "?string | undefined",
+      "save": "?vue.VNodeChild",
+      "confirm": "?vue.VNodeChild",
+      "end": "?string | undefined",
+      "start": "?string | undefined",
+      "supporting": "?vue.VNodeChild",
+      "invalidDate": "?string | undefined",
+      "invalidRange": "?string | undefined",
+      "switchToCalendar": "?string | undefined",
+      "switchToInput": "?string | undefined",
+      "nextMonth": "?string | undefined",
+      "previousMonth": "?string | undefined",
+      "selectYear": "?string | undefined",
+      "selectMonth": "?string | undefined"
+    },
+    "DateRangePickerProps": {
+      "fullScreen": "?boolean | undefined",
+      "input": "?boolean | undefined",
+      "isVisible": "boolean",
+      "labels": "?DateRangePickerLabels | undefined",
+      "locale": "?string | undefined",
+      "max": "?Date | null | undefined",
+      "min": "?Date | null | undefined",
+      "onClose": "() => void",
+      "onConfirm": "?((range: DateRange) => void) | undefined",
+      "value": "?DateRange | undefined",
+      "weekStartsOn": "?number | undefined"
+    },
+    "DialogBodyProps": {
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLDivElement> | undefined"
+    },
+    "DialogFooterProps": {
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLDivElement> | undefined"
+    },
+    "DialogHeaderProps": {
+      "class": "?string | undefined",
+      "headline": "?vue.VNodeChild",
+      "icon": "?vue.VNodeChild",
+      "text": "?vue.VNodeChild"
+    },
+    "DialogProps": {
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "dismissable": "?boolean | undefined",
+      "fullScreen": "?boolean | undefined",
+      "isVisible": "boolean",
+      "label": "?string | undefined",
+      "onClose": "() => void"
+    },
+    "DividerProps": {
+      "vertical": "?boolean | undefined",
+      "inset": "?\"start\" | \"middle\" | \"end\" | undefined",
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLHRElement> | undefined"
+    },
+    "DockedToolbarProps": {
+      "vibrant": "?boolean | undefined",
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLDivElement> | undefined"
+    },
+    "DotBadgeProps": {
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLDivElement> | undefined"
+    },
+    "DropdownItemProps": {
+      "badge": "?string | boolean | undefined",
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "disabled": "?boolean | undefined",
+      "keepOpen": "?boolean | undefined",
+      "label": "?vue.VNodeChild",
+      "supportingText": "?vue.VNodeChild",
+      "leftElement": "?vue.VNodeChild",
+      "onClick": "?MouseEventHandler | undefined",
+      "rightElement": "?vue.VNodeChild",
+      "selected": "?boolean | undefined"
+    },
+    "DropdownProps": {
+      "apart": "?boolean | undefined",
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "menu": "?vue.VNodeChild",
+      "menuClassName": "?string | undefined",
+      "vibrant": "?boolean | undefined"
+    },
+    "ExtendedFABProps": {
+      "icon": "?vue.VNodeChild",
+      "size": "?ExtendedFABSize | undefined",
+      "solid": "?boolean | undefined",
+      "text": "?string | undefined",
+      "variant": "?FABVariant | undefined",
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLButtonElement> | undefined"
+    },
+    "ExtendedFABSize": "\"small\" | \"medium\" | \"large\"",
+    "ExtendedFABVariant": "FABVariant",
+    "FABMenuItemProps": {
+      "class": "?string | undefined",
+      "icon": "?vue.VNodeChild",
+      "label": "?vue.VNodeChild",
+      "onClick": "?MouseEventHandler | undefined"
+    },
+    "FABMenuLabels": {
+      "close": "?string | undefined",
+      "open": "?string | undefined"
+    },
+    "FABMenuProps": {
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "icon": "?vue.VNodeChild",
+      "labels": "?FABMenuLabels | undefined",
+      "variant": "?FABMenuVariant | undefined"
+    },
+    "FABMenuVariant": "\"primary\" | \"secondary\" | \"tertiary\"",
+    "FABProps": {
+      "icon": "?vue.VNodeChild",
+      "size": "?FABSize | undefined",
+      "solid": "?boolean | undefined",
+      "variant": "?FABVariant | undefined",
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLButtonElement> | undefined"
+    },
+    "FABSize": "\"fab\" | \"fabMedium\" | \"fabLarge\"",
+    "FABVariant": "\"primary\" | \"secondary\" | \"tertiary\"",
+    "FloatingToolbarFabPosition": "\"start\" | \"end\"",
+    "FloatingToolbarProps": {
+      "expanded": "?boolean | undefined",
+      "fab": "?vue.VNodeChild",
+      "fabPosition": "?FloatingToolbarFabPosition | undefined",
+      "flat": "?boolean | undefined",
+      "leading": "?vue.VNodeChild",
+      "trailing": "?vue.VNodeChild",
+      "vertical": "?boolean | undefined",
+      "vibrant": "?boolean | undefined",
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLDivElement> | undefined"
+    },
+    "GalleryProps": {
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLDivElement> | undefined"
+    },
+    "IconButtonProps": {
+      "icon": "?vue.VNodeChild",
+      "selected": "?boolean | undefined",
+      "shape": "?IconButtonShape | undefined",
+      "size": "?IconButtonSize | undefined",
+      "variant": "?IconButtonVariant | undefined",
+      "width": "?IconButtonWidth | undefined",
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLButtonElement> | undefined"
+    },
+    "IconButtonShape": "\"round\" | \"square\"",
+    "IconButtonSize": "\"xs\" | \"s\" | \"m\" | \"l\" | \"xl\"",
+    "IconButtonVariant": "\"filled\" | \"tonal\" | \"outlined\" | \"standard\"",
+    "IconButtonWidth": "\"narrow\" | \"default\" | \"wide\"",
+    "IconProps": {
+      "size": "?number | undefined",
+      "icon": "?vue.VNodeChild",
+      "iconLeft": "?vue.VNodeChild",
+      "iconRight": "?vue.VNodeChild"
+    },
+    "ImageRowProps": {
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLDivElement> | undefined"
+    },
+    "ImgProps": {
+      "alt": "?string | undefined",
+      "aspect": "?string | number | undefined",
+      "class": "?string | undefined",
+      "height": "?string | number | undefined",
+      "objectFit": "?ObjectFit | undefined",
+      "onClick": "?MouseEventHandler | undefined",
+      "placeholder": "?vue.VNodeChild",
+      "radius": "?string | number | undefined",
+      "size": "?string | number | undefined",
+      "src": "?ImageSrc | null | undefined",
+      "style": "?vue.CSSProperties | undefined",
+      "width": "?string | number | undefined",
+      "children": "?vue.VNodeChild",
+      "image": "?vue.VNodeChild",
+      "render": "?((media: MediaRenderContext) => VNodeChild) | undefined"
+    },
+    "InputFilledProps": {
+      "class": "?string | undefined",
+      "error": "?boolean | undefined",
+      "errorText": "?vue.VNodeChild",
+      "inputClassName": "?string | undefined",
+      "label": "?string | undefined",
+      "leftElement": "?vue.VNodeChild",
+      "rightElement": "?vue.VNodeChild",
+      "prefixText": "?string | undefined",
+      "suffixText": "?string | undefined",
+      "supportingText": "?vue.VNodeChild",
+      "ref": "?NativeRef<HTMLInputElement> | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "children": "?vue.VNodeChild",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined"
+    },
+    "InputOutlinedProps": {
+      "class": "?string | undefined",
+      "error": "?boolean | undefined",
+      "errorText": "?vue.VNodeChild",
+      "inputClassName": "?string | undefined",
+      "label": "?string | undefined",
+      "leftElement": "?vue.VNodeChild",
+      "rightElement": "?vue.VNodeChild",
+      "prefixText": "?string | undefined",
+      "suffixText": "?string | undefined",
+      "supportingText": "?vue.VNodeChild",
+      "ref": "?NativeRef<HTMLInputElement> | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "children": "?vue.VNodeChild",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined"
+    },
+    "LinkBoxProps": {
+      "active": "?boolean | undefined",
+      "currentPath": "?string | undefined",
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLAnchorElement> | undefined"
+    },
+    "LinkContainerProps": {
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLAnchorElement> | undefined"
+    },
+    "ListItemProps": {
+      "actions": "?vue.VNodeChild",
+      "body": "?vue.VNodeChild",
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "details": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "headline": "?vue.VNodeChild",
+      "href": "?string | undefined",
+      "label": "?vue.VNodeChild",
+      "leftElement": "?vue.VNodeChild",
+      "onClick": "?MouseEventHandler | undefined",
+      "rightElement": "?vue.VNodeChild",
+      "selected": "?boolean | undefined",
+      "target": "?string | undefined"
+    },
+    "ListProps": {
+      "selection": "?\"multiple\" | \"single\" | undefined",
+      "variant": "?\"standard\" | \"segmented\" | undefined",
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLUListElement> | undefined"
+    },
+    "LoadingIndicatorLabels": {
+      "label": "?string | undefined"
+    },
+    "LoadingIndicatorProps": {
+      "class": "?string | undefined",
+      "contained": "?boolean | undefined",
+      "labels": "?LoadingIndicatorLabels | undefined"
+    },
+    "LoadingLabels": {
+      "label": "?string | undefined"
+    },
+    "LoadingProps": {
+      "class": "?string | undefined",
+      "labels": "?LoadingLabels | undefined",
+      "size": "?number | undefined",
+      "strokeWidth": "?number | undefined"
+    },
+    "MaterialSymbolProps": {
+      "name": "string",
+      "fill": "?boolean | undefined",
+      "grade": "?number | undefined",
+      "opticalSize": "?number | undefined",
+      "size": "?number | undefined",
+      "weight": "?number | undefined",
+      "variant": "?\"outlined\" | \"rounded\" | \"sharp\" | undefined"
+    },
+    "MediaFrameProps": {
+      "aspect": "?string | number | undefined",
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "height": "?string | number | undefined",
+      "onClick": "?MouseEventHandler | undefined",
+      "overflow": "?boolean | undefined",
+      "placeholder": "?vue.VNodeChild",
+      "radius": "?string | number | undefined",
+      "size": "?string | number | undefined",
+      "style": "?vue.CSSProperties | undefined",
+      "width": "?string | number | undefined"
+    },
+    "MenuDividerProps": {
+      "class": "?string | undefined"
+    },
+    "MenuGroupProps": {
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined"
+    },
+    "MenuItemProps": {
+      "badge": "?string | boolean | undefined",
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "disabled": "?boolean | undefined",
+      "keepOpen": "?boolean | undefined",
+      "label": "?vue.VNodeChild",
+      "supportingText": "?vue.VNodeChild",
+      "leftElement": "?vue.VNodeChild",
+      "onClick": "?MouseEventHandler | undefined",
+      "rightElement": "?vue.VNodeChild",
+      "selected": "?boolean | undefined"
+    },
+    "MenuLabelProps": {
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "leftElement": "?vue.VNodeChild"
+    },
+    "MenuProps": {
+      "autoFocus": "?boolean | \"last\" | undefined",
+      "aria-label": "?string | undefined",
+      "aria-labelledby": "?string | undefined",
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "exiting": "?boolean | undefined",
+      "id": "?string | undefined",
+      "onClose": "?(() => void) | undefined",
+      "submenu": "?boolean | undefined",
+      "up": "?boolean | undefined",
+      "vibrant": "?boolean | undefined"
+    },
+    "MenuSubProps": {
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "disabled": "?boolean | undefined",
+      "label": "?vue.VNodeChild",
+      "supportingText": "?vue.VNodeChild",
+      "leftElement": "?vue.VNodeChild"
+    },
+    "NavBarItemProps": {
+      "aria-label": "?string | undefined",
+      "aria-labelledby": "?string | undefined",
+      "active": "?boolean | undefined",
+      "activeIcon": "?vue.VNodeChild",
+      "badge": "?boolean | undefined",
+      "badgeColor": "?string | undefined",
+      "badgeText": "?string | undefined",
+      "class": "?string | undefined",
+      "currentPath": "?string | undefined",
+      "dotBadge": "?boolean | undefined",
+      "href": "?string | undefined",
+      "icon": "?vue.VNodeChild",
+      "label": "?vue.VNodeChild",
+      "onClick": "?MouseEventHandler | undefined",
+      "target": "?string | undefined"
+    },
+    "NavRailItemProps": {
+      "active": "?boolean | undefined",
+      "activeIcon": "?vue.VNodeChild",
+      "badge": "?boolean | undefined",
+      "badgeColor": "?string | undefined",
+      "badgeText": "?string | undefined",
+      "class": "?string | undefined",
+      "currentPath": "?string | undefined",
+      "dotBadge": "?boolean | undefined",
+      "href": "?string | undefined",
+      "icon": "?vue.VNodeChild",
+      "label": "?vue.VNodeChild",
+      "onClick": "?MouseEventHandler | undefined",
+      "target": "?string | undefined"
+    },
+    "NavigationBarProps": {
+      "horizontal": "?boolean | undefined",
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLElement> | undefined"
+    },
+    "NavigationRailLabels": {
+      "expand": "?string | undefined",
+      "collapse": "?string | undefined",
+      "fab": "?string | undefined"
+    },
+    "NavigationRailProps": {
+      "bottom": "?vue.VNodeChild",
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "expanded": "?boolean | undefined",
+      "hideWhenCollapsed": "?boolean | undefined",
+      "fabIcon": "?vue.VNodeChild",
+      "fabLabel": "?vue.VNodeChild",
+      "labels": "?NavigationRailLabels | undefined",
+      "menuIcon": "?vue.VNodeChild",
+      "menuOpenIcon": "?vue.VNodeChild",
+      "onMenuClick": "?MouseEventHandler | undefined",
+      "modal": "?boolean | undefined",
+      "narrow": "?boolean | undefined",
+      "onFabClick": "?MouseEventHandler | undefined",
+      "onClose": "?(() => void) | undefined"
+    },
+    "OnIconBadgeProps": {
+      "count": "?vue.VNodeChild",
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLDivElement> | undefined"
+    },
+    "OverflowMenuItemProps": {
+      "badge": "?string | boolean | undefined",
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "disabled": "?boolean | undefined",
+      "keepOpen": "?boolean | undefined",
+      "label": "?vue.VNodeChild",
+      "supportingText": "?vue.VNodeChild",
+      "leftElement": "?vue.VNodeChild",
+      "onClick": "?MouseEventHandler | undefined",
+      "rightElement": "?vue.VNodeChild",
+      "selected": "?boolean | undefined"
+    },
+    "OverflowMenuProps": {
+      "bottomLeft": "?boolean | undefined",
+      "bottomRight": "?boolean | undefined",
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "menu": "?vue.VNodeChild",
+      "menuClassName": "?string | undefined",
+      "topLeft": "?boolean | undefined",
+      "topRight": "?boolean | undefined",
+      "vibrant": "?boolean | undefined"
+    },
+    "PerspectiveCardProps": {
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "intensity": "?number | undefined",
+      "perspective": "?number | undefined"
+    },
+    "PerspectiveImageProps": {
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "intensity": "?number | undefined",
+      "perspective": "?number | undefined"
+    },
+    "ProgressLabels": {
+      "label": "?string | undefined"
+    },
+    "ProgressProps": {
+      "class": "?string | undefined",
+      "indeterminate": "?boolean | undefined",
+      "labels": "?ProgressLabels | undefined",
+      "thickness": "?number | undefined",
+      "value": "?number | undefined",
+      "wavy": "?boolean | undefined"
+    },
+    "RadioProps": {
+      "class": "?string | undefined",
+      "label": "?vue.VNodeChild",
+      "ref": "?NativeRef<HTMLInputElement> | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined"
+    },
+    "ScrollFieldLabels": {
+      "label": "?string | undefined",
+      "error": "?string | undefined",
+      "switchToInput": "?string | undefined",
+      "switchToScroll": "?string | undefined"
+    },
+    "ScrollFieldProps": {
+      "class": "?string | undefined",
+      "defaultValue": "?T | undefined",
+      "disabled": "?boolean | undefined",
+      "input": "?boolean | undefined",
+      "labels": "?ScrollFieldLabels | undefined",
+      "loop": "?boolean | undefined",
+      "onChange": "?((value: T) => void) | undefined",
+      "size": "?\"small\" | \"medium\" | \"large\" | undefined",
+      "value": "?T | undefined",
+      "values": "readonly T[]"
+    },
+    "SearchAppBarProps": {
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "leftElement": "?vue.VNodeChild",
+      "rightElement": "?vue.VNodeChild"
+    },
+    "SearchInputLabels": {
+      "clear": "?string | undefined",
+      "placeholder": "?string | undefined"
+    },
+    "SearchInputProps": {
+      "class": "?string | undefined",
+      "clearable": "?boolean | undefined",
+      "inputClassName": "?string | undefined",
+      "labels": "?SearchInputLabels | undefined",
+      "leftElement": "?vue.VNodeChild",
+      "onClear": "?(() => void) | undefined",
+      "rightElement": "?vue.VNodeChild",
+      "ref": "?NativeRef<HTMLInputElement> | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "children": "?vue.VNodeChild",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined"
+    },
+    "SearchItemProps": {
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "label": "?vue.VNodeChild",
+      "leftElement": "?vue.VNodeChild",
+      "onClick": "?MouseEventHandler | undefined",
+      "rightElement": "?vue.VNodeChild"
+    },
+    "SearchLabels": {
+      "back": "?string | undefined",
+      "search": "?string | undefined",
+      "results": "?string | undefined"
+    },
+    "SearchProps": {
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "labels": "?SearchLabels | undefined",
+      "layout": "?\"full-screen\" | \"auto\" | \"docked\" | undefined",
+      "result": "?vue.VNodeChild",
+      "resultClassName": "?string | undefined"
+    },
+    "SectionProps": {
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined"
+    },
+    "SelectFilledProps": {
+      "class": "?string | undefined",
+      "defaultValue": "?string | undefined",
+      "disabled": "?boolean | undefined",
+      "error": "?boolean | undefined",
+      "errorText": "?vue.VNodeChild",
+      "id": "?string | undefined",
+      "label": "?string | undefined",
+      "leftElement": "?vue.VNodeChild",
+      "name": "?string | undefined",
+      "onChange": "?((value: string) => void) | undefined",
+      "options": "SelectOption[]",
+      "supportingText": "?vue.VNodeChild",
+      "value": "?string | undefined"
+    },
+    "SelectOption": {
+      "disabled": "?boolean | undefined",
+      "label": "?vue.VNodeChild",
+      "value": "string"
+    },
+    "SelectOutlinedProps": {
+      "class": "?string | undefined",
+      "defaultValue": "?string | undefined",
+      "disabled": "?boolean | undefined",
+      "error": "?boolean | undefined",
+      "errorText": "?vue.VNodeChild",
+      "id": "?string | undefined",
+      "label": "?string | undefined",
+      "leftElement": "?vue.VNodeChild",
+      "name": "?string | undefined",
+      "onChange": "?((value: string) => void) | undefined",
+      "options": "SelectOption[]",
+      "supportingText": "?vue.VNodeChild",
+      "value": "?string | undefined"
+    },
+    "SideSheetLabels": {
+      "close": "?string | undefined",
+      "label": "?string | undefined"
+    },
+    "SideSheetProps": {
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "closeButton": "?vue.VNodeChild",
+      "isVisible": "?boolean | undefined",
+      "variant": "?\"modal\" | \"standard\" | undefined",
+      "labels": "?SideSheetLabels | undefined",
+      "onClose": "?(() => void) | undefined",
+      "title": "?vue.VNodeChild"
+    },
+    "SliderDualLabels": {
+      "label": "?string | undefined",
+      "maximum": "?string | undefined",
+      "minimum": "?string | undefined"
+    },
+    "SliderDualProps": {
+      "class": "?string | undefined",
+      "defaultValue": "?SliderDualValue | undefined",
+      "disabled": "?boolean | undefined",
+      "labels": "?SliderDualLabels | undefined",
+      "max": "?number | undefined",
+      "min": "?number | undefined",
+      "onChange": "?((value: SliderDualValue) => void) | undefined",
+      "showLabel": "?boolean | undefined",
+      "size": "?SliderSize | undefined",
+      "step": "?number | undefined",
+      "stops": "?boolean | undefined",
+      "vertical": "?boolean | undefined",
+      "tooltipChildren": "?vue.VNodeChild",
+      "value": "?SliderDualValue | undefined"
+    },
+    "SliderDualValue": {
+      "max": "number",
+      "min": "number"
+    },
+    "SliderLabels": {
+      "label": "?string | undefined"
+    },
+    "SliderProps": {
+      "centered": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultValue": "?number | undefined",
+      "disabled": "?boolean | undefined",
+      "icon": "?vue.VNodeChild",
+      "labels": "?SliderLabels | undefined",
+      "max": "?number | undefined",
+      "min": "?number | undefined",
+      "onChange": "?((value: number) => void) | undefined",
+      "showLabel": "?boolean | undefined",
+      "size": "?SliderSize | undefined",
+      "step": "?number | undefined",
+      "stops": "?boolean | undefined",
+      "vertical": "?boolean | undefined",
+      "tooltipChildren": "?vue.VNodeChild",
+      "value": "?number | undefined"
+    },
+    "SnackbarLabels": {
+      "dismiss": "?string | undefined"
+    },
+    "SnackbarProps": {
+      "actionLabel": "?string | undefined",
+      "stacked": "?boolean | undefined",
+      "autoHideDuration": "?number | undefined",
+      "button": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "closeIcon": "?vue.VNodeChild",
+      "isVisible": "boolean",
+      "labels": "?SnackbarLabels | undefined",
+      "onAction": "?(() => void) | undefined",
+      "onClose": "?(() => void) | undefined",
+      "showClose": "?boolean | undefined",
+      "text": "?vue.VNodeChild"
+    },
+    "SnackbarWrapperProps": {
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined"
+    },
+    "SplitButtonLabels": {
+      "menu": "?string | undefined"
+    },
+    "SplitButtonProps": {
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "disabled": "?boolean | undefined",
+      "iconLeft": "?vue.VNodeChild",
+      "labels": "?SplitButtonLabels | undefined",
+      "menu": "?vue.VNodeChild",
+      "menuClassName": "?string | undefined",
+      "onClick": "?MouseEventHandler | undefined",
+      "size": "?ButtonSize | undefined",
+      "text": "?string | undefined",
+      "variant": "?SplitButtonVariant | undefined"
+    },
+    "SplitButtonVariant": "\"elevated\" | \"filled\" | \"tonal\" | \"outlined\"",
+    "StoriesProps": {
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined"
+    },
+    "SwitchProps": {
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "icon": "?vue.VNodeChild",
+      "label": "?vue.VNodeChild",
+      "uncheckedIcon": "?vue.VNodeChild",
+      "ref": "?NativeRef<HTMLInputElement> | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "disabled": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined"
+    },
+    "TabItem": {
+      "content": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "header": "?vue.VNodeChild",
+      "icon": "?vue.VNodeChild",
+      "id": "string"
+    },
+    "TableBodyProps": {
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLTableSectionElement> | undefined"
+    },
+    "TableCellProps": {
+      "data": "?vue.VNodeChild",
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLTableCellElement> | undefined"
+    },
+    "TableHeadProps": {
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLTableSectionElement> | undefined"
+    },
+    "TableHeaderCellProps": {
+      "data": "?vue.VNodeChild",
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLTableCellElement> | undefined"
+    },
+    "TableLabels": {
+      "scrollArea": "?string | undefined"
+    },
+    "TableProps": {
+      "labels": "?TableLabels | undefined",
+      "wrapperClassName": "?string | undefined",
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLTableElement> | undefined"
+    },
+    "TableRowProps": {
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLTableRowElement> | undefined"
+    },
+    "TabsPrimaryProps": {
+      "class": "?string | undefined",
+      "defaultSelected": "?string | undefined",
+      "onChange": "?((id: string) => void) | undefined",
+      "panelClassName": "?string | undefined",
+      "scrollable": "?boolean | undefined",
+      "selected": "?string | undefined",
+      "tabs": "TabItem[]"
+    },
+    "TabsSecondaryProps": {
+      "class": "?string | undefined",
+      "defaultSelected": "?string | undefined",
+      "onChange": "?((id: string) => void) | undefined",
+      "panelClassName": "?string | undefined",
+      "scrollable": "?boolean | undefined",
+      "selected": "?string | undefined",
+      "tabs": "TabItem[]"
+    },
+    "TextContainerProps": {
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "data": "?vue.VNodeChild",
+      "width": "?string | undefined"
+    },
+    "TextElementProps": {
+      "as": "?keyof HTMLElementTagNameMap | undefined",
+      "body": "?vue.VNodeChild",
+      "bodyAs": "?keyof HTMLElementTagNameMap | undefined",
+      "bodyStyle": "?string | undefined",
+      "class": "?string | undefined",
+      "label": "?vue.VNodeChild",
+      "labelAs": "?keyof HTMLElementTagNameMap | undefined",
+      "labelStyle": "?string | undefined",
+      "title": "?vue.VNodeChild",
+      "titleAs": "?keyof HTMLElementTagNameMap | undefined",
+      "titleStyle": "?string | undefined"
+    },
+    "TextFieldFilledProps": {
+      "class": "?string | undefined",
+      "error": "?boolean | undefined",
+      "errorText": "?vue.VNodeChild",
+      "inputClassName": "?string | undefined",
+      "label": "?string | undefined",
+      "leftElement": "?vue.VNodeChild",
+      "rightElement": "?vue.VNodeChild",
+      "prefixText": "?string | undefined",
+      "suffixText": "?string | undefined",
+      "supportingText": "?vue.VNodeChild",
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLTextAreaElement> | undefined"
+    },
+    "TextFieldOutlinedProps": {
+      "class": "?string | undefined",
+      "error": "?boolean | undefined",
+      "errorText": "?vue.VNodeChild",
+      "inputClassName": "?string | undefined",
+      "label": "?string | undefined",
+      "leftElement": "?vue.VNodeChild",
+      "rightElement": "?vue.VNodeChild",
+      "prefixText": "?string | undefined",
+      "suffixText": "?string | undefined",
+      "supportingText": "?vue.VNodeChild",
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLTextAreaElement> | undefined"
+    },
+    "TimePickerInlineProps": {
+      "defaultValue": "?TimeValue | undefined",
+      "disabled": "?boolean | undefined",
+      "onChange": "?((value: TimeValue) => void) | undefined",
+      "variant": "?\"input\" | \"scroll\" | undefined",
+      "hourCycle": "?12 | 24 | undefined",
+      "labels": "?TimePickerLabels | undefined",
+      "value": "?TimeValue | undefined"
+    },
+    "TimePickerLabels": {
+      "am": "?string | undefined",
+      "cancel": "?vue.VNodeChild",
+      "confirm": "?vue.VNodeChild",
+      "hour": "?string | undefined",
+      "hourError": "?string | undefined",
+      "minute": "?string | undefined",
+      "minuteError": "?string | undefined",
+      "pm": "?string | undefined",
+      "supporting": "?vue.VNodeChild",
+      "switchToDial": "?string | undefined",
+      "switchToInput": "?string | undefined",
+      "switchToScroll": "?string | undefined"
+    },
+    "TimePickerProps": {
+      "input": "?boolean | undefined",
+      "isVisible": "boolean",
+      "onClose": "() => void",
+      "onConfirm": "?((value: TimeValue) => void) | undefined",
+      "orientation": "?\"horizontal\" | \"vertical\" | undefined",
+      "variant": "?\"input\" | \"scroll\" | \"dial\" | undefined",
+      "hourCycle": "?12 | 24 | undefined",
+      "labels": "?TimePickerLabels | undefined",
+      "value": "?TimeValue | undefined"
+    },
+    "TimeValue": {
+      "hours": "number",
+      "minutes": "number"
+    },
+    "ToggleThemeLabels": {
+      "name": "?string | undefined",
+      "toDark": "?string | undefined",
+      "toLight": "?string | undefined"
+    },
+    "ToggleThemeMenuItem": {
+      "id": "MaterialTheme",
+      "label": "string"
+    },
+    "ToggleThemeMenuLabels": {
+      "name": "?string | undefined",
+      "trigger": "?string | undefined"
+    },
+    "ToggleThemeMenuProps": {
+      "class": "?string | undefined",
+      "icon": "?vue.VNodeChild",
+      "label": "?boolean | undefined",
+      "labels": "?ToggleThemeMenuLabels | undefined",
+      "themes": "?ToggleThemeMenuItem[] | undefined",
+      "variant": "?IconButtonVariant | undefined"
+    },
+    "ToggleThemeProps": {
+      "class": "?string | undefined",
+      "darkIcon": "?vue.VNodeChild",
+      "label": "?boolean | undefined",
+      "labels": "?ToggleThemeLabels | undefined",
+      "lightIcon": "?vue.VNodeChild",
+      "variant": "?IconButtonVariant | undefined"
+    },
+    "TooltipProps": {
+      "action": "?vue.VNodeChild",
+      "bottomLeft": "?boolean | undefined",
+      "bottomRight": "?boolean | undefined",
+      "children": "?vue.VNodeChild",
+      "class": "?string | undefined",
+      "defaultOpen": "?boolean | undefined",
+      "persistent": "?boolean | undefined",
+      "text": "?vue.VNodeChild",
+      "title": "?vue.VNodeChild",
+      "topLeft": "?boolean | undefined",
+      "topRight": "?boolean | undefined",
+      "variant": "?\"plain\" | \"rich\" | undefined"
+    },
+    "TopAppBarProps": {
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLElement> | undefined"
+    },
+    "UserItemProps": {
+      "alt": "?string | undefined",
+      "badge": "?boolean | undefined",
+      "badgeColor": "?string | undefined",
+      "badgeIcon": "?vue.VNodeChild",
+      "badgeText": "?string | undefined",
+      "class": "?string | undefined",
+      "live": "?boolean | undefined",
+      "liveColor": "?string | undefined",
+      "liveIcon": "?vue.VNodeChild",
+      "liveText": "?string | undefined",
+      "name": "?string | undefined",
+      "onClick": "?MouseEventHandler | undefined",
+      "radius": "?number | undefined",
+      "ring": "?boolean | undefined",
+      "size": "?number | undefined",
+      "src": "?ImageSrc | undefined",
+      "children": "?vue.VNodeChild",
+      "image": "?vue.VNodeChild",
+      "render": "?((media: MediaRenderContext) => VNodeChild) | undefined"
+    },
+    "VideoProps": {
+      "children": "?vue.VNodeChild",
+      "disabled": "?boolean | undefined",
+      "checked": "?boolean | undefined",
+      "class": "?string | undefined",
+      "defaultChecked": "?boolean | undefined",
+      "defaultValue": "?string | number | undefined",
+      "onChange": "?((event: Event) => void) | undefined",
+      "ref": "?NativeRef<HTMLVideoElement> | undefined",
+      "autoPlay": "?boolean | undefined",
+      "playsInline": "?boolean | undefined"
+    }
+  },
+  "contracts": {
+    "Amount": {
+      "type": "AmountProps",
+      "slots": [
+        "minusIcon",
+        "plusIcon"
+      ],
+      "events": [
+        "change",
+        "update:modelValue"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "min": "0",
+        "step": "1"
+      }
+    },
+    "Avatar": {
+      "type": "AvatarProps",
+      "slots": [
+        "badgeIcon",
+        "placeholder",
+        "default",
+        "image",
+        "render"
+      ],
+      "events": [
+        "click"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "radius": "9999",
+        "size": "40"
+      }
+    },
+    "AvatarStack": {
+      "type": "AvatarStackProps",
+      "slots": [],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "size": "40"
+      }
+    },
+    "Badge": {
+      "type": "BadgeProps",
+      "slots": [
+        "icon",
+        "iconLeft",
+        "iconRight",
+        "text",
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Blob": {
+      "type": "BlobProps",
+      "slots": [
+        "default"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "height": "300",
+        "width": "300"
+      }
+    },
+    "BottomSheet": {
+      "type": "BottomSheetProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "close",
+        "update:open"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "dragHandle": "true",
+        "isVisible": "false",
+        "variant": "\"modal\""
+      }
+    },
+    "Button": {
+      "type": "ButtonProps",
+      "slots": [
+        "default",
+        "iconLeft",
+        "iconRight"
+      ],
+      "events": [
+        "click"
+      ],
+      "expose": [
+        "focus",
+        "blur",
+        "el"
+      ],
+      "defaults": {
+        "type": "button",
+        "variant": "filled",
+        "size": "s"
+      },
+      "reason": "Forward native button attributes and accept VNodes or named slots for icons."
+    },
+    "ButtonGroup": {
+      "type": "ButtonGroupProps",
+      "slots": [
+        "default"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "size": "\"s\""
+      }
+    },
+    "ButtonGroupConnected": {
+      "type": "ButtonGroupConnectedProps",
+      "slots": [
+        "default"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "shape": "\"round\"",
+        "size": "\"s\""
+      }
+    },
+    "Card": {
+      "type": "CardProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "variant": "\"filled\""
+      }
+    },
+    "Carousel": {
+      "type": "CarouselProps",
+      "slots": [
+        "default"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "layout": "\"multi-browse\"",
+        "maxItemWidth": "400"
+      }
+    },
+    "Checkbox": {
+      "type": "CheckboxProps",
+      "slots": [
+        "label"
+      ],
+      "events": [
+        "change",
+        "update:checked"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Chips": {
+      "type": "ChipsProps",
+      "slots": [
+        "leftElement",
+        "rightElement",
+        "default"
+      ],
+      "events": [
+        "remove",
+        "trailing-click",
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "avatar": "false",
+        "elevated": "false",
+        "selected": "false",
+        "type": "\"button\"",
+        "variant": "\"filter\""
+      }
+    },
+    "Circle": {
+      "type": "CircleProps",
+      "slots": [
+        "default"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "strokeWidth": "4",
+        "value": "0"
+      }
+    },
+    "ComboboxFilled": {
+      "type": "ComboboxFilledProps",
+      "slots": [
+        "errorText",
+        "leftElement",
+        "supportingText",
+        "default"
+      ],
+      "events": [
+        "change",
+        "input-change",
+        "update:modelValue"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "ComboboxOutlined": {
+      "type": "ComboboxOutlinedProps",
+      "slots": [
+        "errorText",
+        "leftElement",
+        "supportingText",
+        "default"
+      ],
+      "events": [
+        "change",
+        "input-change",
+        "update:modelValue"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Container": {
+      "type": "ContainerProps",
+      "slots": [
+        "default"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "DatePicker": {
+      "type": "DatePickerProps",
+      "slots": [],
+      "events": [
+        "close",
+        "confirm",
+        "update:modelValue",
+        "update:open"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "DateRangePicker": {
+      "type": "DateRangePickerProps",
+      "slots": [],
+      "events": [
+        "close",
+        "confirm",
+        "update:modelValue",
+        "update:open"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Dialog": {
+      "type": "DialogProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "close",
+        "update:open"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "dismissable": "true",
+        "fullScreen": "false"
+      }
+    },
+    "Divider": {
+      "type": "DividerProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "DockedToolbar": {
+      "type": "DockedToolbarProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "DotBadge": {
+      "type": "DotBadgeProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Dropdown": {
+      "type": "DropdownProps",
+      "slots": [
+        "default",
+        "menu"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "ExtendedFAB": {
+      "type": "ExtendedFABProps",
+      "slots": [
+        "icon",
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "size": "\"small\"",
+        "solid": "false",
+        "type": "\"button\"",
+        "variant": "\"primary\""
+      }
+    },
+    "FAB": {
+      "type": "FABProps",
+      "slots": [
+        "icon",
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "size": "\"fabMedium\"",
+        "solid": "false",
+        "type": "\"button\"",
+        "variant": "\"primary\""
+      }
+    },
+    "FABMenu": {
+      "type": "FABMenuProps",
+      "slots": [
+        "default",
+        "icon"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "variant": "\"primary\""
+      }
+    },
+    "FloatingToolbar": {
+      "type": "FloatingToolbarProps",
+      "slots": [
+        "fab",
+        "leading",
+        "trailing",
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "expanded": "true",
+        "fabPosition": "\"end\""
+      }
+    },
+    "Gallery": {
+      "type": "GalleryProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Icon": {
+      "type": "IconProps",
+      "slots": [
+        "default",
+        "icon",
+        "iconLeft",
+        "iconRight"
+      ],
+      "events": [],
+      "expose": [],
+      "defaults": {
+        "size": 24
+      }
+    },
+    "IconButton": {
+      "type": "IconButtonProps",
+      "slots": [
+        "icon",
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "size": "\"s\"",
+        "type": "\"button\"",
+        "variant": "\"filled\"",
+        "width": "\"default\""
+      }
+    },
+    "Img": {
+      "type": "ImgProps",
+      "slots": [
+        "placeholder",
+        "default",
+        "image",
+        "render"
+      ],
+      "events": [
+        "click"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "alt": "\"\"",
+        "objectFit": "\"cover\""
+      }
+    },
+    "InputFilled": {
+      "type": "InputFilledProps",
+      "slots": [
+        "errorText",
+        "leftElement",
+        "rightElement",
+        "supportingText",
+        "default"
+      ],
+      "events": [
+        "change",
+        "update:modelValue"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "InputOutlined": {
+      "type": "InputOutlinedProps",
+      "slots": [
+        "errorText",
+        "leftElement",
+        "rightElement",
+        "supportingText",
+        "default"
+      ],
+      "events": [
+        "change",
+        "update:modelValue"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "LinkBox": {
+      "type": "LinkBoxProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "LinkContainer": {
+      "type": "LinkContainerProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "List": {
+      "type": "ListProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "variant": "\"segmented\""
+      }
+    },
+    "Loading": {
+      "type": "LoadingProps",
+      "slots": [],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "size": "40",
+        "strokeWidth": "4"
+      }
+    },
+    "LoadingIndicator": {
+      "type": "LoadingIndicatorProps",
+      "slots": [],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "MaterialSymbol": {
+      "type": "MaterialSymbolProps",
+      "slots": [],
+      "events": [],
+      "expose": [],
+      "defaults": {
+        "size": 24,
+        "variant": "rounded",
+        "weight": 400,
+        "grade": 0,
+        "fill": false
+      }
+    },
+    "MediaFrame": {
+      "type": "MediaFrameProps",
+      "slots": [
+        "default",
+        "placeholder"
+      ],
+      "events": [
+        "click"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "overflow": "true"
+      }
+    },
+    "Menu": {
+      "type": "MenuProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "close"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "autoFocus": "true"
+      }
+    },
+    "NavigationBar": {
+      "type": "NavigationBarProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "NavigationRail": {
+      "type": "NavigationRailProps",
+      "slots": [
+        "bottom",
+        "default",
+        "fabIcon",
+        "fabLabel",
+        "menuIcon",
+        "menuOpenIcon"
+      ],
+      "events": [
+        "menu-click",
+        "fab-click",
+        "close"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "OnIconBadge": {
+      "type": "OnIconBadgeProps",
+      "slots": [
+        "count",
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "OverflowMenu": {
+      "type": "OverflowMenuProps",
+      "slots": [
+        "default",
+        "menu"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "PerspectiveCard": {
+      "type": "PerspectiveCardProps",
+      "slots": [
+        "default"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "intensity": "0.025",
+        "perspective": "800"
+      }
+    },
+    "PerspectiveImage": {
+      "type": "PerspectiveImageProps",
+      "slots": [
+        "default"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "intensity": "0.03",
+        "perspective": "800"
+      }
+    },
+    "Progress": {
+      "type": "ProgressProps",
+      "slots": [],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "thickness": "4",
+        "value": "0"
+      }
+    },
+    "Radio": {
+      "type": "RadioProps",
+      "slots": [
+        "label"
+      ],
+      "events": [
+        "change",
+        "update:checked"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "ScrollField": {
+      "type": "ScrollFieldProps",
+      "slots": [],
+      "events": [
+        "change",
+        "update:modelValue"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "input": "false",
+        "size": "\"small\""
+      }
+    },
+    "Search": {
+      "type": "SearchProps",
+      "slots": [
+        "default",
+        "result"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "layout": "\"auto\""
+      }
+    },
+    "SearchInput": {
+      "type": "SearchInputProps",
+      "slots": [
+        "leftElement",
+        "rightElement",
+        "default"
+      ],
+      "events": [
+        "clear",
+        "change",
+        "update:modelValue"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Section": {
+      "type": "SectionProps",
+      "slots": [
+        "default"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "SelectFilled": {
+      "type": "SelectFilledProps",
+      "slots": [
+        "errorText",
+        "leftElement",
+        "supportingText"
+      ],
+      "events": [
+        "change",
+        "update:modelValue"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "SelectOutlined": {
+      "type": "SelectOutlinedProps",
+      "slots": [
+        "errorText",
+        "leftElement",
+        "supportingText"
+      ],
+      "events": [
+        "change",
+        "update:modelValue"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "SideSheet": {
+      "type": "SideSheetProps",
+      "slots": [
+        "default",
+        "closeButton",
+        "title"
+      ],
+      "events": [
+        "close",
+        "update:open"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "isVisible": "false",
+        "variant": "\"modal\""
+      }
+    },
+    "Slider": {
+      "type": "SliderProps",
+      "slots": [
+        "icon",
+        "tooltipChildren"
+      ],
+      "events": [
+        "change",
+        "update:modelValue"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "centered": "false",
+        "max": "100",
+        "min": "0",
+        "showLabel": "true",
+        "size": "\"xs\"",
+        "vertical": "false"
+      }
+    },
+    "SliderDual": {
+      "type": "SliderDualProps",
+      "slots": [
+        "tooltipChildren"
+      ],
+      "events": [
+        "change",
+        "update:modelValue"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "max": "100",
+        "min": "0",
+        "showLabel": "true",
+        "size": "\"xs\"",
+        "vertical": "false"
+      }
+    },
+    "Snackbar": {
+      "type": "SnackbarProps",
+      "slots": [
+        "button",
+        "closeIcon",
+        "text"
+      ],
+      "events": [
+        "action",
+        "close",
+        "update:open"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "SnackbarWrapper": {
+      "type": "SnackbarWrapperProps",
+      "slots": [
+        "default"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "SplitButton": {
+      "type": "SplitButtonProps",
+      "slots": [
+        "default",
+        "iconLeft",
+        "menu"
+      ],
+      "events": [
+        "click"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "size": "\"s\"",
+        "variant": "\"filled\""
+      }
+    },
+    "Stories": {
+      "type": "StoriesProps",
+      "slots": [
+        "default"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Switch": {
+      "type": "SwitchProps",
+      "slots": [
+        "icon",
+        "label",
+        "uncheckedIcon"
+      ],
+      "events": [
+        "change",
+        "update:checked"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Table": {
+      "type": "TableProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "TabsPrimary": {
+      "type": "TabsPrimaryProps",
+      "slots": [],
+      "events": [
+        "change",
+        "update:selected"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "TabsSecondary": {
+      "type": "TabsSecondaryProps",
+      "slots": [],
+      "events": [
+        "change",
+        "update:selected"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "TextElement": {
+      "type": "TextElementProps",
+      "slots": [
+        "body",
+        "label",
+        "title"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "as": "\"div\"",
+        "bodyAs": "\"p\"",
+        "labelAs": "\"p\"",
+        "titleAs": "\"h2\""
+      }
+    },
+    "TextFieldFilled": {
+      "type": "TextFieldFilledProps",
+      "slots": [
+        "errorText",
+        "leftElement",
+        "rightElement",
+        "supportingText",
+        "default"
+      ],
+      "events": [
+        "change",
+        "update:modelValue"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "TextFieldOutlined": {
+      "type": "TextFieldOutlinedProps",
+      "slots": [
+        "errorText",
+        "leftElement",
+        "rightElement",
+        "supportingText",
+        "default"
+      ],
+      "events": [
+        "change",
+        "update:modelValue"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "TimePicker": {
+      "type": "TimePickerProps",
+      "slots": [],
+      "events": [
+        "close",
+        "confirm",
+        "update:modelValue",
+        "update:open"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "variant": "input ? \"input\" : \"dial\""
+      }
+    },
+    "ToggleTheme": {
+      "type": "ToggleThemeProps",
+      "slots": [
+        "darkIcon",
+        "lightIcon"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "variant": "\"tonal\""
+      }
+    },
+    "ToggleThemeMenu": {
+      "type": "ToggleThemeMenuProps",
+      "slots": [
+        "icon"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "themes": "DEFAULT_THEMES",
+        "variant": "\"tonal\""
+      }
+    },
+    "Tooltip": {
+      "type": "TooltipProps",
+      "slots": [
+        "action",
+        "default",
+        "text",
+        "title"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "variant": "\"plain\""
+      }
+    },
+    "TopAppBar": {
+      "type": "TopAppBarProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Video": {
+      "type": "VideoProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "autoPlay": "true",
+        "loop": "true",
+        "muted": "true",
+        "playsInline": "true"
+      }
+    },
+    "Card.Body": {
+      "type": "CardBodyProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Card.Footer": {
+      "type": "CardFooterProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Card.Header": {
+      "type": "CardHeaderProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Carousel.Item": {
+      "type": "CarouselItemProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "click"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Chips.Group": {
+      "type": "ChipsGroupProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "DatePicker.Docked": {
+      "type": "DatePickerDockedProps",
+      "slots": [
+        "errorText",
+        "supportingText"
+      ],
+      "events": [
+        "change",
+        "update:modelValue"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Dialog.Body": {
+      "type": "DialogBodyProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Dialog.Footer": {
+      "type": "DialogFooterProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Dialog.Header": {
+      "type": "DialogHeaderProps",
+      "slots": [
+        "headline",
+        "icon",
+        "text"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Dropdown.Item": {
+      "type": "DropdownItemProps",
+      "slots": [
+        "default",
+        "label",
+        "supportingText",
+        "leftElement",
+        "rightElement"
+      ],
+      "events": [
+        "click"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "FABMenu.Item": {
+      "type": "FABMenuItemProps",
+      "slots": [
+        "icon",
+        "label"
+      ],
+      "events": [
+        "click"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Gallery.Row": {
+      "type": "ImageRowProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "List.Item": {
+      "type": "ListItemProps",
+      "slots": [
+        "actions",
+        "body",
+        "default",
+        "details",
+        "headline",
+        "label",
+        "leftElement",
+        "rightElement"
+      ],
+      "events": [
+        "click"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "selected": "false"
+      }
+    },
+    "Menu.Divider": {
+      "type": "MenuDividerProps",
+      "slots": [],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Menu.Group": {
+      "type": "MenuGroupProps",
+      "slots": [
+        "default"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Menu.Item": {
+      "type": "MenuItemProps",
+      "slots": [
+        "default",
+        "label",
+        "supportingText",
+        "leftElement",
+        "rightElement"
+      ],
+      "events": [
+        "click"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Menu.Label": {
+      "type": "MenuLabelProps",
+      "slots": [
+        "default",
+        "leftElement"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Menu.Sub": {
+      "type": "MenuSubProps",
+      "slots": [
+        "default",
+        "label",
+        "supportingText",
+        "leftElement"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "NavigationBar.Item": {
+      "type": "NavBarItemProps",
+      "slots": [
+        "activeIcon",
+        "icon",
+        "label"
+      ],
+      "events": [
+        "click"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "NavigationRail.Item": {
+      "type": "NavRailItemProps",
+      "slots": [
+        "activeIcon",
+        "icon",
+        "label"
+      ],
+      "events": [
+        "click"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "OverflowMenu.Item": {
+      "type": "OverflowMenuItemProps",
+      "slots": [
+        "default",
+        "label",
+        "supportingText",
+        "leftElement",
+        "rightElement"
+      ],
+      "events": [
+        "click"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Search.Input": {
+      "type": "SearchInputProps",
+      "slots": [
+        "leftElement",
+        "rightElement",
+        "default"
+      ],
+      "events": [
+        "clear",
+        "change",
+        "update:modelValue"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Search.Item": {
+      "type": "SearchItemProps",
+      "slots": [
+        "default",
+        "label",
+        "leftElement",
+        "rightElement"
+      ],
+      "events": [
+        "click"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "SplitButton.Item": {
+      "type": "MenuItemProps",
+      "slots": [
+        "default",
+        "label",
+        "supportingText",
+        "leftElement",
+        "rightElement"
+      ],
+      "events": [
+        "click"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Stories.Business": {
+      "type": "BusinessItemProps",
+      "slots": [
+        "default",
+        "image",
+        "render"
+      ],
+      "events": [
+        "click"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "height": "64",
+        "radius": "9999",
+        "width": "64"
+      }
+    },
+    "Stories.User": {
+      "type": "UserItemProps",
+      "slots": [
+        "badgeIcon",
+        "liveIcon",
+        "default",
+        "image",
+        "render"
+      ],
+      "events": [
+        "click"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ],
+      "defaults": {
+        "radius": "9999",
+        "size": "64"
+      }
+    },
+    "Table.Body": {
+      "type": "TableBodyProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Table.Cell": {
+      "type": "TableCellProps",
+      "slots": [
+        "data",
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Table.Head": {
+      "type": "TableHeadProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Table.HeaderCell": {
+      "type": "TableHeaderCellProps",
+      "slots": [
+        "data",
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Table.Row": {
+      "type": "TableRowProps",
+      "slots": [
+        "default"
+      ],
+      "events": [
+        "change"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "Table.TextContainer": {
+      "type": "TextContainerProps",
+      "slots": [
+        "default",
+        "data"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "TimePicker.Inline": {
+      "type": "TimePickerInlineProps",
+      "slots": [],
+      "events": [
+        "change",
+        "update:modelValue"
+      ],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "TopAppBar.Center": {
+      "type": "AppBarRowProps",
+      "slots": [
+        "default",
+        "leftElement",
+        "rightElement",
+        "subtitle",
+        "title"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "TopAppBar.Large": {
+      "type": "CollapsingAppBarProps",
+      "slots": [
+        "default",
+        "leftElement",
+        "rightElement",
+        "subtitle",
+        "title"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "TopAppBar.Medium": {
+      "type": "CollapsingAppBarProps",
+      "slots": [
+        "default",
+        "leftElement",
+        "rightElement",
+        "subtitle",
+        "title"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "TopAppBar.Search": {
+      "type": "SearchAppBarProps",
+      "slots": [
+        "default",
+        "leftElement",
+        "rightElement"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    },
+    "TopAppBar.Small": {
+      "type": "AppBarRowProps",
+      "slots": [
+        "default",
+        "leftElement",
+        "rightElement",
+        "subtitle",
+        "title"
+      ],
+      "events": [],
+      "expose": [
+        "el",
+        "focus",
+        "blur"
+      ]
+    }
+  }
+}

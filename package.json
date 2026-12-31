@@ -15,16 +15,24 @@
     "build:css": "npm run build:css -w react-material-expressive",
     "build:lib": "npm run build:lib -w react-material-expressive",
     "copy:themes": "npm run copy:themes -w react-material-expressive",
-    "build": "npm run build -w react-material-expressive",
+    "build": "npm run build:react && npm run build:vue",
     "typecheck": "npm run typecheck --workspaces",
-    "test": "npm run test:release && npm run test:core && npm test -w react-material-expressive --",
+    "test": "npm run test:release && npm run test:parity && npm run test:core && npm run test:react && npm run test:vue",
     "test:core": "npm test -w @material-expressive/core",
-    "test:release": "node --test scripts/react-release.test.mjs",
+    "test:release": "node --test scripts/react-release.test.mjs scripts/vue-release.test.mjs",
     "test:watch": "npm run test:watch -w react-material-expressive --",
     "lint": "eslint . --max-warnings=0",
     "format": "prettier --write .",
     "pack:dry": "npm pack --workspace=react-material-expressive --dry-run",
-    "test:package": "npm pack --workspace=react-material-expressive --dry-run --ignore-scripts --json | node scripts/check-package.mjs && npm run test:types -w react-material-expressive"
+    "test:package": "npm run test:package:react && npm run test:package:vue && npm run parity:api",
+    "parity:api": "node scripts/parity/check.mjs",
+    "test:parity": "node --test scripts/parity/contract.test.mjs",
+    "test:vue": "npm test -w vue-material-expressive --",
+    "build:vue": "npm run build -w vue-material-expressive",
+    "test:package:vue": "npm pack --workspace=vue-material-expressive --dry-run --ignore-scripts --json | node scripts/check-vue.mjs && npm run test:types -w vue-material-expressive",
+    "build:react": "npm run build -w react-material-expressive",
+    "test:package:react": "npm pack --workspace=react-material-expressive --dry-run --ignore-scripts --json | node scripts/check-package.mjs && npm run test:types -w react-material-expressive",
+    "test:react": "npm test -w react-material-expressive --"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -33,7 +41,9 @@
     "globals": "17.6.0",
     "jiti": "2.7.0",
     "prettier": "3.8.3",
-    "typescript-eslint": "8.79.0"
+    "typescript-eslint": "8.79.0",
+    "eslint-plugin-vue": "10.14.0",
+    "vue-eslint-parser": "10.5.1"
   },
   "overrides": {
     "tsup@8.5.1": {

@@ -1,0 +1,51 @@
+name: Stage Vue
+on:
+  push:
+    branches: [main]
+    paths: [packages/vue/package.json]
+permissions:
+  contents: read
+concurrency:
+  group: stage-vue
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          registry-url: "https://registry.npmjs.org"
+      - name: Select a Vue version bump after the initial manual staging
+        id: candidate
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if ! git cat-file -e "$BEFORE:packages/vue/package.json"; then exit 0; fi
+          git show "$BEFORE:packages/vue/package.json" > "$RUNNER_TEMP/previous.json"
+          version=$(node scripts/vue-release.mjs "$RUNNER_TEMP/previous.json")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Verify and stage Vue for manual approval
+        if: steps.candidate.outputs.version != ''
+        env:
+          VERSION: ${{ steps.candidate.outputs.version }}
+        run: |
+          npm ci --engine-strict --ignore-scripts
+          npm run lint
+          npm run typecheck
+          npm test
+          npm run build
+          npm run test:package
+          npm run parity:api -- --strict
+          npm pack --workspace=vue-material-expressive --ignore-scripts --pack-destination "$RUNNER_TEMP"
+          file="$RUNNER_TEMP/vue-material-expressive-$VERSION.tgz"
+          sha512sum "$file"
+          npm stage publish "$file" --provenance --access public --registry=https://registry.npmjs.org/

@@ -4,7 +4,7 @@ The shared core supplies styles and calculations for the framework packages
 in [Material Expressive](../../README.md). It lives in this MIT repository as
 the internal `@material-expressive/core` workspace. npm links it during
 development. Applications install a framework package such as
-[Material Expressive for React](../react/README.md), which bundles the core.
+[Material Expressive for React](../react/README.md), or [Material Expressive for Vue](../vue/README.md). Each adapter bundles the core.
 
 ## Shared sources
 

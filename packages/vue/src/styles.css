@@ -1,0 +1,18 @@
+/* vue-material-expressive — precompiled stylesheet source.
+ *
+ * Built with the Tailwind CLI into dist/styles.css. Consumers import the
+ * compiled file and do NOT need Tailwind. All visual decisions resolve
+ * through runtime CSS variables (--md-sys-*), so themes swap at runtime
+ * via :root / .dark / [data-theme="..."] without recompiling.
+ */
+@import "tailwindcss";
+@import "@material-expressive/core/styles.css";
+
+/* Scan every published source folder so the precompiled CSS contains each
+ * utility the components use, independent of the build cwd. */
+@source "./components";
+@source "./elements";
+@source "./layers";
+/* Keep examples and type fixtures out of the compiled utilities. */
+@source not "../README.md";
+@source not "../test-dts";

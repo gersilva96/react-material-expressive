@@ -9,3 +9,7 @@ dist
 /packages/react/LICENSE
 /packages/react/CHANGELOG.md
 /packages/react/llms.txt
+
+/packages/vue/.types/
+/packages/vue/docs/
+/packages/vue/LICENSE
