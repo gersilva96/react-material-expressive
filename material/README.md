@@ -1,6 +1,6 @@
 # Material 3 Expressive audit
 
-Use [the component matrix](components.md) with the [official component index](https://m3.material.io/components) and the local API pages. This is a contributor reference. The package already ships the API pages.
+Use [the component matrix](components.md) with the [official component index](https://m3.material.io/components) and the local API pages. This is a contributor reference. The matrix links to the React API pages. See the [Vue guides](../docs/vue/components/) for Vue syntax and examples. Both packages include their own guides.
 
 ## Scope and design
 
@@ -56,6 +56,7 @@ set -eu
 npm ci
 npm run build
 preview=$(mktemp -d)
+npm ci --prefix "$SHOWCASE_DIR"
 archive=$(npm pack --workspace=react-material-expressive --ignore-scripts --silent --pack-destination "$preview")
 for app in react-demo react-storybook
 do
@@ -63,9 +64,19 @@ do
   npm ci --prefix "$dir"
   npm install --prefix "$dir" --no-save --ignore-scripts "$preview/$archive"
 done
+for app in vue-demo vue-storybook
+do
+  npm ci --prefix "$SHOWCASE_DIR/apps/$app"
+done
 npm --prefix "$SHOWCASE_DIR" test
+npm --prefix "$SHOWCASE_DIR" run test:vue
 npm --prefix "$SHOWCASE_DIR" run build
 ```
+
+For a Vue candidate, start with the locked installs in all four apps.
+From the showcase root, run `npm run preview:vue -- "$SOURCE" "$INTEGRITY"`.
+Use the stage ID or the absolute path of the Vue archive and its verified
+SHA-512 integrity. Run `npm test`, `npm run test:vue` and `npm run build`.
 
 Run `npm ci` in each app to restore its locked registry package. Keep local
 tarballs out of both manifests and lockfiles. Once a release is published,

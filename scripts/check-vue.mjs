@@ -24,6 +24,16 @@ for (const name of [
   "dist/theme.css",
 ])
   assert.ok(files.includes(name), name);
+const readme = readFileSync(dir + "README.md", "utf8");
+const index = readFileSync(dir + "llms.txt", "utf8");
+assert.match(readme, /npm install vue-material-expressive\b/);
+assert.match(readme, /import "vue-material-expressive\/styles\.css"/);
+// Keep the package pages navigable in the same order, with framework-specific examples.
+const reactReadme = readFileSync("packages/react/README.md", "utf8");
+const sections = (text) => text.match(/^#{2,3} .+$/gm);
+assert.deepEqual(sections(readme), sections(reactReadme), "Package README sections differ");
+const guideRoot =
+  "https://github.com/gersilva96/material-expressive/blob/main/docs/vue/components/";
 const guides = readdirSync("docs/vue/components").filter((name) =>
   name.endsWith(".md"),
 );
@@ -40,10 +50,9 @@ for (const name of guides) {
     readFileSync(dir + relative),
     readFileSync("docs/vue/components/" + name),
   );
-  for (const index of ["README.md", "llms.txt"])
-    assert.ok(
-      readFileSync(dir + index, "utf8").includes("](" + relative + ")"),
-    );
+  const link = `](${guideRoot}${name})`;
+  assert.ok(readme.includes(link), `Missing Vue catalog link to ${name}`);
+  assert.ok(index.includes(link), `Missing Vue llms.txt link to ${name}`);
 }
 for (const name of files) {
   assert.match(

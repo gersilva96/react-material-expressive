@@ -1,10 +1,14 @@
 {
   "name": "vue-material-expressive",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Material 3 Expressive components for Vue with TypeScript and precompiled styles.",
   "type": "module",
   "license": "MIT",
   "author": "Ger Silva",
+  "homepage": "https://github.com/gersilva96/material-expressive/tree/main/packages/vue#readme",
+  "bugs": {
+    "url": "https://github.com/gersilva96/material-expressive/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/gersilva96/material-expressive.git",

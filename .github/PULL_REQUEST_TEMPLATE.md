@@ -16,8 +16,8 @@ Fill every section in, or write N/A.
 ## Checklist
 
 - [ ] `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and `npm run test:package` pass
-- [ ] Added a `CHANGELOG.md` entry under `## [Unreleased]`
-- [ ] Updated the relevant `docs/components/*.md`
+- [ ] Updated the affected changelog (`CHANGELOG.md` or `packages/vue/CHANGELOG.md`)
+- [ ] Updated the relevant guides in `docs/components/` or `docs/vue/components/`
 - [ ] Added or updated tests (including a11y assertions where relevant)
 - [ ] Interactive changes keep focus, ARIA and keyboard support correct
 - [ ] Breaking changes are described below for the CHANGELOG migration note

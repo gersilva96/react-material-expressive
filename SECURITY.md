@@ -2,12 +2,15 @@
 
 ## Supported versions
 
-The latest `1.x` release line receives security fixes.
+Security fixes target the latest release in each supported major line.
 
-| Version | Supported |
-| ------- | --------- |
-| 1.x     | ✅        |
-| < 1.0   | ❌        |
+| Package | Supported line |
+| --- | --- |
+| `react-material-expressive` | 2.x |
+| `vue-material-expressive` | 1.x |
+
+Earlier major lines are unsupported. Include the package name and installed
+version when reporting an issue.
 
 ## Reporting a vulnerability
 
