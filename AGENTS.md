@@ -55,6 +55,10 @@ repository URL and consumer entry point stable. Run npm scripts from the reposit
 
 ### Vue workspace
 
+- Preserve strict Node 20 installs in CI. The root override scopes nopt 9 to
+  js-beautify 2.0.3 in the Vue test tooling. Its default CLI dependency needs
+  Node 22 or newer. Recheck the override when updating Vue Test Utils.
+
 - Vue 3.5 uses SFCs and native Vue TSX render functions. Keep setup state per
   instance. Internal composables normalize slots and models and schedule DOM
   work after mount and patch. Use `useId`, scoped providers and Teleport.

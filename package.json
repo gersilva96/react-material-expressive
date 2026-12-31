@@ -46,6 +46,9 @@
     "vue-eslint-parser": "10.5.1"
   },
   "overrides": {
+    "js-beautify@2.0.3": {
+      "nopt": "9.0.0"
+    },
     "tsup@8.5.1": {
       "esbuild": "$esbuild"
     }
