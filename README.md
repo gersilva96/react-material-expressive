@@ -30,7 +30,7 @@ import its stylesheet once. The [quickstart](packages/react/README.md#quickstart
 shows how to build a settings card with a switch and two buttons.
 [Customize the theme](packages/react/README.md#theming) with CSS variables.
 
-For Vue 3.5, install the package and import its stylesheet once in your app entry point.
+For [Vue 3.5](packages/vue/README.md#installation), install the package and import its stylesheet once in your app entry point.
 
 ```sh
 npm install vue-material-expressive
@@ -40,7 +40,7 @@ npm install vue-material-expressive
 import "vue-material-expressive/styles.css";
 ```
 
-See the [Vue example](packages/vue/README.md) and [component guides](docs/vue/components).
+See the [Vue example](packages/vue/README.md#quickstart) and [component guides](docs/vue/components).
 
 ## How the pieces fit together
 
@@ -54,7 +54,7 @@ renders the items and handles scrolling and keyboard navigation.
   elevation, motion and interaction states.
 - The [component matrix](material/components.md) maps the Material specification
   to the implementation and records known gaps.
-- The [documentation index for agents](llms.txt) links to the component guides.
+- The [project index](llms.txt) and [Vue index](packages/vue/llms.txt) link to the component guides.
 - The [React changelog](CHANGELOG.md) and [Vue changelog](packages/vue/CHANGELOG.md) track releases separately.
 
 ## Contributing

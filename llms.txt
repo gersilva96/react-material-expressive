@@ -1,17 +1,25 @@
 # Material Expressive
 
 > Community implementation of Material 3 Expressive for the web.
-> React is the available framework package. The shared core supplies
-> styles, motion and pure calculations. Applications install the React
-> package, which includes the core.
+> React and Vue have separate npm packages. Both include the shared
+> styles, motion and calculations from the internal core workspace.
 
 ## Start here
 
 - [Project overview](https://github.com/gersilva96/material-expressive#readme) — packages and repository layout.
 - [React guide](https://github.com/gersilva96/material-expressive/blob/main/packages/react/README.md) — installation, examples, theming, localization and exports.
+- [Vue guide](https://github.com/gersilva96/material-expressive/blob/main/packages/vue/README.md) — installation, Nuxt setup, state, slots and theming.
+- [Vue changelog](https://github.com/gersilva96/material-expressive/blob/main/packages/vue/CHANGELOG.md) — Vue releases.
 - [Shared core](https://github.com/gersilva96/material-expressive/blob/main/packages/core/README.md) — internal modules, tokens and framework integration.
 - [Foundations](https://github.com/gersilva96/material-expressive/blob/main/FOUNDATIONS.md) — Material sources, tokens, motion, state layers and stacking order.
 - [React changelog](CHANGELOG.md) — releases and migration notes.
+
+## Vue component docs
+
+For Vue 3.5 and newer Vue 3 releases, install `vue-material-expressive`.
+Import `vue-material-expressive/styles.css` once. The [Vue guide index](https://github.com/gersilva96/material-expressive/blob/main/packages/vue/llms.txt)
+is also available as `vue-material-expressive/llms.txt`. The installed package
+contains the Vue guides in `docs/components/`.
 
 ## React component docs
 

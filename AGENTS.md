@@ -9,8 +9,9 @@ decisions in the core and framework-specific behavior in each adapter.
 - [Project overview](README.md) — package map and entry points.
 - [React guide](packages/react/README.md) — npm installation, usage, themes,
   icons, media, localization, exports and component catalog.
+- [Vue guide](packages/vue/README.md) — npm installation, Nuxt, slots and bindings.
 - [Core guide](packages/core/README.md) — shared modules and adapter boundaries.
-- [llms.txt](llms.txt) — project index and links to React component guides.
+- [Project index](llms.txt) and [Vue index](packages/vue/llms.txt) — package and component guides.
 - [material/](material/README.md) — official family matrix and source change checks.
 - [FOUNDATIONS.md](FOUNDATIONS.md) — the authoritative M3 sources and the
   cross-cutting foundations (tokens, state layers, motion, elevation, type).
@@ -22,7 +23,7 @@ decisions in the core and framework-specific behavior in each adapter.
 This public MIT repository uses npm workspaces. The root owns shared tooling,
 CI, documentation and the single lockfile. Both the root and `packages/core`
 set `private: true` to prevent npm publication. `packages/react` produces `react-material-expressive`. The independent
-`packages/vue` workspace prepares `vue-material-expressive`. Keep each
+`packages/vue` workspace produces `vue-material-expressive`. Keep each
 repository URL and consumer entry point stable. Run npm scripts from the repository root.
 
 ### Shared core
@@ -30,7 +31,7 @@ repository URL and consumer entry point stable. Run npm scripts from the reposit
 - `packages/core/src` owns the design tokens, shared component CSS, motion,
   raw Tailwind theme and pure calculations for dates, carousel layout,
   navigation, sliders and progress geometry. Keep shared code independent
-  of React, the DOM and other runtime packages. Test it in Node.
+  of React, Vue, the DOM and other runtime packages. Test it in Node.
 - Use core dates for calendar navigation, range selection and cell limits.
   Keep invalid text drafts and focus in the adapter. Pass plain dimensions to
   core popover placement and render shared progress paths with adapter markup.
@@ -87,10 +88,11 @@ repository URL and consumer entry point stable. Run npm scripts from the reposit
   frameworks. The React-only commands are `build:react`, `test:react`
   and `test:package:react`. Keep React release archives isolated.
 - To rehearse Vue, run `npm pack --workspace=vue-material-expressive --ignore-scripts --pack-destination "$TMPDIR"` after the build and checks.
-  A private workspace is for local development. Use a dedicated Vue changelog,
-  the `vue-vX.Y.Z` prefix and `vue-release.yml` for later version bumps after
-  initial setup. Register stage-only trusted publishing separately for Vue.
-  Never approve npm releases or publish directly as part of a preview.
+  Use the [Vue changelog](packages/vue/CHANGELOG.md) and the `vue-vX.Y.Z` tag
+  prefix. A version bump on main triggers `vue-release.yml` for npm staging.
+  Check the stage-only trusted publisher for Vue separately from React.
+  Verify any existing stage before retrying. Approval is a manual maintainer
+  action. Keep both showcase apps on the last public version until approval.
 
 ### React workspace
 
@@ -245,6 +247,11 @@ on touch devices. Automated checks alone cannot establish WCAG conformance.
   `packages/react/README.md` and `llms.txt` in sync when adding, renaming
   or removing component guides. Keep component links in the index relative
   to the repository root so they also work in the npm archive.
+- In `packages/vue/README.md` and `packages/vue/llms.txt`, use canonical
+  GitHub links to `docs/vue/components/`. The copies in `packages/vue/docs`
+  exist only after the build. The package check verifies both indexes,
+  the installation instructions and the offline copies.
+- See [the security policy](SECURITY.md) for supported versions of each package.
 
 ## Commands
 
@@ -266,15 +273,17 @@ breaking change is planned.
 | `npm run test:core` | Test shared logic and styles without React or a browser |
 | `npm run generate:indicator -w @material-expressive/core` | Regenerate the shared loading indicator paths |
 | `npm run test:watch` | Run the React tests in watch mode |
-| `npm run test:release` | Check stable React tag and changelog handling without a publication |
+| `npm run test:release` | Check React and Vue release rules without publishing |
 | `npm run test:package` | Check package files, CSS, client directives and both declaration formats after a build |
+| `npm run parity:api -- --strict` | Verify the complete API mapping in ESM and CommonJS |
+| `npm run test:types -w vue-material-expressive` | Check the built Vue declarations and consumer examples |
 | `npm run test:types -w react-material-expressive` | Check the built ESM and CommonJS declarations and consumer examples with strict TypeScript |
 | `npm run pack:dry` | Preview the React package via its prepack build |
 | `npm run typecheck` / `lint` / `format` | `tsc --noEmit` / ESLint (`--max-warnings=0`) / Prettier           |
 
 ## Build & publish
 
-- The root pins esbuild for development and overrides only the copy requested
+- The root pins esbuild for development and overrides the copy requested
   by tsup 8.5.1. Its original esbuild range stops before the security fix.
   Keep the direct pin and the override together until tsup supports a patched
   version on every Node version in CI. Verify changes with a clean `npm ci`,
@@ -301,7 +310,7 @@ breaking change is planned.
   to a versioned, dated section with a comparison link; every breaking change
   carries a **Migration** note.
 
-### Cutting a release
+### Cutting a React release
 
 Branching is **GitHub Flow**: `main` is always publishable and is the only
 long-lived branch. Each change lands on a short branch off `main`
