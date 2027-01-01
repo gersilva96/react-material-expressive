@@ -153,7 +153,13 @@ export const examples = {
     </UI.NavigationRail>
   ),
   OnIconBadge: (
-    <div style={{position: "relative", width: 24, height: 24, margin: 8}}>
+    <div
+      style={{
+        position: "relative",
+        width: "24px",
+        height: "24px",
+        margin: "8px",
+      }}>
       <UI.Icon icon={icon} />
       <UI.OnIconBadge count={3} />
     </div>

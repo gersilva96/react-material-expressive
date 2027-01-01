@@ -10,6 +10,7 @@ import Button from "../button/Button.vue";
 import {Dialog} from "../dialogs/Dialog";
 import {DialogContext} from "../dialogs/_context";
 import {IconButton} from "../button/IconButton";
+import {useDateLocale} from "./_useDateLocale";
 import {DateInput, calendarIcon, editIcon} from "./_DateInput";
 import {useOutsideClose} from "../_useOutsideClose";
 import {Calendar, type CalendarLabels} from "./_Calendar";
@@ -71,13 +72,14 @@ export interface DatePickerProps {
 const DatePickerRoot = defineControl<DatePickerProps>(
   "DatePicker",
   () => {
+    const dateLocale = useDateLocale();
     return (props) => {
       return (
         <Dialog
           class="w-90 max-w-none min-w-0 gap-0 p-0"
           isVisible={props.isVisible}
           onClose={props.onClose}>
-          <DatePickerBody {...props} />
+          <DatePickerBody {...props} locale={dateLocale(props.locale)} />
         </Dialog>
       );
     };
@@ -225,6 +227,7 @@ export interface DatePickerDockedProps {
 const DatePickerDocked = defineControl<DatePickerDockedProps>(
   "DatePickerDocked",
   () => {
+    const dateLocale = useDateLocale();
     const readOpen = useDraft<boolean>();
     const ref = shallowRef<HTMLDivElement | null>(null);
     const popupId = useId();
@@ -237,7 +240,7 @@ const DatePickerDocked = defineControl<DatePickerDockedProps>(
       error,
       errorText,
       labels,
-      locale,
+      locale: providedLocale,
       max,
       min,
       onChange,
@@ -245,6 +248,7 @@ const DatePickerDocked = defineControl<DatePickerDockedProps>(
       value,
       weekStartsOn,
     }) => {
+      const locale = dateLocale(providedLocale);
       const l = {
         ...DOCKED_LABELS,
         ...labels,

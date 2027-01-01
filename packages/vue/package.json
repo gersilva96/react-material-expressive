@@ -1,6 +1,6 @@
 {
   "name": "vue-material-expressive",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Material 3 Expressive components for Vue with TypeScript and precompiled styles.",
   "type": "module",
   "license": "MIT",

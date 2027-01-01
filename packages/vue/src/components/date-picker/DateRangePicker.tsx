@@ -7,6 +7,7 @@ import {
 import {cn} from "../../utils/helpers";
 import Button from "../button/Button.vue";
 import {IconButton} from "../button/IconButton";
+import {useDateLocale} from "./_useDateLocale";
 import {DateInput, calendarIcon, editIcon} from "./_DateInput";
 import {Dialog} from "../dialogs/Dialog";
 import {DialogContext} from "../dialogs/_context";
@@ -76,6 +77,7 @@ export interface DateRangePickerProps {
 const DateRangePicker = defineControl<DateRangePickerProps>(
   "DateRangePicker",
   () => {
+    const dateLocale = useDateLocale();
     return (props) => {
       return (
         <Dialog
@@ -85,7 +87,7 @@ const DateRangePicker = defineControl<DateRangePickerProps>(
           }
           isVisible={props.isVisible}
           onClose={props.onClose}>
-          <DateRangeBody {...props} />
+          <DateRangeBody {...props} locale={dateLocale(props.locale)} />
         </Dialog>
       );
     };
