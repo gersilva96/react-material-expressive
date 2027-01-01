@@ -56,6 +56,13 @@ repository URL and consumer entry point stable. Run npm scripts from the reposit
 
 ### Vue workspace
 
+- For dates without a supplied locale, use the same fallback on the server
+  and during hydration. After mount, use the browser locale for formatting,
+  hints and parsing. Keep a supplied locale stable across both renders.
+- Use explicit CSS units for dimensions in native Vue style objects. In
+  isolated contrast tests, set the host background and foreground to the
+  corresponding surface tokens and wait for entry motion to settle.
+
 - Preserve strict Node 20 installs in CI. The root override scopes nopt 9 to
   js-beautify 2.0.3 in the Vue test tooling. Its default CLI dependency needs
   Node 22 or newer. Recheck the override when updating Vue Test Utils.
@@ -396,6 +403,10 @@ to test a local tarball in both apps. Keep showcase sources out of this
 repository and the published package.
 
 ## Adapter parity
+
+Keep the [regression map](tests/parity/README.md) current as React tests
+and their Vue or shared-core equivalents evolve. Distinguish keyboard and
+DOM assertions from measurements that require a rendering engine.
 
 After building, run `npm run test:parity` and `npm run parity:api` to compare both
 module formats with the reviewed surface in `tests/parity/react-api.json`.

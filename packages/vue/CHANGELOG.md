@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [1.0.2] - 2027-01-01
+
+### Fixed
+
+- Keep date pickers consistent during hydration when the server and browser use different locales. After mounting, the calendar, input hints and parsing follow the browser locale unless the application supplies one.
+
 ## [1.0.1] - 2026-12-31
 
 ### Fixed
